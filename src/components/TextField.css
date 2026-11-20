@@ -1,0 +1,32 @@
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.text-field__label {
+  color: var(--negro);
+}
+
+.text-field__input {
+  height: 40px;
+  padding: 10px;
+  border: var(--line);
+  border-radius: var(--radius-button);
+  background: var(--blanco);
+  box-shadow: var(--shadow-soft);
+  color: var(--negro);
+  font-family: inherit;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.text-field__input::placeholder {
+  color: var(--negro-2);
+  opacity: 1;
+}
+
+.text-field__input:focus-visible {
+  box-shadow: var(--shadow-focus);
+}

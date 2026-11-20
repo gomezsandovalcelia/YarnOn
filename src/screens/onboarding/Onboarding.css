@@ -1,0 +1,104 @@
+.onboarding {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--blanco-2);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.onboarding__slide {
+  position: absolute;
+  inset: 0;
+  animation: onboarding-in 0.4s ease both;
+}
+
+@keyframes onboarding-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.onboarding__glow,
+.onboarding__illustration {
+  position: absolute;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.onboarding__glow {
+  filter: blur(40px);
+}
+
+/* Bloque de texto: título centrado en una caja de 2 líneas (top 161) y descripción en top 267 */
+.onboarding__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 161px;
+  text-align: center;
+}
+
+.onboarding__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 296px;
+  min-height: 76px;
+  margin: 0;
+  color: var(--negro);
+}
+
+.onboarding__description {
+  width: 294px;
+  margin: 30px 0 0;
+  color: var(--morado-oscuro);
+}
+
+.onboarding__description strong {
+  font-weight: 800;
+}
+
+.onboarding__header {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.onboarding__back {
+  position: absolute;
+  top: -24px; /* el chevron está en top 36 */
+  left: 21px;
+  display: block;
+  line-height: 0;
+}
+
+.onboarding__footer {
+  position: absolute;
+  top: 765px;
+  left: 0;
+  right: 0;
+}
+
+.onboarding__skip {
+  position: absolute;
+  left: 38px;
+}
+
+.onboarding__next {
+  position: absolute;
+  left: calc(50% + 54px);
+}
+
+/* Pantallas más bajas que el frame de Figma: anclar los botones abajo */
+@media (max-height: 873px) and (max-width: 500px) {
+  .onboarding__footer {
+    top: auto;
+    bottom: 109px;
+  }
+}

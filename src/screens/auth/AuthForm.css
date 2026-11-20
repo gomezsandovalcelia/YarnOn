@@ -1,0 +1,31 @@
+.auth__title {
+  width: 296px;
+  margin: 0;
+  text-align: center;
+  color: var(--negro);
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 269px;
+  margin-top: 38px; /* título en top 263, formulario en top 339 */
+}
+
+.auth__switch {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.auth__switch-text {
+  color: var(--morado-oscuro);
+}
+
+.auth__switch-link {
+  color: var(--negro);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

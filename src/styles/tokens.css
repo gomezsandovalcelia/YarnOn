@@ -1,0 +1,30 @@
+/* Design tokens — variables de Figma (YarnOn) */
+:root {
+  --blanco: #ffffff;
+  --blanco-2: #fffdf2;
+  --negro: #1f1f1f;
+  --negro-2: #6b6266;
+  --morado-oscuro: #663f4f;
+  --morado-claro: #e8e0e4;
+  --rosa: #fabed7;
+  --azul-claro: #b5d4ff;
+  --amarillo: #faf5aa;
+  /* Solo en la landing */
+  --azul-oscuro: #708db5;
+  --crema: #faf9f0;
+  --lila: #d4b5ff;
+  --malva: #8b5e6e;
+
+  --font-base: 'Nunito Sans', system-ui, sans-serif;
+
+  --radius-button: 5px;
+  /* Sin sombras por defecto: solo lo que hay que destacar (el campo que estás rellenando) */
+  --shadow-soft: none;
+  --shadow-focus: 0 4px 4px rgba(0, 0, 0, 0.25);
+  /* Borde fino para que los recuadros blancos se distingan del fondo */
+  --line: 1px solid var(--morado-claro);
+
+  /* Tamaño del frame móvil en Figma */
+  --screen-width: 402px;
+  --screen-height: 874px;
+}

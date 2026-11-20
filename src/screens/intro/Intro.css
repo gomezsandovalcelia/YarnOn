@@ -1,0 +1,52 @@
+.intro__title {
+  width: 296px;
+  margin: 0;
+  text-align: center;
+  color: var(--negro);
+}
+
+.intro__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  width: 269px;
+  margin-top: 68px;
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 37px;
+  width: 296px;
+  text-align: center;
+  color: var(--negro);
+}
+
+.guide__header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide__header > * {
+  margin: 0;
+}
+
+.guide__body {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.guide__body p {
+  margin: 0;
+}
+
+.guide__body strong {
+  font-weight: 700;
+}
+
+.btn.guide__continue {
+  width: 267px;
+  margin-top: 77px;
+}

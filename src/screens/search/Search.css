@@ -1,0 +1,183 @@
+.search {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--blanco-2);
+}
+
+/* Buscador en top 121 */
+.search__box {
+  position: absolute;
+  top: 121px;
+  left: 30px;
+  right: 30px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-button);
+  background: var(--blanco);
+  border: var(--line);
+  box-shadow: var(--shadow-soft);
+  cursor: text;
+}
+
+.search__box:focus-within {
+  box-shadow: var(--shadow-focus);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--negro);
+  font-family: inherit;
+  outline: none;
+}
+
+.search__input::placeholder {
+  color: var(--negro);
+  opacity: 1;
+}
+
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search__clear {
+  display: block;
+  line-height: 0;
+}
+
+/* "Recientes" + botón Filtros en top 189 */
+.search__bar {
+  position: absolute;
+  top: 189px;
+  left: 30px;
+  right: 29px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search__label {
+  margin: 0;
+  color: #000;
+}
+
+.search__filters-btn {
+  width: 109px;
+  height: 40px;
+  border-radius: var(--radius-button);
+  background: var(--blanco);
+  color: #000;
+  border: var(--line);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.15s ease;
+}
+
+/* Botón 2 "onclick": fondo lila y texto subrayado */
+.search__filters-btn.is-open {
+  background: var(--morado-claro);
+  color: var(--negro);
+  text-decoration: underline;
+}
+
+.search__body {
+  position: absolute;
+  top: 229px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+/* Panel de filtros: bloque en top 265 y Aceptar 57 px por debajo */
+.search__filters {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin: 28px 30px 0;
+  padding-bottom: 40px;
+  animation: search-fade 0.2s ease-out;
+}
+
+@keyframes search-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.search__active-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 30px 0;
+}
+
+/* Lista: primera fila en top 270, filas cada 144 px con una línea entre medias */
+.search__list {
+  margin: 0;
+  padding: 41px 30px 40px;
+  list-style: none;
+}
+
+.search__item + .search__item {
+  margin-top: 20px;
+  padding-top: 20px;
+  position: relative;
+}
+
+.search__item + .search__item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 276px;
+  translate: -50% 0;
+  border-top: 1px solid var(--morado-claro);
+}
+
+.search__result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.search__thumb {
+  flex-shrink: 0;
+  width: 136px;
+  height: 103px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease;
+}
+
+.search__result:hover .search__thumb {
+  transform: scale(1.02);
+}
+
+.search__name {
+  min-width: 0;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search__empty {
+  margin: 60px 40px 0;
+  text-align: center;
+  color: var(--negro-2);
+}

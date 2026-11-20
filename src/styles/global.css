@@ -1,0 +1,73 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--negro);
+  background: var(--blanco-2);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Que las imágenes no se "arrastren" al desplazar con el ratón */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Estilos de texto de Figma */
+.text-h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.text-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.text-boton {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.text-h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.text-body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.text-caption {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+}

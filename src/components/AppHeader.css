@@ -1,0 +1,62 @@
+/* Cabecera: top 51, márgenes laterales de 30 */
+.app-header {
+  position: absolute;
+  z-index: 2;
+  top: 51px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.app-header__icons {
+  display: flex;
+  align-items: center;
+}
+
+.app-header__logo {
+  position: relative;
+  display: block;
+  width: 124px;
+  height: 34px;
+}
+
+/* Recorte del logo tal y como está en Figma */
+.app-header__logo-crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.app-header__logo-img {
+  position: absolute;
+  max-width: none;
+  width: 148.47%;
+  height: 361.9%;
+  left: -37.53%;
+  top: -115.24%;
+}
+
+.app-header__logo-line {
+  position: absolute;
+  left: 3px;
+  bottom: -8.5px;
+}
+
+.app-header__profile {
+  position: relative;
+}
+
+/* Subrayado bajo el icono de perfil (top 99) */
+.app-header__profile-line {
+  position: absolute;
+  left: -3px;
+  bottom: -8.5px;
+}

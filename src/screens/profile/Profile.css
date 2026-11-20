@@ -1,0 +1,24 @@
+.profile {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--blanco-2);
+}
+
+/* Avatar de 93 px en (42, 171), usuario y mapa alineados a su centro */
+.profile__info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 171px 0 0 42px;
+}
+
+.profile__username {
+  margin: 0;
+  color: #000;
+}
+
+.profile__grid {
+  margin-top: 33px;
+}

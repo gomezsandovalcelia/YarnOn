@@ -1,0 +1,45 @@
+/* Un mismo chip para todas las categorías: misma altura, radio y lenguaje de color.
+   Cada categoría solo cambia su color (--badge-color). */
+.badge {
+  --badge-color: var(--morado-claro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--badge-color);
+  color: var(--negro);
+  white-space: nowrap;
+}
+
+.badge--nivel {
+  --badge-color: var(--azul-claro);
+}
+
+.badge--material {
+  --badge-color: var(--rosa);
+}
+
+.badge--grosor {
+  --badge-color: var(--morado-claro);
+}
+
+.badge--aguja {
+  --badge-color: var(--amarillo);
+}
+
+/* Chip seleccionable: sin sombras, el estado se marca con relleno y borde */
+.badge--button {
+  border: 1.5px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.badge--button.is-selected {
+  border-color: var(--morado-oscuro);
+}
+
+.badge--button:focus-visible {
+  outline: 2px solid var(--morado-oscuro);
+  outline-offset: 2px;
+}
