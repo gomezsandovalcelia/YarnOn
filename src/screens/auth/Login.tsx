@@ -22,8 +22,9 @@ export function Login() {
     <LogoScreen contentTop={263}>
       <h1 className="auth__title text-h1">Inicia Sesión</h1>
       <form className="auth__form" onSubmit={onSubmit}>
-        <TextField label="Correo" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <TextField label="Contraseña" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <TextField label="Correo" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField label="Contraseña" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <p className="text-caption">Modo demo: accedes al perfil de ejemplo; no se comprueban credenciales.</p>
         <Button type="submit" size="block" disabled={!isComplete}>
           Aceptar
         </Button>

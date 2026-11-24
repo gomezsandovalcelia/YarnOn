@@ -7,7 +7,7 @@ export function Avatar({ user, size }: { user: User; size: number }) {
       alt={user.username}
       width={size}
       height={size}
-      style={{ flexShrink: 0, borderRadius: '50%', boxShadow: 'var(--shadow-soft)' }}
+      style={{ flexShrink: 0, objectFit: 'cover', borderRadius: '50%', boxShadow: 'var(--shadow-soft)' }}
     />
   )
 }

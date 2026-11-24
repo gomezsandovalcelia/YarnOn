@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { createBrowserRouter, createRoutesFromElements, RouterProvider, Navigate, Route } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
 import { PostsProvider } from './data/PostsContext'
 import { Onboarding } from './screens/onboarding/Onboarding'
@@ -12,15 +12,13 @@ import { EditPost } from './screens/post/EditPost'
 import { AddPost } from './screens/post/AddPost'
 import { Search } from './screens/search/Search'
 import { Saved } from './screens/saved/Saved'
+import { Settings } from './screens/profile/Settings'
 import { Profile } from './screens/profile/Profile'
 import { ComingSoon } from './screens/ComingSoon'
 import { Landing } from './screens/landing/Landing'
 
-export function App() {
-  return (
-    <PostsProvider>
-      <BrowserRouter>
-        <Routes>
+const router = createBrowserRouter(createRoutesFromElements(
+        <>
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<PhoneFrame />}>
             <Route index element={<Navigate to="onboarding" replace />} />
@@ -36,12 +34,14 @@ export function App() {
             <Route path="publicar" element={<AddPost />} />
             <Route path="buscar" element={<Search />} />
             <Route path="guardados" element={<Saved />} />
+            <Route path="perfil/ajustes" element={<Settings />} />
             <Route path="perfil" element={<Profile />} />
             <Route path="perfil/guia" element={<BeginnerGuide fromProfile />} />
             <Route path="proximamente" element={<ComingSoon />} />
           </Route>
-        </Routes>
-      </BrowserRouter>
-    </PostsProvider>
-  )
+        </>
+))
+
+export function App() {
+  return <PostsProvider><RouterProvider router={router} /></PostsProvider>
 }

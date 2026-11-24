@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { Button } from '../../components/Button'
 import { IconButton } from '../../components/IconButton'
 import { TextField } from '../../components/TextField'
+import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { loadImageFile } from '../../utils/image'
 import { FiltersScreen, type Tags } from './FiltersScreen'
@@ -34,6 +35,9 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
   const [imageChanged, setImageChanged] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
   const [dragOver, setDragOver] = useState(false)
+  const [imageLoading, setImageLoading] = useState(false)
+  const [error, setError] = useState('')
+  const markSaved = useUnsavedChanges(JSON.stringify(values) !== JSON.stringify(initial) || imageLoading)
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const imageInput = useRef<HTMLInputElement>(null)
@@ -41,14 +45,20 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
   useDragScroll(scrollRef)
 
   const set = (patch: Partial<ProjectValues>) => setValues((v) => ({ ...v, ...patch }))
-  const canSubmit = values.image !== '' && values.name.trim() !== ''
+  const canSubmit = !imageLoading && values.image !== '' && values.name.trim() !== ''
 
   const onImage = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
-    set({ image: await loadImageFile(file) })
-    setImageChanged(true)
+    setError('')
+    setImageLoading(true)
+    try {
+      if (!file.type.startsWith('image/') || file.size > 10 * 1024 * 1024) throw new Error()
+      set({ image: await loadImageFile(file) })
+      setImageChanged(true)
+    } catch { setError('Elige una imagen válida de hasta 10 MB.') }
+    finally { setImageLoading(false) }
   }
 
   const addFiles = (list: FileList | null) => {
@@ -90,9 +100,9 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
               <img src={addPlus} alt="" width={24} height={24} />
             </button>
           )}
-          <input ref={imageInput} type="file" accept="image/*" hidden onChange={onImage} />
+          <input ref={imageInput} type="file" accept="image/*" disabled={imageLoading} hidden onChange={onImage} />
 
-          <TextField label="Nombre" placeholder="Escribe aquí el nombre..." value={values.name} onChange={(e) => set({ name: e.target.value })} />
+          <TextField label="Nombre" maxLength={120} required placeholder="Escribe aquí el nombre..." value={values.name} onChange={(e) => set({ name: e.target.value })} />
 
           <label className="project__field">
             <span className="project__label text-body">Descripción</span>
@@ -100,6 +110,7 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
               ref={autoGrow}
               className="project__textarea text-body"
               rows={1}
+              maxLength={5000}
               placeholder="Texto"
               value={values.description}
               onChange={(e) => {
@@ -168,7 +179,9 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
             </div>
           )}
 
-          <Button size="block" className="project__submit" disabled={!canSubmit} onClick={() => onSubmit(values, imageChanged)}>
+          {error && <p role="alert">{error}</p>}
+          {imageLoading && <p role="status">Preparando imagen…</p>}
+          <Button size="block" className="project__submit" disabled={!canSubmit} onClick={() => { if (!canSubmit) return; markSaved(); onSubmit(values, imageChanged) }}>
             Aceptar
           </Button>
           <div className="project__spacer" />

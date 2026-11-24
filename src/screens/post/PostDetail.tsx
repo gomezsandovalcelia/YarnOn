@@ -8,15 +8,17 @@ import { CommentsSheet } from '../../features/posts/CommentsSheet'
 import chevronLeft from '../../assets/icons/chevron-left.svg'
 import play from '../../assets/icons/play.svg'
 import './PostDetail.css'
+import '../profile/Settings.css'
 
 export function PostDetail() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
-  const { getPost, isMine } = usePosts()
+  const { getPost, isMine, deletePost } = usePosts()
   const [params, setParams] = useSearchParams()
   const [playing, setPlaying] = useState(false)
   const [notice, setNotice] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const deleting = useRef(false)
   useDragScroll(scrollRef)
   const post = getPost(id)
 
@@ -26,7 +28,7 @@ export function PostDetail() {
     return () => clearTimeout(t)
   }, [notice])
 
-  if (!post) return <Navigate to="/app/inicio" replace />
+  if (!post) return <Navigate to={deleting.current ? '/app/perfil' : '/app/inicio'} replace />
 
   const goBack = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0
@@ -44,12 +46,20 @@ export function PostDetail() {
           <h1 className="detail__title text-h2">{post.name}</h1>
         </header>
 
+        {isMine(post) && <details className="detail__manage">
+          <summary aria-label="Opciones de la publicación">⋯ Opciones</summary>
+          <button onClick={() => navigate(`/app/publicacion/${post.id}/editar`)}>Editar publicación</button>
+          <button onClick={() => {
+            if (!window.confirm('¿Eliminar esta publicación? Podrás deshacerlo desde tu perfil.')) return
+            deleting.current = true
+            deletePost(post.id)
+          }}>Eliminar publicación</button>
+        </details>}
         <div className="detail__section">
           <PostContent
             post={post}
             heading={post.author.username}
             onComments={() => setParams({ comentarios: '1' })}
-            onEdit={isMine(post) ? () => navigate(`/app/publicacion/${post.id}/editar`) : undefined}
           >
             {post.video && (
               <>

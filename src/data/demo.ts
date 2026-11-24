@@ -30,7 +30,7 @@ export const tagOptions = {
   needle: ['2.00 - 2.50mm', '3.00 - 3.50mm', '4.00 - 5.00mm', '5.50 - 6.50mm', '7.00mm - más'],
 } as const
 
-export type User = { username: string; avatar: string }
+export type User = { id?: string; username: string; avatar: string; name?: string; bio?: string; level?: string }
 
 export type Comment = {
   id: string
@@ -74,7 +74,7 @@ export const users = {
 } satisfies Record<string, User>
 
 /** Perfil único con el que se usa la demo */
-export const currentUser: User = { username: '@crochet_for_living', avatar: crochetForLiving }
+export const currentUser: User = { id: 'demo-owner', username: '@crochet_for_living', avatar: crochetForLiving, name: 'Crochet for living', bio: '', level: '' }
 
 const designComments: Comment[] = [
   { id: 'c1', author: users.flowers, text: 'Hola! Cómo has hecho el borde?' },

@@ -8,6 +8,7 @@ import {
   posts as initialFeedPosts,
   type Comment,
   type Post,
+  type User,
 } from './demo'
 
 /** Campos que se pueden cambiar desde "Edita un proyecto" */
@@ -19,6 +20,8 @@ export type PostEdit = Partial<
 export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'level' | 'material' | 'thickness' | 'needle'>
 
 type PostsState = {
+  profile: User
+  deleted: string[]
   liked: string[]
   /** Guardados, el más reciente primero */
   saved: string[]
@@ -35,11 +38,17 @@ type PostsState = {
 }
 
 type PostsContextValue = {
+  profile: User
+  updateProfile: (profile: User) => void
+  deletePost: (id: string) => void
+  restorePost: (id: string) => void
+  lastDeleted: string | null
+  storageError: boolean
   /** Publicaciones del inicio */
   feedPosts: Post[]
   /** Publicaciones de tu perfil */
   myPosts: Post[]
-  /** Publicaciones de otras personas (las que encuentra el buscador) */
+  /** Todas las publicaciones visibles que encuentra el buscador */
   communityPosts: Post[]
   savedPosts: Post[]
   recentPosts: Post[]
@@ -58,7 +67,7 @@ type PostsContextValue = {
 
 const STORAGE_KEY = 'yarnon-demo-posts'
 const MAX_RECENTS = 8
-const emptyState: PostsState = { liked: [], saved: [], recents: [], extraComments: {}, edits: {}, created: [] }
+const emptyState: PostsState = { profile: currentUser, deleted: [], liked: [], saved: [], recents: [], extraComments: {}, edits: {}, created: [] }
 
 function loadState(): PostsState {
   let state = emptyState
@@ -87,11 +96,17 @@ const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(
 
 export function PostsProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PostsState>(loadState)
+  const [lastDeleted, setLastDeleted] = useState<string | null>(null)
+  const [storageError, setStorageError] = useState(false)
+  // Compatibilidad con publicaciones y comentarios guardados antes de introducir ids.
+  const owns = (user: User) => user.id ? user.id === currentUser.id : user.username === currentUser.username
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      setStorageError(false)
     } catch {
+      setStorageError(true)
       /* sin almacenamiento (o imagen demasiado grande): la demo funciona igual, solo no recuerda el estado */
     }
   }, [state])
@@ -99,27 +114,43 @@ export function PostsProvider({ children }: { children: ReactNode }) {
   const resolve = (p: Post): Post => ({
     ...p,
     ...state.edits[p.id],
-    comments: [...p.comments, ...(state.extraComments[p.id] ?? [])],
+    author: owns(p.author) ? state.profile : p.author,
+    comments: [...p.comments, ...(state.extraComments[p.id] ?? [])].map(c => ({ ...c, author: owns(c.author) ? state.profile : c.author })),
   })
 
   // Lo que publicas aparece arriba del todo, tanto en el inicio como en tu perfil
-  const created = state.created.map(resolve)
-  const feed = initialFeedPosts.map(resolve)
-  const explore = initialExplorePosts.map(resolve)
+  const visible = (posts: Post[]) => posts.filter(p => !state.deleted.includes(p.id)).map(resolve)
+  const created = visible(state.created)
+  const feed = visible(initialFeedPosts)
+  const explore = visible(initialExplorePosts)
   const feedPosts = [...created, ...feed]
-  const myPosts = [...created, ...initialMyPosts.map(resolve)]
+  const myPosts = [...created, ...visible(initialMyPosts)]
   const all = [...feedPosts, ...myPosts.slice(created.length), ...explore]
   const getPost = (id: string) => all.find((p) => p.id === id)
   const byIds = (ids: string[]) => ids.map(getPost).filter((p): p is Post => p !== undefined)
 
   const value: PostsContextValue = {
+    profile: state.profile,
+    updateProfile: (profile) => setState(s => ({ ...s, profile: { ...profile, id: currentUser.id } })),
+    storageError,
+    lastDeleted,
+    deletePost: (id) => {
+      const post = getPost(id)
+      if (!post || !owns(post.author)) return
+      setState(s => ({ ...s, deleted: [...new Set([...s.deleted, id])] }))
+      setLastDeleted(id)
+    },
+    restorePost: (id) => {
+      setState(s => ({ ...s, deleted: s.deleted.filter(x => x !== id) }))
+      setLastDeleted(null)
+    },
     feedPosts,
     myPosts,
-    communityPosts: [...feed, ...explore],
+    communityPosts: all,
     savedPosts: byIds(state.saved),
     recentPosts: byIds(state.recents),
     getPost,
-    isMine: (post) => post.author.username === currentUser.username,
+    isMine: (post) => owns(post.author),
     isLiked: (id) => state.liked.includes(id),
     isSaved: (id) => state.saved.includes(id),
     toggleLike: (id) => setState((s) => ({ ...s, liked: toggle(s.liked, id) })),
@@ -133,7 +164,10 @@ export function PostsProvider({ children }: { children: ReactNode }) {
           [postId]: [...(s.extraComments[postId] ?? []), { id: `u${Date.now()}`, author: currentUser, text }],
         },
       })),
-    updatePost: (id, edit) => setState((s) => ({ ...s, edits: { ...s.edits, [id]: { ...s.edits[id], ...edit } } })),
+    updatePost: (id, edit) => {
+      const post = getPost(id)
+      if (post && owns(post.author)) setState((s) => ({ ...s, edits: { ...s.edits, [id]: { ...s.edits[id], ...edit } } }))
+    },
     createPost: (data) => {
       const id = `nuevo-${Date.now()}`
       const post: Post = { ...data, id, title: data.name, author: currentUser, comments: [] }
