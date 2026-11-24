@@ -1,186 +1,90 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import {
-  currentUser,
-  explorePosts as initialExplorePosts,
-  initialRecents,
-  initialSaved,
-  myPosts as initialMyPosts,
-  posts as initialFeedPosts,
-  type Comment,
-  type Post,
-  type User,
-} from './demo'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Comment, Post, User } from './demo'
+import { useAuth } from './AuthContext'
+import { api } from './api'
 
-/** Campos que se pueden cambiar desde "Edita un proyecto" */
-export type PostEdit = Partial<
-  Pick<Post, 'title' | 'name' | 'description' | 'image' | 'imagePosition' | 'cardPosition' | 'files' | 'level' | 'material' | 'thickness' | 'needle'>
->
-
-/** Datos del formulario "Añade un proyecto" */
+export type PostEdit = Partial<Pick<Post, 'title' | 'name' | 'description' | 'image' | 'imagePosition' | 'cardPosition' | 'files' | 'level' | 'material' | 'thickness' | 'needle'>>
 export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'level' | 'material' | 'thickness' | 'needle'>
-
-type PostsState = {
-  profile: User
-  deleted: string[]
-  liked: string[]
-  /** Guardados, el más reciente primero */
-  saved: string[]
-  /** Publicaciones abiertas desde el buscador, la más reciente primero */
-  recents: string[]
-  /** Comentarios añadidos durante la demo, por publicación */
-  extraComments: Record<string, Comment[]>
-  /** Cambios hechos al editar tus publicaciones */
-  edits: Record<string, PostEdit>
-  /** Publicaciones creadas durante la demo (las más nuevas primero) */
-  created: Post[]
-  /** Ya se cargaron los guardados y recientes de ejemplo */
-  seeded?: boolean
+type State = { posts: Post[]; liked: string[]; saved: string[]; recents: string[] }
+type Value = {
+  profile: User; updateProfile: (profile: User) => Promise<void>
+  feedPosts: Post[]; myPosts: Post[]; communityPosts: Post[]; savedPosts: Post[]; recentPosts: Post[]
+  getPost: (id: string) => Post | undefined; isMine: (post: Post) => boolean
+  isLiked: (id: string) => boolean; isSaved: (id: string) => boolean
+  toggleLike: (id: string) => void; toggleSave: (id: string) => void; addRecent: (id: string) => void
+  addComment: (id: string, text: string) => Promise<void>
+  createPost: (data: NewPost) => Promise<string>; updatePost: (id: string, edit: PostEdit) => Promise<void>
+  deletePost: (id: string) => Promise<void>; restorePost: (id: string) => void; lastDeleted: string | null
 }
-
-type PostsContextValue = {
-  profile: User
-  updateProfile: (profile: User) => void
-  deletePost: (id: string) => void
-  restorePost: (id: string) => void
-  lastDeleted: string | null
-  storageError: boolean
-  /** Publicaciones del inicio */
-  feedPosts: Post[]
-  /** Publicaciones de tu perfil */
-  myPosts: Post[]
-  /** Todas las publicaciones visibles que encuentra el buscador */
-  communityPosts: Post[]
-  savedPosts: Post[]
-  recentPosts: Post[]
-  getPost: (id: string) => Post | undefined
-  isMine: (post: Post) => boolean
-  isLiked: (id: string) => boolean
-  isSaved: (id: string) => boolean
-  toggleLike: (id: string) => void
-  toggleSave: (id: string) => void
-  addRecent: (id: string) => void
-  addComment: (postId: string, text: string) => void
-  updatePost: (id: string, edit: PostEdit) => void
-  /** Crea una publicación y devuelve su id */
-  createPost: (data: NewPost) => string
-}
-
-const STORAGE_KEY = 'yarnon-demo-posts'
-const MAX_RECENTS = 8
-const emptyState: PostsState = { profile: currentUser, deleted: [], liked: [], saved: [], recents: [], extraComments: {}, edits: {}, created: [] }
-
-function loadState(): PostsState {
-  let state = emptyState
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) state = { ...emptyState, ...JSON.parse(raw) }
-  } catch {
-    /* sin almacenamiento */
-  }
-  // La primera vez se cargan los guardados y recientes del diseño
-  if (!state.seeded) {
-    state = {
-      ...state,
-      saved: [...state.saved, ...initialSaved.filter((id) => !state.saved.includes(id))],
-      recents: initialRecents,
-      seeded: true,
-    }
-  }
-  return state
-}
-
-const PostsContext = createContext<PostsContextValue | null>(null)
-
-/** Quita el id si está; si no, lo añade al principio */
-const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [id, ...list])
-
+const Context = createContext<Value | null>(null)
+const empty: State = { posts: [], liked: [], saved: [], recents: [] }
 export function PostsProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<PostsState>(loadState)
+  const { user, updateProfile } = useAuth()
+  const [state, setState] = useState<State>(empty)
+  const [loading, setLoading] = useState(true)
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState('')
   const [lastDeleted, setLastDeleted] = useState<string | null>(null)
-  const [storageError, setStorageError] = useState(false)
-  // Compatibilidad con publicaciones y comentarios guardados antes de introducir ids.
-  const owns = (user: User) => user.id ? user.id === currentUser.id : user.username === currentUser.username
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-      setStorageError(false)
-    } catch {
-      setStorageError(true)
-      /* sin almacenamiento (o imagen demasiado grande): la demo funciona igual, solo no recuerda el estado */
-    }
-  }, [state])
-
-  const resolve = (p: Post): Post => ({
-    ...p,
-    ...state.edits[p.id],
-    author: owns(p.author) ? state.profile : p.author,
-    comments: [...p.comments, ...(state.extraComments[p.id] ?? [])].map(c => ({ ...c, author: owns(c.author) ? state.profile : c.author })),
-  })
-
-  // Lo que publicas aparece arriba del todo, tanto en el inicio como en tu perfil
-  const visible = (posts: Post[]) => posts.filter(p => !state.deleted.includes(p.id)).map(resolve)
-  const created = visible(state.created)
-  const feed = visible(initialFeedPosts)
-  const explore = visible(initialExplorePosts)
-  const feedPosts = [...created, ...feed]
-  const myPosts = [...created, ...visible(initialMyPosts)]
-  const all = [...feedPosts, ...myPosts.slice(created.length), ...explore]
-  const getPost = (id: string) => all.find((p) => p.id === id)
-  const byIds = (ids: string[]) => ids.map(getPost).filter((p): p is Post => p !== undefined)
-
-  const value: PostsContextValue = {
-    profile: state.profile,
-    updateProfile: (profile) => setState(s => ({ ...s, profile: { ...profile, id: currentUser.id } })),
-    storageError,
-    lastDeleted,
-    deletePost: (id) => {
-      const post = getPost(id)
-      if (!post || !owns(post.author)) return
-      setState(s => ({ ...s, deleted: [...new Set([...s.deleted, id])] }))
+  const pending = useRef(new Set<string>())
+  const load = async () => {
+    setError(''); setLoading(true)
+    try { setState(await api<State>('/state')); setReady(true) }
+    catch (e) { setError((e as Error).message) }
+    finally { setLoading(false) }
+  }
+  useEffect(() => { void load() }, [])
+  if (!user) return null
+  const resolveUser = (author: User) => author.id === user.id ? user : author
+  const all = state.posts.map(p => ({ ...p, author: resolveUser(p.author), comments: p.comments.map(c => ({ ...c, author: resolveUser(c.author) })) }))
+  const getPost = (id: string) => all.find(p => p.id === id)
+  const byIds = (ids: string[]) => ids.map(getPost).filter((p): p is Post => !!p)
+  const put = (post: Post) => setState(s => ({ ...s, posts: s.posts.some(p => p.id === post.id) ? s.posts.map(p => p.id === post.id ? post : p) : [post, ...s.posts] }))
+  const act = async (key: string, action: () => Promise<void>) => {
+    if (pending.current.has(key)) return
+    pending.current.add(key); setError('')
+    try { await action() } catch (e) { setError((e as Error).message) }
+    finally { pending.current.delete(key) }
+  }
+  const toggle = (id: string, kind: 'liked' | 'saved') => {
+    void act(`${kind}:${id}`, async () => {
+      const value = !state[kind].includes(id)
+      await api(`/posts/${id}/interaction`, { method: 'PUT', body: { [kind]: value } })
+      setState(s => ({ ...s, [kind]: value ? [id, ...s[kind].filter(x => x !== id)] : s[kind].filter(x => x !== id) }))
+    })
+  }
+  const value: Value = {
+    profile: user, updateProfile, feedPosts: all, communityPosts: all,
+    myPosts: all.filter(p => p.author.id === user.id), savedPosts: byIds(state.saved), recentPosts: byIds(state.recents),
+    getPost, isMine: p => p.author.id === user.id,
+    isLiked: id => state.liked.includes(id), isSaved: id => state.saved.includes(id),
+    toggleLike: id => toggle(id, 'liked'), toggleSave: id => toggle(id, 'saved'),
+    addRecent: id => { void act(`recent:${id}`, async () => {
+      await api(`/posts/${id}/interaction`, { method: 'PUT', body: { viewed: true } })
+      setState(s => ({ ...s, recents: [id, ...s.recents.filter(x => x !== id)].slice(0, 8) }))
+    }) },
+    createPost: async data => { const { post } = await api<{ post: Post }>('/posts', { method: 'POST', body: data }); put(post); return post.id },
+    updatePost: async (id, edit) => { put((await api<{ post: Post }>(`/posts/${id}`, { method: 'PATCH', body: edit })).post) },
+    deletePost: async id => {
+      await api(`/posts/${id}`, { method: 'DELETE', body: {} })
       setLastDeleted(id)
+      setState(s => ({ ...s, posts: s.posts.filter(p => p.id !== id) }))
     },
-    restorePost: (id) => {
-      setState(s => ({ ...s, deleted: s.deleted.filter(x => x !== id) }))
-      setLastDeleted(null)
-    },
-    feedPosts,
-    myPosts,
-    communityPosts: all,
-    savedPosts: byIds(state.saved),
-    recentPosts: byIds(state.recents),
-    getPost,
-    isMine: (post) => owns(post.author),
-    isLiked: (id) => state.liked.includes(id),
-    isSaved: (id) => state.saved.includes(id),
-    toggleLike: (id) => setState((s) => ({ ...s, liked: toggle(s.liked, id) })),
-    toggleSave: (id) => setState((s) => ({ ...s, saved: toggle(s.saved, id) })),
-    addRecent: (id) => setState((s) => ({ ...s, recents: [id, ...s.recents.filter((x) => x !== id)].slice(0, MAX_RECENTS) })),
-    addComment: (postId, text) =>
-      setState((s) => ({
-        ...s,
-        extraComments: {
-          ...s.extraComments,
-          [postId]: [...(s.extraComments[postId] ?? []), { id: `u${Date.now()}`, author: currentUser, text }],
-        },
-      })),
-    updatePost: (id, edit) => {
-      const post = getPost(id)
-      if (post && owns(post.author)) setState((s) => ({ ...s, edits: { ...s.edits, [id]: { ...s.edits[id], ...edit } } }))
-    },
-    createPost: (data) => {
-      const id = `nuevo-${Date.now()}`
-      const post: Post = { ...data, id, title: data.name, author: currentUser, comments: [] }
-      setState((s) => ({ ...s, created: [post, ...s.created] }))
-      return id
+    restorePost: id => { void act(`restore:${id}`, async () => { put((await api<{ post: Post }>(`/posts/${id}/restore`, { method: 'POST', body: {} })).post); setLastDeleted(null) }) },
+    lastDeleted,
+    addComment: async (id, text) => {
+      const { comment } = await api<{ comment: Comment }>(`/posts/${id}/comments`, { method: 'POST', body: { text } })
+      setState(s => ({ ...s, posts: s.posts.map(p => p.id === id ? { ...p, comments: [...p.comments, comment] } : p) }))
     },
   }
-
-  return <PostsContext.Provider value={value}>{children}</PostsContext.Provider>
+  if (loading) return <p className="profile__notice" role="status">Cargando tus proyectos…</p>
+  if (!ready) return <div className="profile__notice" role="alert">{error}<button onClick={() => { void load() }}>Reintentar</button></div>
+  return <Context.Provider value={value}>
+    {error && <div className="api-notice" role="alert">{error}<button aria-label="Cerrar aviso" onClick={() => setError('')}>×</button></div>}
+    {children}
+  </Context.Provider>
 }
-
 export function usePosts() {
-  const ctx = useContext(PostsContext)
-  if (!ctx) throw new Error('usePosts debe usarse dentro de <PostsProvider>')
-  return ctx
+  const value = useContext(Context)
+  if (!value) throw new Error('Falta PostsProvider')
+  return value
 }

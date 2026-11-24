@@ -4,18 +4,25 @@ import { Button } from '../../components/Button'
 import { LogoScreen } from '../../components/LogoScreen'
 import { TextField } from '../../components/TextField'
 import './AuthForm.css'
+import { useAuth } from '../../data/AuthContext'
 
 export function Login() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const { login } = useAuth()
 
   const isComplete = [email, password].every((v) => v.trim() !== '')
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    // Al iniciar sesión se va directo al inicio (sin pantallas de bienvenida)
-    if (isComplete) navigate('/app/inicio')
+    if (!isComplete || busy) return
+    setBusy(true); setError('')
+    try { await login(email, password); navigate('/app/inicio', { replace: true }) }
+    catch (e) { setError((e as Error).message) }
+    finally { setBusy(false) }
   }
 
   return (
@@ -24,9 +31,9 @@ export function Login() {
       <form className="auth__form" onSubmit={onSubmit}>
         <TextField label="Correo" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <TextField label="Contraseña" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        <p className="text-caption">Modo demo: accedes al perfil de ejemplo; no se comprueban credenciales.</p>
-        <Button type="submit" size="block" disabled={!isComplete}>
-          Aceptar
+        {error && <p role="alert">{error}</p>}
+        <Button type="submit" size="block" disabled={!isComplete || busy}>
+          {busy ? 'Entrando…' : 'Iniciar sesión'}
         </Button>
       </form>
       <p className="auth__switch text-boton" style={{ marginTop: 57 }}>

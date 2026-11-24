@@ -1,31 +1,34 @@
-# CLAUDE.md
+# YarnOn: guía del repositorio
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Proyecto
-
-YarnOn es una red social de crochet. Este repo es **solo una demo** del diseño de Figma (archivo `5qqYmGjwEdD6yrcCVTVQYN`, accesible vía el MCP de Figma en [.mcp.json](.mcp.json)): no se publica, no hay backend ni autenticación real, y hay un único perfil de demo (`currentUser`, @crochet_for_living). La UI, las rutas y los comentarios del código están en español; mantén ese idioma.
+Red social de crochet basada en el diseño de Figma. La interfaz y los comentarios están en español. Desde la segunda fase hay cuentas reales y una API conectada a MongoDB Atlas; no tratar el login como una demo.
 
 ## Comandos
 
-- `npm run dev` — servidor de desarrollo (Vite)
-- `npm run build` — comprobación de tipos (`tsc --noEmit`) + build a `dist/`
-- `npm run preview` — sirve el build
-
-No hay tests ni linter configurados; `npm run build` es la verificación.
+- `npm run dev`: arranca API y Vite; Node 24 o posterior.
+- `npm run build`: comprobación TypeScript y build de Vite.
+- `npm run test:server`: pruebas de integración en colecciones temporales de Atlas que se limpian al terminar.
+- `npm run db:check`: comprueba conexión y lectura, sin modificar datos.
+- En PowerShell puede ser necesario usar `npm.cmd`.
 
 ## Arquitectura
 
-Vite + React 19 + TypeScript + react-router-dom 7, CSS plano (sin framework).
+- `server/app.mjs`: API Express, validación, sesiones, perfiles, publicaciones e interacciones. Los permisos se comprueban en el servidor por id, nunca por alias.
+- `server/security.mjs`: derivación de contraseñas con scrypt y hash de tokens de sesión.
+- `server/index.mjs`: conexión a Atlas y arranque; en producción sirve también `dist` y requiere `APP_ORIGIN` HTTPS.
+- `src/data/AuthContext.tsx`: estado de sesión, registro, login, perfil, contraseña y logout. `RequireAuth` protege las pantallas privadas.
+- `src/data/PostsContext.tsx`: datos obtenidos por API para la cuenta activa. Se desmonta al salir o cambiar de cuenta. No escribir datos reales en el antiguo almacenamiento local de demo.
+- `src/data/api.ts`: peticiones al mismo origen con cookies HttpOnly y gestión de errores.
+- `src/data/demo.ts`: tipos, etiquetas y datos históricos de ejemplo; no es la fuente de cuentas reales.
+- `src/App.tsx`: rutas bajo `/app` dentro de `PhoneFrame`; `/` es la landing.
+- `src/screens`, `src/features/posts`, `src/components`: pantallas, funciones compartidas y componentes con CSS propio.
+- `src/styles/tokens.css`: colores y tamaños del diseño; usar estos tokens.
+- `src/hooks/useDragScroll.ts`: arrastre de ratón e inercia. En táctil se usa scroll nativo.
+- `src/hooks/useUnsavedChanges.ts`: protección de formularios; marcar como guardado solo después de que la API confirme la operación.
 
-- **Rutas** ([src/App.tsx](src/App.tsx)): las pantallas de la app viven bajo `/app/*` dentro de `PhoneFrame`, que en escritorio pinta un marco de móvil escalado al tamaño del frame de Figma (402×874) y en móvil ocupa toda la pantalla. `/` redirige a `/app/onboarding` de momento; ahí irá la landing. `/app/proximamente` (`ComingSoon`) es el destino provisional para pantallas aún no diseñadas.
-- **Datos** ([src/data/demo.ts](src/data/demo.ts)): todo es mock local — usuarios, publicaciones (feed, propias, explorar), comentarios, guardados/recientes iniciales y las opciones de etiquetas (`tagOptions`: nivel, material, grosor, aguja, del UI Kit → Badges). Las imágenes se importan como módulos desde `src/assets/`.
-- **Estado** ([src/data/PostsContext.tsx](src/data/PostsContext.tsx)): `PostsProvider`/`usePosts()` es la única fuente de estado mutable. Nunca modifica `demo.ts`: guarda *deltas* (likes, guardados, recientes, comentarios añadidos, ediciones por id, publicaciones creadas) y los combina con los datos base al leer (`resolve`). El estado se persiste en `localStorage` (`yarnon-demo-posts`); las imágenes subidas se reducen a 1080 px en [src/utils/image.ts](src/utils/image.ts) para que quepan. Las publicaciones creadas aparecen primero en el feed y en el perfil.
-- **Organización**: `src/screens/<área>/` (una pantalla por ruta), `src/features/posts/` (piezas compartidas entre pantallas de publicaciones: formulario de proyecto, filtros, grid, comentarios), `src/components/` (componentes base del UI Kit). Cada componente lleva su `.css` al lado, con clases estilo BEM (`post-grid__card`).
-- **Estilos**: los tokens de Figma (colores con nombres en español como `--morado-oscuro`, fuente, radios, tamaño de pantalla) están en [src/styles/tokens.css](src/styles/tokens.css); clases tipográficas globales (`text-h1`, `text-title`, `text-body`…) en [src/styles/global.css](src/styles/global.css). Usa siempre los tokens en vez de valores sueltos.
-- **Búsqueda** ([src/utils/search.ts](src/utils/search.ts)): búsqueda local por tokens normalizados (sin tildes, stopwords en español, sinónimos ad hoc) más filtros por etiquetas.
-- `useDragScroll` permite desplazar con arrastre de ratón dentro del marco de móvil en escritorio.
+## Credenciales y verificaciones
 
-## Flujo de trabajo con Figma
+`.env` contiene la conexión privada a Atlas y está excluido de Git. Nunca imprimirlo, incluirlo en el cliente o usar variables `VITE_` para secretos. `.env.example` contiene solo ejemplos.
 
-El usuario pasa pantallas como enlaces a nodos de Figma, normalmente por lotes. Reproduce fielmente el diseño (encuadres de fotos incluidos: `imagePosition`/`cardPosition` en los posts). La página UI Kit (nodo `7:105`) contiene las variantes de componentes (estados de like/guardar al pulsar, lista de badges).
+Las pruebas de servidor crean colecciones con prefijo aleatorio `test_...`; su limpieza debe limitarse estrictamente a esas colecciones. No borrar datos de usuarios para verificar una función.
+
+Ver `README.md` para arranque, límites actuales y despliegue. Los PDFs, vídeos y recuperación/verificación por correo siguen pendientes.

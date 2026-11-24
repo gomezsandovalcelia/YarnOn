@@ -15,6 +15,8 @@ type CommentsSheetProps = {
 export function CommentsSheet({ postId, onClose }: CommentsSheetProps) {
   const { getPost, addComment } = usePosts()
   const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   useDragScroll(listRef)
@@ -28,11 +30,13 @@ export function CommentsSheet({ postId, onClose }: CommentsSheetProps) {
 
   if (!post) return null
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (!text.trim()) return
-    addComment(post.id, text.trim())
-    setText('')
+    if (!text.trim() || busy) return
+    setBusy(true); setError('')
+    try { await addComment(post.id, text.trim()); setText('') }
+    catch (e) { setError((e as Error).message) }
+    finally { setBusy(false) }
   }
 
   const reply = (username: string) => {
@@ -63,7 +67,10 @@ export function CommentsSheet({ postId, onClose }: CommentsSheetProps) {
         </div>
 
         <form onSubmit={onSubmit}>
+          {error && <p role="alert">{error}</p>}
           <input
+            disabled={busy}
+            maxLength={2000}
             ref={inputRef}
             className="comments__input text-body"
             placeholder="Añadir comentario..."

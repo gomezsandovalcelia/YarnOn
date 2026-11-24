@@ -1,6 +1,6 @@
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Navigate, Route } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
-import { PostsProvider } from './data/PostsContext'
+import { AuthProvider, RequireAuth } from './data/AuthContext'
 import { Onboarding } from './screens/onboarding/Onboarding'
 import { Register } from './screens/auth/Register'
 import { Login } from './screens/auth/Login'
@@ -25,7 +25,7 @@ const router = createBrowserRouter(createRoutesFromElements(
             <Route path="onboarding" element={<Onboarding />} />
             <Route path="registro" element={<Register />} />
             <Route path="login" element={<Login />} />
-            {/* Solo se llega aquí tras registrarse */}
+            <Route element={<RequireAuth />}>
             <Route path="bienvenida" element={<IsNewQuestion />} />
             <Route path="guia" element={<BeginnerGuide />} />
             <Route path="inicio" element={<Home />} />
@@ -38,10 +38,11 @@ const router = createBrowserRouter(createRoutesFromElements(
             <Route path="perfil" element={<Profile />} />
             <Route path="perfil/guia" element={<BeginnerGuide fromProfile />} />
             <Route path="proximamente" element={<ComingSoon />} />
+            </Route>
           </Route>
         </>
 ))
 
 export function App() {
-  return <PostsProvider><RouterProvider router={router} /></PostsProvider>
+  return <AuthProvider><RouterProvider router={router} /></AuthProvider>
 }

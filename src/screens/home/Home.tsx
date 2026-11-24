@@ -37,6 +37,7 @@ export function Home() {
 
       <div className="home__feed" ref={feedRef} onScroll={(e) => (savedScroll = e.currentTarget.scrollTop)}>
         <div className="home__feed-inner">
+          {posts.length === 0 && <p className="profile__notice">Todavía no hay publicaciones. ¡Comparte tu primer proyecto!</p>}
           {posts.map((post) => (
             <PostContent
               key={post.id}

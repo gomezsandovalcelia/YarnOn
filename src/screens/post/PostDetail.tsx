@@ -17,6 +17,8 @@ export function PostDetail() {
   const [params, setParams] = useSearchParams()
   const [playing, setPlaying] = useState(false)
   const [notice, setNotice] = useState(false)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const deleting = useRef(false)
   useDragScroll(scrollRef)
@@ -49,11 +51,15 @@ export function PostDetail() {
         {isMine(post) && <details className="detail__manage">
           <summary aria-label="Opciones de la publicación">⋯ Opciones</summary>
           <button onClick={() => navigate(`/app/publicacion/${post.id}/editar`)}>Editar publicación</button>
-          <button onClick={() => {
+          <button disabled={busy} onClick={async () => {
             if (!window.confirm('¿Eliminar esta publicación? Podrás deshacerlo desde tu perfil.')) return
             deleting.current = true
-            deletePost(post.id)
+            setBusy(true); setError('')
+            try { await deletePost(post.id) }
+            catch (e) { deleting.current = false; setError((e as Error).message) }
+            finally { setBusy(false) }
           }}>Eliminar publicación</button>
+          {error && <p role="alert">{error}</p>}
         </details>}
         <div className="detail__section">
           <PostContent

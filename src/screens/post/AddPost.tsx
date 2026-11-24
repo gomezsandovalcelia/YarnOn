@@ -13,8 +13,9 @@ export function AddPost() {
       title="Añade un proyecto"
       initial={empty}
       onBack={() => navigate(-1)}
-      onSubmit={(v) => {
-        const id = createPost({ ...v, name: v.name.trim(), description: v.description.trim() })
+      onSubmit={async (v, _imageChanged, markSaved) => {
+        const id = await createPost({ ...v, name: v.name.trim(), description: v.description.trim() })
+        markSaved()
         // Al publicar se abre la publicación nueva
         navigate(`/app/publicacion/${id}`, { replace: true })
       }}

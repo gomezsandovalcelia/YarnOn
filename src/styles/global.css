@@ -35,6 +35,9 @@ button {
   cursor: pointer;
 }
 
+.api-notice { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 100; padding: 16px; background: var(--amarillo); border: var(--line); border-radius: var(--radius-button); }
+.api-notice button { margin-left: 12px; }
+
 /* Estilos de texto de Figma */
 .text-h1 {
   font-size: 28px;

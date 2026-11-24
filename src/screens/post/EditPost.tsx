@@ -25,8 +25,8 @@ export function EditPost() {
         needle: post.needle,
       }}
       onBack={() => navigate(-1)}
-      onSubmit={(v, imageChanged) => {
-        updatePost(post.id, {
+      onSubmit={async (v, imageChanged, markSaved) => {
+        await updatePost(post.id, {
           title: v.name.trim(),
           name: v.name.trim(),
           description: v.description.trim(),
@@ -37,7 +37,8 @@ export function EditPost() {
           needle: v.needle,
           ...(imageChanged ? { image: v.image, imagePosition: '', cardPosition: '' } : {}),
         })
-        navigate(-1)
+        markSaved()
+        navigate(`/app/publicacion/${post.id}`, { replace: true })
       }}
     />
   )

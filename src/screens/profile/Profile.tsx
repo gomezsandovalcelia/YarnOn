@@ -13,7 +13,7 @@ import './Profile.css'
 
 export function Profile() {
   const navigate = useNavigate()
-  const { myPosts, profile: currentUser, lastDeleted, restorePost, storageError } = usePosts()
+  const { myPosts, profile: currentUser, lastDeleted, restorePost } = usePosts()
   const scrollRef = useRef<HTMLDivElement>(null)
   useDragScroll(scrollRef)
 
@@ -31,7 +31,6 @@ export function Profile() {
       <div className="profile__actions">
         <Button size="block" variant="secondary" onClick={() => navigate('/app/perfil/ajustes')}>Editar perfil y ajustes</Button>
       </div>
-      {storageError && <p className="profile__notice" role="alert">No se han podido guardar los cambios en el navegador. Libera espacio antes de cerrar.</p>}
       {lastDeleted && <div className="profile__notice" role="status">Publicación eliminada.<button onClick={() => restorePost(lastDeleted)}>Deshacer</button></div>}
       {myPosts.length === 0 && <p className="profile__notice">Todavía no tienes publicaciones.</p>}
       <div className="profile__grid">
