@@ -5,6 +5,8 @@ import { rateLimit } from 'express-rate-limit'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { hashPassword, verifyPassword, tokenHash } from './security.mjs'
+import { attachmentSchema, prepareAttachments } from './attachments.mjs'
+import { youtubeId } from '../shared/youtube.mjs'
 
 const DAY = 86400000
 const cookieName = 'yarnon_session'
@@ -15,6 +17,8 @@ const name = z.string().trim().min(1, 'Escribe tu nombre.').max(60)
 const image = z.string().max(2_800_000, 'La imagen es demasiado grande.').regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/, 'Selecciona una imagen válida.')
 const profileSchema = z.object({ name, username, bio: z.string().trim().max(240).default(''), level: z.enum(['', 'Principiante', 'Intermedio', 'Avanzado']).default(''), avatar: z.union([image, z.literal('/default-avatar.svg')]) })
 const postSchema = z.object({
+  youtubeUrl: z.string().trim().max(2048).refine(value => !value || !!youtubeId(value), 'Introduce un enlace válido a un vídeo de YouTube.').transform(value => value ? `https://www.youtube.com/watch?v=${youtubeId(value)}` : '').optional(),
+  attachments: attachmentSchema.optional(),
   name: z.string().trim().min(1, 'Escribe el nombre del proyecto.').max(120),
   description: z.string().trim().max(5000).default(''), image,
   files: z.array(z.string().max(255)).max(10).default([]),
@@ -40,7 +44,7 @@ export async function createApp(db, { production = false, origins = ['http://loc
   const dummyHash = await hashPassword(randomBytes(32).toString('hex'))
   const app = express()
   app.disable('x-powered-by')
-  app.use(helmet({ contentSecurityPolicy: { directives: { imgSrc: ["'self'", 'data:', 'blob:'], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], upgradeInsecureRequests: production ? [] : null } }, strictTransportSecurity: production ? undefined : false }))
+  app.use(helmet({ contentSecurityPolicy: { directives: { frameSrc: ["https://www.youtube-nocookie.com"], imgSrc: ["'self'", 'data:', 'blob:'], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], upgradeInsecureRequests: production ? [] : null } }, strictTransportSecurity: production ? undefined : false }))
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store')
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
@@ -50,7 +54,7 @@ export async function createApp(db, { production = false, origins = ['http://loc
     next()
   })
   app.use('/api', rateLimit({ windowMs: 60000, limit: 180, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiadas solicitudes. Espera un minuto.' } }))
-  app.use(express.json({ limit: '4mb' }))
+  app.use(express.json({ limit: '16mb' }))
   app.use(cookieParser())
   const authLimiter = rateLimit({ windowMs: 15 * 60000, limit: authLimit, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiados intentos. Vuelve a probar en 15 minutos.' } })
   const cookieOptions = { httpOnly: true, secure: production, sameSite: 'lax', path: '/api', maxAge: 7 * DAY }
@@ -116,10 +120,10 @@ export async function createApp(db, { production = false, origins = ['http://loc
     const notes = await comments.find({ postId: { $in: list.map(p => p._id) } }).sort({ createdAt: 1 }).toArray()
     const ids = [...new Set([...list.map(p => p.authorId), ...notes.map(c => c.authorId)])]
     const authors = new Map((await users.find({ _id: { $in: ids } }, { projection: { passwordHash: 0, email: 0 } }).toArray()).map(u => [u._id, publicUser(u)]))
-    return list.map(p => ({ id: p._id, name: p.name, title: p.name, description: p.description, image: p.image, files: p.files, level: p.level, material: p.material, thickness: p.thickness, needle: p.needle, author: authors.get(p.authorId), comments: notes.filter(c => c.postId === p._id).map(c => ({ id: c._id, text: c.text, author: authors.get(c.authorId) })) }))
+    return list.map(p => ({ id: p._id, name: p.name, title: p.name, description: p.description, image: p.image, files: p.files, youtubeUrl: p.youtubeUrl ?? '', attachments: (p.attachments ?? []).map(({ data, ...file }) => file), level: p.level, material: p.material, thickness: p.thickness, needle: p.needle, author: authors.get(p.authorId), comments: notes.filter(c => c.postId === p._id).map(c => ({ id: c._id, text: c.text, author: authors.get(c.authorId) })) }))
   }
   app.get('/api/state', auth, async (req, res) => {
-    const list = await posts.find({ deleted: false }).sort({ createdAt: -1 }).toArray()
+    const list = await posts.find({ deleted: false }, { projection: { 'attachments.data': 0 } }).sort({ createdAt: -1 }).toArray()
     const mine = await interactions.find({ userId: req.user._id }).sort({ updatedAt: -1 }).toArray()
     const visible = new Set(list.map(p => p._id))
     const ids = key => mine.filter(i => i[key] && visible.has(i.postId)).map(i => i.postId)
@@ -128,12 +132,17 @@ export async function createApp(db, { production = false, origins = ['http://loc
   })
   app.post('/api/posts', auth, async (req, res) => {
     const data = postSchema.parse(req.body)
-    const post = { ...data, _id: randomUUID(), authorId: req.user._id, deleted: false, createdAt: new Date() }
+    const post = { ...data, attachments: prepareAttachments(data.attachments ?? []), _id: randomUUID(), authorId: req.user._id, deleted: false, createdAt: new Date() }
     await posts.insertOne(post)
     res.status(201).json({ post: (await serialize([post]))[0] })
   })
   app.patch('/api/posts/:id', auth, async (req, res) => {
     const data = postSchema.partial().parse(req.body)
+    if (data.attachments !== undefined) {
+      const current = await posts.findOne({ _id: req.params.id, authorId: req.user._id, deleted: false })
+      if (!current) throw fail(404, 'No puedes editar esta publicación.')
+      data.attachments = prepareAttachments(data.attachments, current.attachments ?? [])
+    }
     const post = await posts.findOneAndUpdate({ _id: req.params.id, authorId: req.user._id, deleted: false }, { $set: data }, { returnDocument: 'after' })
     if (!post) throw fail(404, 'No puedes editar esta publicación.')
     res.json({ post: (await serialize([post]))[0] })
@@ -142,6 +151,15 @@ export async function createApp(db, { production = false, origins = ['http://loc
     const result = await posts.updateOne({ _id: req.params.id, authorId: req.user._id, deleted: false }, { $set: { deleted: true, deletedAt: new Date() } })
     if (!result.matchedCount) throw fail(404, 'No puedes eliminar esta publicación.')
     res.json({ ok: true })
+  })
+  app.get('/api/posts/:id/attachments/:fileId', auth, async (req, res) => {
+    const post = await visiblePost(req.params.id)
+    const file = post.attachments?.find(file => file.id === req.params.fileId)
+    if (!file) throw fail(404, 'El patrón ya no está disponible.')
+    res.attachment(file.name)
+    res.type(file.mime)
+    res.set('X-Content-Type-Options', 'nosniff')
+    res.send(Buffer.from(file.data.buffer))
   })
   app.post('/api/posts/:id/restore', auth, async (req, res) => {
     const post = await posts.findOneAndUpdate({ _id: req.params.id, authorId: req.user._id, deleted: true }, { $set: { deleted: false }, $unset: { deletedAt: '' } }, { returnDocument: 'after' })
@@ -166,7 +184,7 @@ export async function createApp(db, { production = false, origins = ['http://loc
   app.use((error, req, res, next) => {
     if (error instanceof z.ZodError) return res.status(400).json({ error: error.issues[0]?.message ?? 'Datos no válidos.' })
     if (error.code === 11000) return res.status(409).json({ error: 'Ese correo o nombre de usuario ya está registrado.' })
-    if (error.type === 'entity.too.large') return res.status(413).json({ error: 'La imagen es demasiado grande. Selecciona otra.' })
+    if (error.type === 'entity.too.large') return res.status(413).json({ error: 'Los datos son demasiado grandes. Reduce el tamaño de las imágenes o los archivos.' })
     if (error instanceof SyntaxError) return res.status(400).json({ error: 'Solicitud no válida.' })
     if (error.status) return res.status(error.status).json({ error: error.message })
     // Nunca registrar errores de conexión completos ni cuerpos con contraseñas.

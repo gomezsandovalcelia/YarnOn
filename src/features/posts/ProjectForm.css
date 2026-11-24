@@ -177,6 +177,8 @@
   list-style: disc inside;
   text-align: center;
   color: var(--morado-oscuro);
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .project__file-remove {

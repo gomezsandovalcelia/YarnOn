@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { usePosts } from '../../data/PostsContext'
 import { ProjectForm } from '../../features/posts/ProjectForm'
 
-const empty = { name: '', description: '', image: '', files: [], level: '', material: '', thickness: '', needle: '' }
+const empty = { name: '', description: '', image: '', files: [], youtubeUrl: '', attachments: [], level: '', material: '', thickness: '', needle: '' }
 
 export function AddPost() {
   const navigate = useNavigate()

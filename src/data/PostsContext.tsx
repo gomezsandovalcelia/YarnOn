@@ -3,8 +3,8 @@ import type { Comment, Post, User } from './demo'
 import { useAuth } from './AuthContext'
 import { api } from './api'
 
-export type PostEdit = Partial<Pick<Post, 'title' | 'name' | 'description' | 'image' | 'imagePosition' | 'cardPosition' | 'files' | 'level' | 'material' | 'thickness' | 'needle'>>
-export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'level' | 'material' | 'thickness' | 'needle'>
+export type PostEdit = Partial<Pick<Post, 'title' | 'name' | 'description' | 'image' | 'imagePosition' | 'cardPosition' | 'files' | 'youtubeUrl' | 'attachments' | 'level' | 'material' | 'thickness' | 'needle'>>
+export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'youtubeUrl' | 'attachments' | 'level' | 'material' | 'thickness' | 'needle'>
 type State = { posts: Post[]; liked: string[]; saved: string[]; recents: string[] }
 type Value = {
   profile: User; updateProfile: (profile: User) => Promise<void>

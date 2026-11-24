@@ -10,6 +10,7 @@ import chat from '../../assets/icons/chat-circle.svg'
 import bookmark from '../../assets/icons/bookmark.svg'
 import bookmarkFilled from '../../assets/icons/bookmark-filled.svg'
 import editPencil from '../../assets/icons/edit-pencil.svg'
+import trash from '../../assets/icons/trash.svg'
 import './PostContent.css'
 
 type PostContentProps = {
@@ -20,6 +21,8 @@ type PostContentProps = {
   onComments: () => void
   /** Solo en tus publicaciones: muestra el lápiz de editar */
   onEdit?: () => void
+  onDelete?: () => void
+  managing?: boolean
   children?: ReactNode
 }
 
@@ -38,7 +41,7 @@ export function PostBadges({ post }: { post: TagValues }) {
 }
 
 /** Bloque de publicación: cabecera, foto, acciones, descripción y etiquetas. */
-export function PostContent({ post, heading, onOpen, onComments, onEdit, children }: PostContentProps) {
+export function PostContent({ post, heading, onOpen, onComments, onEdit, onDelete, managing = false, children }: PostContentProps) {
   const { isLiked, isSaved, toggleLike, toggleSave } = usePosts()
   const liked = isLiked(post.id)
   const saved = isSaved(post.id)
@@ -80,7 +83,8 @@ export function PostContent({ post, heading, onOpen, onComments, onEdit, childre
           <IconButton icon={chat} size={34} label="Comentarios" onClick={onComments} />
         </div>
         <div className="post__actions-main">
-          {onEdit && <IconButton icon={editPencil} size={28} label="Editar publicación" onClick={onEdit} />}
+          {onEdit && <IconButton icon={editPencil} size={28} label="Editar publicación" disabled={managing} onClick={onEdit} />}
+          {onDelete && <IconButton icon={trash} size={28} label="Eliminar publicación" disabled={managing} onClick={onDelete} />}
           <IconButton
             icon={saved ? bookmarkFilled : bookmark}
             size={34}

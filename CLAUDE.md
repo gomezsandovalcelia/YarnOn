@@ -31,4 +31,4 @@ Red social de crochet basada en el diseño de Figma. La interfaz y los comentari
 
 Las pruebas de servidor crean colecciones con prefijo aleatorio `test_...`; su limpieza debe limitarse estrictamente a esas colecciones. No borrar datos de usuarios para verificar una función.
 
-Ver `README.md` para arranque, límites actuales y despliegue. Los PDFs, vídeos y recuperación/verificación por correo siguen pendientes.
+Ver `README.md` para arranque, límites actuales y despliegue. Los patrones PDF/imagen se guardan como binarios limitados dentro de la publicación; nunca devolver sus datos en `/api/state`. Los enlaces de YouTube se validan con `shared/youtube.mjs`. La subida directa de vídeos y la recuperación/verificación por correo siguen pendientes.

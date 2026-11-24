@@ -111,6 +111,11 @@
   color: var(--morado-oscuro);
 }
 
+.detail__youtube { display: grid; gap: 10px; min-width: 0; }
+.detail__youtube iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+.detail__youtube a, .detail__files-list a { color: var(--morado-oscuro); overflow-wrap: anywhere; }
+.detail__files-list li { padding: 6px 0; overflow-wrap: anywhere; }
+
 .detail__spacer {
   height: 83px;
   flex-shrink: 0;

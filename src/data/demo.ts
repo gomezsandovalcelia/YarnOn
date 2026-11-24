@@ -40,7 +40,11 @@ export type Comment = {
   isReply?: boolean
 }
 
+export type Attachment = { id?: string; name: string; size: number; mime: string; data?: string }
+
 export type Post = {
+  youtubeUrl?: string
+  attachments?: Attachment[]
   id: string
   /** Título que aparece en el feed */
   title: string

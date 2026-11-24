@@ -13,6 +13,3 @@
 .profile__actions { margin: 20px 24px 0; }
 .profile__notice { margin: 16px 24px; padding: 12px; background: var(--amarillo); border-radius: var(--radius-button); }
 .profile__notice button { text-decoration: underline; margin-left: 10px; }
-.detail__manage { margin: 0 24px 16px; padding: 12px; border: var(--line); border-radius: var(--radius-button); }
-.detail__manage summary { cursor: pointer; }
-.detail__manage button { display: block; padding: 12px 0; color: var(--morado-oscuro); }

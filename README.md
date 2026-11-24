@@ -33,7 +33,9 @@ Para ejecutar los procesos por separado: `npm run dev:server` y `npm run dev:cli
 
 - No hay todavía verificación de correo ni recuperación de contraseña por correo: requieren configurar un proveedor de envío. El correo sirve para iniciar sesión, pero su propiedad no está verificada.
 - Las imágenes se reducen en el navegador y se guardan como datos de imagen limitados en Atlas. Para más volumen conviene migrarlas a un almacenamiento de objetos; la consulta inicial carga las publicaciones completas y aún no tiene paginación.
-- La subida y descarga de PDFs y vídeos sigue pendiente. No se envían correos ni se cobran pagos.
+- Las publicaciones admiten enlaces de YouTube (incluidos enlaces cortos y Shorts), con reproductor y enlace para abrir el vídeo en YouTube. La disponibilidad y la reproducción integrada dependen del vídeo y su autor.
+- Se pueden adjuntar hasta 3 patrones PDF, PNG, JPG o WebP de 3 MB cada uno. Se guardan como binarios dentro de la publicación en Atlas; la consulta inicial devuelve solo sus metadatos. La descarga exige sesión y una publicación visible. Al editar se pueden conservar, sustituir o quitar; no se sube nada hasta guardar. Estos límites mantienen los documentos por debajo del máximo de MongoDB. Los nombres de adjuntos históricos de la demo no equivalen a archivos descargables.
+- No se suben vídeos directamente, no se envían correos ni se cobran pagos.
 - Las actualizaciones de otras personas aparecen al recargar; no hay sincronización en tiempo real.
 
 ## Comprobaciones
