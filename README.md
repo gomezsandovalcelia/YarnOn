@@ -16,6 +16,7 @@ En PowerShell, si la política de scripts impide ejecutar `npm`, utiliza `npm.cm
 - `/`: landing.
 - `/app/registro`: crear una cuenta con nombre, alias, correo y contraseña.
 - `/app/login`: iniciar sesión.
+- `/app/patrones`: guía para leer patrones (puntos y abreviaturas, diagramas y patrones escritos).
 - `/app/perfil/ajustes`: editar el perfil, cambiar contraseña y cerrar sesión.
 
 Para ejecutar los procesos por separado: `npm run dev:server` y `npm run dev:client`. No los ejecutes a la vez que `npm run dev`, porque utilizan los mismos puertos.
@@ -28,6 +29,45 @@ Para ejecutar los procesos por separado: `npm run dev:server` y `npm run dev:cli
 - Las mutaciones requieren JSON, una cabecera propia y un origen permitido. Hay límites de solicitudes y de intentos de autenticación; estos contadores son locales al proceso, por lo que una futura instalación con varias réplicas necesitará un almacén compartido.
 - Las publicaciones propias se editan, eliminan y restauran desde el servidor. El borrado es lógico y las oculta de las consultas. «Deshacer» está disponible en el perfil hasta recargar o salir. Los comentarios se atribuyen al usuario autenticado.
 - La app no importa el perfil ni las publicaciones ficticias del antiguo `localStorage`. Ese almacenamiento anterior no se borra; queda separado de las cuentas reales.
+
+## «Así les ha quedado»
+
+Quien hace el proyecto de otra persona puede compartir su foto, con una nota opcional, desde la publicación original («Yo también lo he hecho»). Aparece en la galería de esa publicación y en el perfil de quien la hizo, junto a sus proyectos y por fecha, con la marca «Mi versión», el título y la descripción del original, «Proyecto de @alias» y un enlace a él.
+
+- Una foto por persona y proyecto, y nunca en los propios. Quien la sube puede editarla o eliminarla; eliminarla es definitivo.
+- Quien publicó el proyecto puede quitar una foto de su galería y volver a mostrarla. Sigue en el perfil de quien la hizo, y borrarla y subirla otra vez no la devuelve a la galería.
+- Si se borra el proyecto, la foto se conserva en el perfil con su título y el aviso de que el original ya no está disponible.
+- Se guardan en la colección `results` y se cargan por páginas de 24 al abrir una publicación o un perfil. Cada foto se sirve por separado y exige sesión.
+- Los nombres y avatares llevan al perfil público (`/app/usuario/:id`), sin correo ni guardados.
+
+## Proyectos básicos de YarnOn
+
+30 proyectos sencillos con su patrón escrito, publicados por la cuenta oficial `@yarnon`, para que la app no empiece vacía. Los textos están en `scripts/base-projects.mjs` y las imágenes en `public/proyectos/<key>.webp`.
+
+- `npm run db:seed:base`: vista previa local, sin conectar a Atlas.
+- `npm run db:seed:base -- --apply`: los carga en la base de `.env`. Al repetirlo se actualizan los textos, sin duplicar nada ni perder comentarios o guardados.
+- `npm run db:seed:base -- --hide` y `-- --show`: los oculta o los vuelve a mostrar.
+- `npm run test:base`: comprueba los datos y la carga sin conectar a Atlas.
+
+Tienen una fecha fija anterior, así que en Inicio lo que publica la comunidad sale siempre antes. La contraseña de `@yarnon` es aleatoria y no se guarda: nadie puede entrar con ella. Para usar una foto real basta con sustituir el archivo de `public/proyectos`. Las ilustraciones se generan con `node design/proyectos-base/generar.mjs [key…]` (necesita Chrome o Edge y sobrescribe esos archivos).
+
+## Datos de ejemplo para el feed
+
+El comando `npm run db:seed:demo` muestra una vista previa local de 4 usuarios ficticios y 7 proyectos con las fotos del repositorio. No conecta a Atlas.
+
+Para cargarlos en la base indicada por `MONGODB_URI` y `MONGODB_DB` en `.env`:
+
+```sh
+npm run db:seed:demo -- --apply
+```
+
+En PowerShell puedes usar `npm.cmd` en lugar de `npm`. Después inicia sesión con tu cuenta habitual y recarga Inicio: los proyectos aparecerán en el feed y las búsquedas. Los perfiles incluyen los tres niveles para revisar las tarjetas.
+
+Las cuentas se identifican como `@demo_maria`, `@demo_lucia`, `@demo_crochet` y `@demo_sofia`, con nombres y biografías de demostración. Sus correos usan `example.invalid` y sus contraseñas son aleatorias, se guardan únicamente como hash y no se muestran; no son cuentas para iniciar sesión. Los proyectos no incluyen patrones descargables ni vídeos ficticios.
+
+La carga usa identificadores estables y la marca `seedTag: "yarnon-feed-demo-v1"`. Repetirla no duplica ni sobrescribe documentos, tampoco restaura proyectos borrados. Se comprueban conflictos de cuentas y proyectos antes de insertar. Si la conexión se interrumpe, puede quedar una carga parcial: repite el comando para completarla. No modifica cuentas, sesiones ni favoritos existentes.
+
+`npm run test:seed` comprueba los datos, las referencias entre autores y proyectos, la repetición de la carga y los conflictos usando una base simulada, sin conectar a Atlas.
 
 ## Límites de esta entrega
 
@@ -46,6 +86,8 @@ Para ejecutar los procesos por separado: `npm run dev:server` y `npm run dev:cli
 
 ## Producción
 
-Ejecuta `npm run build`, configura `NODE_ENV=production` y `APP_ORIGIN=https://tu-dominio` y arranca con `npm start`. La API sirve también `dist/`. Sitúa el proceso tras un proxy HTTPS; no expongas la app de producción por HTTP. La URI de Atlas permanece exclusivamente en el servidor. No se ha desplegado esta entrega.
+Ejecuta `npm run build`, configura `NODE_ENV=production` y `APP_ORIGIN=https://tu-dominio` y arranca con `npm start`. La API sirve también `dist/`. Sitúa el proceso tras un proxy HTTPS e indica en `TRUST_PROXY` cuántos proxies hay delante (normalmente 1): sin ese número, los límites de intentos contarían a todo el mundo como un único cliente. No pongas más de los reales, o cualquiera podría falsear su IP; no expongas la app de producción por HTTP. La URI de Atlas permanece exclusivamente en el servidor. No se ha desplegado esta entrega.
 
-El proyecto usa CSS propio y los tokens de `src/styles/tokens.css`. El arrastre de ratón está en `src/hooks/useDragScroll.ts`: umbral de 5 píxeles e inercia con `requestAnimationFrame`. En dispositivos táctiles se usa el scroll nativo.
+La app se adapta al ancho: móvil, tableta (desde 600 px, con varias columnas) y escritorio (desde 900 px, con barra lateral y el detalle a dos columnas).
+
+El proyecto usa CSS propio y los tokens de `src/styles/tokens.css`. El arrastre de ratón está en `src/hooks/useDragScroll.ts`: umbral de 5 píxeles e inercia con `requestAnimationFrame`. En dispositivos táctiles y en escritorio se usa el scroll nativo.
