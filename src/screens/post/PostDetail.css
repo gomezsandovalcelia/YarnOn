@@ -2,55 +2,38 @@
   position: relative;
   height: 100%;
   overflow: hidden;
-  background: var(--blanco-2);
+  background: var(--fondo);
 }
 
 .detail__scroll {
   height: 100%;
   overflow-y: auto;
-  scrollbar-width: none;
+  scrollbar-width: var(--scrollbar);
+  scrollbar-gutter: stable;
 }
 
-/* Cabecera: chevron de 72 px en (11, 38) y título centrado en top 59 */
-.detail__header {
-  position: relative;
-  height: 157px;
-}
-
-.detail__back {
-  position: absolute;
-  top: 38px;
-  left: 11px;
-}
-
-.detail__title {
-  position: absolute;
-  top: 59px;
-  left: 50%;
-  translate: -50% 0;
-  margin: 0;
-  color: #000;
-  white-space: nowrap;
+/* Aquí no se queda fija: con un nombre largo taparía parte de la foto */
+.detail .screen-header {
+  position: static;
 }
 
 .detail__section {
-  padding: 0 30px;
+  padding: var(--space-1) var(--space-gutter) 0;
 }
 
 .detail__label {
-  margin: 0;
-  color: #000;
+  margin: var(--space-3) 0 0;
+  color: var(--texto);
 }
 
 .detail__video {
   position: relative;
   display: block;
-  width: 338px;
-  max-width: 100%;
-  height: 172px;
-  border-radius: 10px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
   overflow: hidden;
-  background: #000;
+  background: var(--texto);
 }
 
 .detail__video-thumb {
@@ -68,8 +51,8 @@
   width: 70px;
   height: 40px;
   translate: -50% -50%;
-  border-radius: 10px;
-  background: var(--morado-oscuro);
+  border-radius: var(--radius-control);
+  background: var(--primario);
   transition: transform 0.15s ease;
 }
 
@@ -97,27 +80,50 @@
 .detail__files {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .detail__files-title {
   margin: 0;
-  color: var(--negro);
+  color: var(--texto);
 }
 
 .detail__files-list {
+  display: grid;
+  gap: var(--space-2);
   margin: 0;
-  padding-left: 24px;
-  color: var(--morado-oscuro);
+  padding: 0;
+  list-style: none;
+  color: var(--primario);
 }
 
 .detail__youtube { display: grid; gap: 10px; min-width: 0; }
-.detail__youtube iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
-.detail__youtube a, .detail__files-list a { color: var(--morado-oscuro); overflow-wrap: anywhere; }
-.detail__files-list li { padding: 6px 0; overflow-wrap: anywhere; }
+.detail__youtube iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-card); }
+.detail__youtube a, .detail__files-list a { color: var(--primario); overflow-wrap: anywhere; }
+/* Cada patrón, una fila de 44 px como mínimo */
+.detail__files-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: var(--superficie);
+  overflow-wrap: anywhere;
+}
+.detail__files-list a { flex: 1; min-width: 0; padding: var(--space-3) 0; }
+.detail__files-list .text-caption { flex-shrink: 0; color: var(--texto-suave); }
+
+.detail__files-help {
+  align-self: flex-start;
+  padding: var(--space-3) 0;
+  color: var(--primario);
+}
 
 .detail__spacer {
-  height: 83px;
+  height: calc(var(--space-10) + env(safe-area-inset-bottom, 0px));
   flex-shrink: 0;
 }
 
@@ -126,10 +132,10 @@
   left: 50%;
   bottom: 32px;
   translate: -50% 0;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: var(--negro);
-  color: var(--blanco);
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-pill);
+  background: var(--texto);
+  color: var(--fondo);
   white-space: nowrap;
   animation: toast-in 0.2s ease-out;
 }
@@ -138,5 +144,121 @@
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+.detail__subtitle {
+  margin: 0;
+  color: var(--titulo);
+}
+
+/* Tableta: una columna centrada */
+@media (min-width: 600px) {
+  .detail__section,
+  .detail .screen-header {
+    max-width: calc(var(--column) + 2 * var(--space-gutter));
+    margin: 0 auto;
+  }
+
+  .detail .screen-header {
+    padding-inline: var(--space-gutter);
+  }
+
+  /* Entera: muchas fotos llevan el diagrama del patrón */
+  .detail .post__image {
+    aspect-ratio: auto;
+    /* Sin pasar del alto de la ventana: así se ve entera aunque sea muy vertical */
+    max-height: calc(100dvh - 2 * var(--space-4));
+    object-fit: contain;
+    background: var(--superficie);
+  }
+}
+
+/* Escritorio: foto y datos, lado a lado */
+@media (min-width: 900px) {
+  .detail__back {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 44px;
+    /* La flecha queda alineada con la foto */
+    margin: var(--space-4) 0 var(--space-2) calc(max(var(--space-gutter), (100% - 1120px) / 2) - 8px);
+    padding-right: var(--space-3);
+    border-radius: var(--radius-control);
+    color: var(--texto);
+  }
+
+  .detail__back:hover {
+    background: var(--superficie);
+  }
+
+  .detail__back:focus-visible {
+    outline: 2px solid var(--primario);
+  }
+
+  .detail__section {
+    max-width: calc(1120px + 2 * var(--space-gutter));
+  }
+
+  .detail .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'photo head' 'photo main';
+    gap: var(--space-4) var(--space-10);
+  }
+
+  .detail .post__head {
+    grid-area: head;
+  }
+
+  .detail .post__main {
+    grid-area: main;
+    gap: var(--space-4);
+  }
+
+  /* A la vista mientras se leen los comentarios */
+  .detail .post__image {
+    grid-area: photo;
+    position: sticky;
+    top: var(--space-4);
+    align-self: start;
+  }
+
+  .detail .post__heading {
+    font-size: var(--text-2xl);
+  }
+
+  .detail__comments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: var(--line);
+  }
+
+  .detail__comments .comments__list {
+    flex: none;
+    gap: var(--space-5);
+    overflow: visible;
+  }
+
+  .detail__comments .comments__input {
+    padding: 12px 14px;
+    background: var(--superficie);
+  }
+
+  .detail__spacer {
+    display: none;
+  }
+
+  .detail__more {
+    padding: var(--space-10) var(--space-gutter);
+  }
+
+  .detail__more .detail__subtitle {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-xl);
   }
 }

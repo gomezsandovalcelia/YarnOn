@@ -1,0 +1,145 @@
+/* Botón de la cabecera */
+.feed-filters-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 44px;
+  margin-left: auto;
+  padding: 0 var(--space-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--superficie);
+  color: var(--texto);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.feed-filters-btn.is-active {
+  border-color: var(--primario);
+  background: var(--fondo-secundario);
+  color: var(--primario);
+}
+
+.feed-filters-btn:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Panel. Móvil: sube desde abajo */
+.feed-filters {
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--fondo);
+  color: var(--texto);
+  overflow: hidden;
+  animation: feed-filters-up 0.3s var(--ease-out);
+}
+
+.feed-filters::backdrop {
+  background: rgba(48, 44, 38, 0.4);
+  animation: feed-filters-fade 0.2s ease-out;
+}
+
+.feed-filters__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.feed-filters__head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-gutter) var(--space-2);
+}
+
+.feed-filters__title {
+  margin: 0;
+  color: var(--titulo);
+}
+
+/* Icono de 24 px con una zona de pulsación de 44, alineado con el margen */
+.feed-filters__close {
+  margin-right: -10px;
+  padding: 10px;
+}
+
+.feed-filters__body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-1) var(--space-gutter) var(--space-4);
+  overflow-y: auto;
+  scrollbar-width: var(--scrollbar);
+}
+
+.feed-filters__foot {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  border-top: var(--line);
+}
+
+.feed-filters__foot .btn {
+  padding-inline: var(--space-2);
+}
+
+.feed-filters__foot .btn--secondary:disabled {
+  opacity: 0.5;
+}
+
+/* Pantallas anchas: bajo el botón, con el feed a la vista mientras se filtra */
+@media (min-width: 600px) {
+  .feed-filters {
+    width: 400px;
+    max-height: calc(100dvh - var(--screen-top) - 72px);
+    margin: calc(var(--screen-top) + 56px) var(--space-gutter) auto auto;
+    border: var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
+    animation-name: feed-filters-down;
+  }
+
+  .feed-filters__panel {
+    --space-gutter: 20px;
+  }
+
+  .feed-filters::backdrop {
+    background: none;
+  }
+}
+
+@keyframes feed-filters-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes feed-filters-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes feed-filters-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Contraste alto: sin el color, los filtros puestos se distinguen por el borde */
+@media (forced-colors: active) {
+  .feed-filters,
+  .feed-filters-btn.is-active {
+    border: 1px solid;
+  }
+}

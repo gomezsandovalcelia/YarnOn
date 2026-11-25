@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Button } from '../../components/Button'
-import { IconButton } from '../../components/IconButton'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { FilterBlock, type Tags } from './FilterBlock'
-import chevronLeft from '../../assets/icons/chevron-left.svg'
 import './FiltersScreen.css'
 
 export type { Tags }
@@ -12,22 +11,21 @@ type FiltersScreenProps = {
   /** Título de la cabecera ("Añade un proyecto" / "Edita un proyecto") */
   title: string
   value: Tags
-  onAccept: (tags: Tags) => void
+  onChange: (tags: Tags) => void
+  onAccept: () => void
   onBack: () => void
 }
 
 /** Pantalla "Añade los filtros" del formulario de proyecto. */
-export function FiltersScreen({ title, value, onAccept, onBack }: FiltersScreenProps) {
-  const [tags, setTags] = useState(value)
+export function FiltersScreen({ title, value, onChange, onAccept, onBack }: FiltersScreenProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   useDragScroll(scrollRef)
 
+  useEffect(() => { scrollRef.current?.focus() }, [])
+
   return (
-    <div className="filters" ref={scrollRef}>
-      <header className="filters__header">
-        <IconButton className="filters__back" icon={chevronLeft} size={72} label="Volver" onClick={onBack} />
-        <h1 className="filters__header-title text-h2">{title}</h1>
-      </header>
+    <div className="filters" ref={scrollRef} role="dialog" aria-label="Añade los filtros" tabIndex={-1} onKeyDown={(e) => { if (e.key === 'Escape') onBack() }}>
+      <ScreenHeader title={title} onBack={onBack} />
 
       <p className="filters__subtitle">
         <span className="text-title">Añade los filtros</span>
@@ -35,10 +33,10 @@ export function FiltersScreen({ title, value, onAccept, onBack }: FiltersScreenP
       </p>
 
       <div className="filters__block">
-        <FilterBlock value={tags} onChange={setTags} />
+        <FilterBlock value={value} onChange={onChange} />
       </div>
 
-      <Button size="block" className="filters__accept" onClick={() => onAccept(tags)}>
+      <Button size="block" className="filters__accept" onClick={onAccept}>
         Aceptar
       </Button>
     </div>

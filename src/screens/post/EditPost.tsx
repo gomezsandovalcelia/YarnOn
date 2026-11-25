@@ -1,10 +1,11 @@
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import { usePosts } from '../../data/PostsContext'
+import { useGoBack } from '../../hooks/useGoBack'
 import { ProjectForm } from '../../features/posts/ProjectForm'
 
 export function EditPost() {
   const { id = '' } = useParams()
-  const navigate = useNavigate()
+  const goBack = useGoBack(`/app/publicacion/${id}`)
   const { getPost, isMine, updatePost } = usePosts()
   const post = getPost(id)
 
@@ -26,7 +27,7 @@ export function EditPost() {
         thickness: post.thickness ?? '',
         needle: post.needle,
       }}
-      onBack={() => navigate(-1)}
+      onBack={goBack}
       onSubmit={async (v, imageChanged, markSaved) => {
         await updatePost(post.id, {
           title: v.name.trim(),
@@ -42,7 +43,7 @@ export function EditPost() {
           ...(imageChanged ? { image: v.image, imagePosition: '', cardPosition: '' } : {}),
         })
         markSaved()
-        navigate(`/app/publicacion/${post.id}`, { replace: true })
+        goBack()
       }}
     />
   )

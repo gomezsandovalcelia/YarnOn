@@ -2,23 +2,25 @@ import type { ReactNode } from 'react'
 import { Avatar } from '../../components/Avatar'
 import { Badge } from '../../components/Badge'
 import { IconButton } from '../../components/IconButton'
-import { usePosts } from '../../data/PostsContext'
+import { UserLink } from '../../components/UserLink'
 import type { Post } from '../../data/demo'
-import heart from '../../assets/icons/heart.svg'
-import heartFilled from '../../assets/icons/heart-filled.svg'
+import { SaveButton } from './SaveButton'
 import chat from '../../assets/icons/chat-circle.svg'
-import bookmark from '../../assets/icons/bookmark.svg'
-import bookmarkFilled from '../../assets/icons/bookmark-filled.svg'
 import editPencil from '../../assets/icons/edit-pencil.svg'
 import trash from '../../assets/icons/trash.svg'
 import './PostContent.css'
 
 type PostContentProps = {
   post: Post
-  /** Texto grande junto al avatar: título en el feed, usuario en el detalle */
-  heading: ReactNode
+  /** Título bajo la foto; el detalle ya lo muestra en su propia cabecera. */
+  heading?: ReactNode
+  /** Nivel del título: en el detalle es el de la pantalla */
+  headingLevel?: 'h1' | 'h2'
+  /** Feed: solo el nivel del proyecto, arriba a la derecha (las etiquetas salen al desplegar la tarjeta). Sin resumir (detalle): todas las etiquetas abajo. */
+  summary?: boolean
   onOpen?: () => void
-  onComments: () => void
+  /** Solo en el detalle: el feed únicamente lleva el botón de guardar */
+  onComments?: () => void
   /** Solo en tus publicaciones: muestra el lápiz de editar */
   onEdit?: () => void
   onDelete?: () => void
@@ -41,14 +43,10 @@ export function PostBadges({ post }: { post: TagValues }) {
 }
 
 /** Bloque de publicación: cabecera, foto, acciones, descripción y etiquetas. */
-export function PostContent({ post, heading, onOpen, onComments, onEdit, onDelete, managing = false, children }: PostContentProps) {
-  const { isLiked, isSaved, toggleLike, toggleSave } = usePosts()
-  const liked = isLiked(post.id)
-  const saved = isSaved(post.id)
-
+export function PostContent({ post, heading, headingLevel: Heading = 'h2', summary = false, onOpen, onComments, onEdit, onDelete, managing = false, children }: PostContentProps) {
   const image = (
     <img
-      className="post__image"
+      className="post__image project-photo"
       src={post.image}
       alt={post.name}
       style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined}
@@ -56,10 +54,13 @@ export function PostContent({ post, heading, onOpen, onComments, onEdit, onDelet
   )
 
   return (
-    <article className="post">
+    <article className={`post${summary ? ' post--summary' : ''}`} data-reveal={summary || undefined}>
       <header className="post__head">
-        <h2 className="post__heading text-h2">{heading}</h2>
-        <Avatar user={post.author} size={43} />
+        <UserLink user={post.author} className="post__author">
+          <Avatar user={post.author} size={36} />
+          <span className="post__username text-boton">{post.author.username}</span>
+        </UserLink>
+        {summary && post.level && <span className="post__level">{post.level}</span>}
       </header>
 
       {onOpen ? (
@@ -70,39 +71,33 @@ export function PostContent({ post, heading, onOpen, onComments, onEdit, onDelet
         image
       )}
 
-      <div className="post__actions">
-        <div className="post__actions-main">
-          <IconButton
-            icon={liked ? heartFilled : heart}
-            size={34}
-            label={liked ? 'Quitar me gusta' : 'Me gusta'}
-            aria-pressed={liked}
-            className={liked ? 'post__pop' : undefined}
-            onClick={() => toggleLike(post.id)}
-          />
-          <IconButton icon={chat} size={34} label="Comentarios" onClick={onComments} />
+      {summary && <SaveButton postId={post.id} size={26} className="post__save" />}
+
+      <div className="post__main">
+        {!summary && (
+          <div className="post__actions">
+            <div className="post__actions-main">
+              {onComments && <IconButton icon={chat} size={26} label="Comentarios" onClick={onComments} />}
+            </div>
+            <div className="post__actions-main">
+              {onEdit && <IconButton icon={editPencil} size={26} label="Editar publicación" disabled={managing} onClick={onEdit} />}
+              {onDelete && <IconButton icon={trash} size={26} label="Eliminar publicación" disabled={managing} onClick={onDelete} />}
+              <SaveButton postId={post.id} size={26} />
+            </div>
+          </div>
+        )}
+
+        <div className="post__body">
+          {heading && <Heading className="post__heading text-title">{heading}</Heading>}
+          {post.description && <p className="post__description text-body">{post.description}</p>}
         </div>
-        <div className="post__actions-main">
-          {onEdit && <IconButton icon={editPencil} size={28} label="Editar publicación" disabled={managing} onClick={onEdit} />}
-          {onDelete && <IconButton icon={trash} size={28} label="Eliminar publicación" disabled={managing} onClick={onDelete} />}
-          <IconButton
-            icon={saved ? bookmarkFilled : bookmark}
-            size={34}
-            label={saved ? 'Quitar de guardados' : 'Guardar'}
-            aria-pressed={saved}
-            className={saved ? 'post__pop' : undefined}
-            onClick={() => toggleSave(post.id)}
-          />
+
+        <div className="post__badges">
+          <PostBadges post={post} />
         </div>
+
+        {children}
       </div>
-
-      <p className="post__description text-body">{post.description}</p>
-
-      <div className="post__badges">
-        <PostBadges post={post} />
-      </div>
-
-      {children}
     </article>
   )
 }

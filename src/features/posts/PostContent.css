@@ -1,73 +1,183 @@
 .post {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: var(--space-3);
   width: 100%;
+}
+
+/* Todo lo que va debajo de la foto (o a su derecha, en el detalle de escritorio) */
+.post__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .post__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
-.post__heading {
+.post__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.post__username {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Nivel del proyecto: pegado a la derecha, sin encoger con nombres largos */
+.post__level {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--texto-suave);
+  font-size: var(--text-sm);
+}
+
+.post__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post .post__heading {
   margin: 0;
-  color: #000;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--titulo);
+  overflow-wrap: anywhere;
 }
 
 .post__image-button {
   display: block;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
+  overflow: hidden; /* recorta el zoom de la foto al aparecer */
 }
 
 .post__image {
   display: block;
   width: 100%;
-  height: 374px;
+  aspect-ratio: 5 / 6;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
+}
+
+/* Feed: sobre la esquina de la foto, que queda justo encima */
+.post__save {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  margin: calc(-52px - var(--space-3)) 8px 8px 0;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--fondo);
+  box-shadow: var(--shadow-soft);
+}
+
+.post__save:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
 }
 
 .post__actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Compensa el relleno de los botones: los iconos quedan alineados con la foto */
+  margin: -6px -9px;
+}
+
+/* Icono de 26 px con una zona de pulsación de 44 */
+.post__actions button {
+  padding: 9px;
 }
 
 .post__actions-main {
   display: flex;
   align-items: center;
-  gap: 18px;
 }
 
+/* Guardar: el marcador late y suelta puntitos con los colores de la marca */
 .post__pop {
-  animation: post-pop 0.3s ease;
+  position: relative;
+  animation: save-pop 0.5s var(--ease-out);
 }
 
-@keyframes post-pop {
-  50% {
-    transform: scale(1.2);
+.post__pop::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: save-burst 0.6s var(--ease-out);
+}
+
+@keyframes save-pop {
+  30% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes save-burst {
+  from {
+    opacity: 1;
+    box-shadow:
+      0 0 var(--acento),
+      0 0 var(--salvia),
+      0 0 var(--primario),
+      0 0 var(--acento),
+      0 0 var(--salvia),
+      0 0 var(--primario);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    box-shadow:
+      0 -28px var(--acento),
+      24px -14px var(--salvia),
+      24px 14px var(--primario),
+      0 28px var(--acento),
+      -24px 14px var(--salvia),
+      -24px -14px var(--primario);
   }
 }
 
 .post__description {
   margin: 0;
-  padding: 10px;
-  border-radius: var(--radius-button);
-  background: var(--blanco);
-  color: var(--negro);
-  border: var(--line);
-  box-shadow: var(--shadow-soft);
+  color: var(--texto);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* En el feed la descripción acompaña; manda el título */
+.post--summary .post__description {
+  color: var(--texto-suave);
+}
+
+/* Solo al desplegar la tarjeta (Home.css) */
+.post--summary .post__badges {
+  display: none;
 }
 
 .post__badges {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 13px;
 }

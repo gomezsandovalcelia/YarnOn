@@ -1,45 +1,36 @@
+import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { IconButton } from './IconButton'
-import addPlus from '../assets/icons/add-plus.svg'
-import bookmarkNav from '../assets/icons/bookmark-nav.svg'
-import userCircle from '../assets/icons/user-circle.svg'
-import logoUnderline from '../assets/icons/logo-underline.svg'
-import profileUnderline from '../assets/icons/profile-underline.svg'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.svg'
+import { SearchBox } from './SearchBox'
 import './AppHeader.css'
 
 type AppHeaderProps = {
-  /** Sección activa: se subraya el logo (inicio) o el icono de perfil; sin valor no se subraya nada (Buscar) */
-  active?: 'inicio' | 'perfil'
-  /** Al pulsar el logo estando ya en el inicio (p. ej. volver arriba) */
-  onLogoClick?: () => void
+  onLogoClick: () => void
+  /** A la derecha */
+  children?: ReactNode
 }
 
-export function AppHeader({ active, onLogoClick }: AppHeaderProps) {
+/** Cabecera de Inicio. Móvil: el logo · tableta: logo y buscador · escritorio: buscador (el logo está en la barra lateral). */
+export function AppHeader({ onLogoClick, children }: AppHeaderProps) {
   const navigate = useNavigate()
+  const [query, setQuery] = useState('')
 
   return (
     <header className="app-header">
-      <div className="app-header__left">
-        <div className="app-header__icons">
-          <IconButton icon={addPlus} size={47} label="Añadir publicación" onClick={() => navigate('/app/publicar')} />
-          <IconButton icon={bookmarkNav} size={47} label="Guardados" onClick={() => navigate('/app/guardados')} />
-        </div>
-        <button
-          className="app-header__logo"
-          aria-label="Inicio"
-          onClick={() => (active === 'inicio' && onLogoClick ? onLogoClick() : navigate('/app/inicio'))}
-        >
-          <span className="app-header__logo-crop">
-            <img className="app-header__logo-img" src={logo} alt="YarnOn" />
-          </span>
-          {active === 'inicio' && <img className="app-header__logo-line" src={logoUnderline} alt="" width={123.065} height={1} />}
-        </button>
-      </div>
-      <div className="app-header__profile">
-        <IconButton icon={userCircle} size={34} label="Perfil" onClick={() => navigate('/app/perfil')} />
-        {active === 'perfil' && <img className="app-header__profile-line" src={profileUnderline} alt="" width={39} height={1} />}
-      </div>
+      <button className="app-header__logo" aria-label="Inicio" onClick={onLogoClick}>
+        <img className="app-header__logo-img" src={logo} alt="YarnOn" />
+      </button>
+      <form
+        className="app-header__search"
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (query.trim()) navigate(`/app/buscar?${new URLSearchParams({ q: query.trim() })}`)
+        }}
+      >
+        <SearchBox value={query} onChange={setQuery} />
+      </form>
+      {children}
     </header>
   )
 }

@@ -1,59 +1,286 @@
 .home {
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: var(--blanco-2);
+  background: var(--fondo);
 }
-
-.home__search {
-  position: absolute;
-  top: 121px;
-  left: 30px;
-  right: 30px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px;
-  border-radius: var(--radius-button);
-  background: var(--blanco);
-  border: var(--line);
-  box-shadow: var(--shadow-soft);
-  color: var(--negro);
-  text-align: left;
-  cursor: pointer;
-}
-
 
 .home__feed {
-  position: absolute;
-  top: 172px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  flex: 1;
+  min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: none;
+  scrollbar-width: var(--scrollbar);
+  scrollbar-gutter: stable;
 }
 
 .home__feed-inner {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 26px 30px 0;
+  --feed-gap: 48px;
+  gap: var(--feed-gap);
+  padding: var(--space-3) var(--space-gutter) 0;
 }
 
-
-.home__spacer {
-  height: 68px;
-  flex-shrink: 0;
+/* El margen lateral ya lo pone el feed */
+.home__feed-inner .profile__notice {
+  margin: 0;
+  grid-column: 1 / -1;
 }
 
-.btn.home__add {
-  position: absolute;
-  bottom: 20px; /* top 814 en el frame de 874 */
-  left: 50%;
-  width: 267px;
-  translate: -50% 0;
+/* Los filtros no dejan ningún proyecto */
+.home__empty {
+  grid-column: 1 / -1;
+  padding: var(--space-10) 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.home__empty p {
+  margin: 0 0 var(--space-5);
+}
+
+/* Pantallas anchas: las mismas tarjetas, en filas alineadas */
+@media (min-width: 600px) {
+  .home__feed-inner {
+    --feed-gap: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 56px;
+    padding-top: var(--space-5);
+  }
+
+  .home .post__image {
+    aspect-ratio: 1;
+  }
+
+  /* En una línea: si no, las fotos de una fila quedarían a distinta altura */
+  .home .post__username {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .home :is(.post__heading, .post__description) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .feed-card {
+    position: relative;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .home__feed-inner {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* Tarjeta desplegada (FeedCard): foto a un lado y texto al otro, por encima de la vecina */
+@media (min-width: 600px) {
+  .feed-card.is-open {
+    z-index: 2;
+  }
+
+  .feed-card.is-open:not(.is-closing) {
+    z-index: 3;
+  }
+
+  /* Al cerrarse no debe impedir señalar la tarjeta que tapaba */
+  .feed-card.is-closing .post {
+    pointer-events: none;
+  }
+
+  .feed-card.is-open .post {
+    --closed: inset(0 calc(50% + var(--feed-gap) / 2) 0 0 round var(--radius-card));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(200% + var(--feed-gap));
+    height: 100%;
+    display: grid;
+    grid-template-columns: var(--photo-area) minmax(0, 1fr); /* medidas de la foto: FeedCard */
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'photo head' 'photo main';
+    gap: 0;
+    border-radius: var(--radius-card);
+    background: var(--fondo-secundario);
+    /* Reborde del color del fondo: tapa lo que asomaría de la vecina por las esquinas */
+    box-shadow: 0 4px 12px rgba(48, 44, 38, 0.12), 0 0 0 10px var(--fondo);
+    animation: feed-card-open 0.4s var(--ease-out);
+  }
+
+  .feed-card.is-open--left .post {
+    --closed: inset(0 0 0 calc(50% + var(--feed-gap) / 2) round var(--radius-card));
+    left: auto;
+    right: 0;
+    grid-template-columns: minmax(0, 1fr) var(--photo-area);
+    grid-template-areas: 'head photo' 'main photo';
+  }
+
+  .feed-card.is-open .post__head {
+    grid-area: head;
+    padding: var(--space-6) var(--space-6) 0;
+  }
+
+  .feed-card.is-open .post__main {
+    grid-area: main;
+    min-height: 0;
+    padding: var(--space-4) var(--space-6) var(--space-5);
+  }
+
+  /* El texto, centrado (con desplazamiento si no cabe); debajo, las etiquetas y Guardar */
+  .feed-card.is-open .post__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .feed-card.is-open .post__body > :first-child {
+    margin-top: auto;
+  }
+
+  .feed-card.is-open .post__body > :last-child {
+    margin-bottom: auto;
+  }
+
+  /* En la fila de las etiquetas, siempre en el mismo sitio */
+  .feed-card.is-open .post__save {
+    grid-area: main;
+    place-self: end;
+    margin: 0 var(--space-6) var(--space-5) 0;
+  }
+
+  .feed-card.is-open .post__badges {
+    display: flex;
+    flex-shrink: 0;
+    align-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding-right: 56px; /* hueco de Guardar */
+  }
+
+  /* El nivel ya sale en su etiqueta. Todas claras: sus colores se pierden sobre el verde */
+  .feed-card.is-open .post__level {
+    display: none;
+  }
+
+  .feed-card.is-open .badge {
+    --badge-color: var(--fondo);
+  }
+
+  .feed-card.is-open .post__image-button {
+    grid-area: photo;
+    position: relative;
+    overflow: visible;
+  }
+
+  .feed-card.is-open .post__image {
+    position: absolute;
+    top: var(--photo-top);
+    left: var(--photo-left);
+    width: var(--photo-width);
+    height: var(--photo-height);
+    aspect-ratio: auto;
+    animation: feed-photo-open 0.4s var(--ease-out);
+  }
+
+  .feed-card.is-open :is(.post__head, .post__main, .post__save) {
+    animation: feed-text-open 0.3s ease-out 0.08s backwards;
+  }
+
+  .feed-card.is-open .post__heading {
+    display: block;
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+
+  .feed-card.is-open .post__description {
+    display: block;
+    color: var(--texto);
+  }
+
+  .feed-card.is-closing .post {
+    animation: feed-card-close 0.22s ease-in forwards;
+  }
+
+  .feed-card.is-closing .post__image {
+    animation: feed-photo-close 0.22s ease-in forwards;
+  }
+
+  .feed-card.is-closing :is(.post__head, .post__main, .post__save) {
+    animation: feed-text-close 0.15s ease-in forwards;
+  }
+}
+
+/* Con ratón, la tarjeta cerrada no lleva iconos: Guardar sale al desplegarla (o al llegar con el teclado).
+   Con el dedo no se despliega, así que se ve siempre, también en un iPad apaisado */
+@media (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  .feed-card:not(.is-open) .post__save:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .feed-card.is-open .post__heading {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* El recorte final deja sitio a la sombra */
+@keyframes feed-card-open {
+  from {
+    clip-path: var(--closed);
+  }
+  to {
+    clip-path: inset(-20px round var(--radius-card));
+  }
+}
+
+@keyframes feed-card-close {
+  from {
+    clip-path: inset(0 round var(--radius-card));
+  }
+  to {
+    clip-path: var(--closed);
+  }
+}
+
+@keyframes feed-photo-open {
+  from {
+    top: var(--from-top);
+    left: var(--from-left);
+    width: var(--from-width);
+    height: var(--from-height);
+  }
+}
+
+@keyframes feed-photo-close {
+  to {
+    top: var(--from-top);
+    left: var(--from-left);
+    width: var(--from-width);
+    height: var(--from-height);
+  }
+}
+
+@keyframes feed-text-open {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes feed-text-close {
+  to {
+    opacity: 0;
+  }
 }
