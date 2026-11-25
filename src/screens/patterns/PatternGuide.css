@@ -1,0 +1,302 @@
+.patterns {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: var(--scrollbar);
+  scrollbar-gutter: stable;
+  padding: 0 var(--space-gutter) calc(var(--space-10) + env(safe-area-inset-bottom, 0px));
+  background: var(--fondo);
+}
+
+.patterns__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.patterns :is(p, h2, dl, dd, ol, ul, figure) {
+  margin: 0;
+}
+
+.patterns :is(p, li, dt, dd) {
+  line-height: 1.5;
+}
+
+/* Partes de la guía */
+.patterns__parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--superficie);
+}
+
+.patterns__part {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--texto);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.patterns__part[aria-current] {
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+.patterns__part:focus-visible,
+.stitch__head:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.patterns__search {
+  max-width: var(--column);
+  margin: var(--space-4) auto 0;
+}
+
+.patterns .patterns__lead {
+  max-width: 68ch;
+  margin-top: var(--space-5);
+}
+
+.patterns .patterns__warning {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--fondo-secundario);
+}
+
+.patterns__section {
+  margin-top: var(--space-8);
+}
+
+.patterns__title {
+  color: var(--titulo);
+}
+
+.patterns .patterns__intro {
+  max-width: 68ch;
+  margin-top: var(--space-1);
+  color: var(--texto-suave);
+}
+
+.patterns .patterns__empty {
+  margin-top: var(--space-10);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ---- Puntos ---- */
+.patterns__stitches {
+  display: grid;
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+.stitch {
+  border: var(--line);
+  border-radius: var(--radius-card);
+}
+
+.stitch__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  list-style: none;
+  cursor: pointer;
+}
+
+.stitch__head::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha: gira al abrir */
+.stitch__head::after {
+  content: '';
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin: 0 var(--space-2) 4px auto;
+  border: solid var(--texto-suave);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.2s var(--ease-out);
+}
+
+.stitch[open] .stitch__head::after {
+  margin-bottom: -4px;
+  rotate: 225deg;
+}
+
+.stitch__tile {
+  flex-shrink: 0;
+  width: 68px;
+  border-radius: 50%;
+  background: var(--fondo-secundario);
+  color: var(--primario);
+}
+
+/* Los abanicos llegan casi al borde: se encogen para caber en el círculo */
+.stitch__tile .stitch-symbol {
+  scale: 0.86;
+}
+
+.stitch__names {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stitch__name {
+  color: var(--titulo);
+}
+
+.stitch__abbrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.stitch__en {
+  color: var(--texto-suave);
+}
+
+.stitch__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.stitch__body .diagram {
+  margin-bottom: var(--space-2);
+}
+
+.stitch__steps,
+.patterns__list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.stitch__steps ::marker {
+  color: var(--primario);
+  font-weight: 700;
+}
+
+.stitch__aliases {
+  color: var(--texto-suave);
+  font-size: var(--text-sm);
+}
+
+.patterns__table {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.patterns__table :is(th, td) {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: var(--line);
+  vertical-align: top;
+}
+
+.patterns__table thead th {
+  color: var(--texto-suave);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* ---- Diagramas y escritos ---- */
+.patterns__figure {
+  padding: var(--space-5) var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius-card);
+}
+
+.patterns :is(.patterns__figure, .patterns__reading, .patterns__list, .patterns__example) {
+  margin-top: var(--space-4);
+}
+
+.patterns__reading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.patterns__reading > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.patterns__reading--marks > div {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+
+.patterns__reading dt {
+  color: var(--titulo);
+  font-weight: 700;
+}
+
+.patterns__example {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.patterns__example li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius-card);
+}
+
+.patterns__example code {
+  color: var(--titulo);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+/* Móvil: la cabecera va de lado a lado, por encima del margen de la pantalla */
+@media (max-width: 599.98px) {
+  .patterns .screen-header {
+    margin: 0 calc(-1 * var(--space-gutter));
+  }
+}
+
+@media (min-width: 600px) {
+  .patterns__stitches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patterns__example li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 900px) {
+  .patterns__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+  }
+}
+
+/* Contraste alto: la parte abierta no puede depender del fondo */
+@media (forced-colors: active) {
+  .patterns__part[aria-current] {
+    border: 1px solid;
+  }
+}

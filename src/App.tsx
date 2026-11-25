@@ -15,6 +15,7 @@ import { Search } from './screens/search/Search'
 import { Saved } from './screens/saved/Saved'
 import { Settings } from './screens/profile/Settings'
 import { Profile } from './screens/profile/Profile'
+import { PatternGuide } from './screens/patterns/PatternGuide'
 import { ComingSoon } from './screens/ComingSoon'
 import { Landing } from './screens/landing/Landing'
 import { ErrorScreen, NotFound } from './screens/NotFound'
@@ -46,6 +47,7 @@ const router = createBrowserRouter(createRoutesFromElements(
               <Route path="publicar" element={<AddPost />} />
               <Route path="perfil/ajustes" element={<Settings />} />
               <Route path="perfil/guia" element={<BeginnerGuide fromProfile />} />
+              <Route path="patrones" element={<PatternGuide />} />
               <Route path="proximamente" element={<ComingSoon />} />
             </Route>
             </Route>

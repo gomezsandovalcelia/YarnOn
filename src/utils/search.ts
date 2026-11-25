@@ -11,14 +11,21 @@ const normalize = (text: string) =>
     .replace(/[̀-ͯ]/g, '')
     .replace(/(3|tres)\s+colores/g, 'tricolor')
 
-const tokenize = (text: string) =>
-  normalize(text)
+const tokenize = (text: string) => {
+  const words = normalize(text)
     .split(/[^a-z0-9ñ.]+/)
-    .filter((t) => t.length > 1 && !STOPWORDS.has(t))
+    .map((t) => t.replace(/^\.+|\.+$/g, '')) // el punto solo cuenta entre cifras: "3.5"
+    .filter(Boolean)
+  const useful = words.filter((t) => t.length > 1 && !STOPWORDS.has(t))
+  // Solo palabras vacías ("con"): se buscan tal cual
+  return useful.length > 0 ? useful : words
+}
 
-/** Acepta singular/plural: "bolsos" encuentra "bolso" y al revés */
+/** Acepta singular/plural: "bolsos" encuentra "bolso", "flores" encuentra "flor" y al revés */
 const matchesToken = (haystack: string, token: string) =>
-  haystack.includes(token) || (token.endsWith('s') && haystack.includes(token.slice(0, -1)))
+  haystack.includes(token) ||
+  (token.endsWith('s') && haystack.includes(token.slice(0, -1))) ||
+  (token.length > 4 && token.endsWith('es') && haystack.includes(token.slice(0, -2)))
 
 /**
  * Busca publicaciones: deben aparecer todas las palabras de la búsqueda
@@ -27,6 +34,8 @@ const matchesToken = (haystack: string, token: string) =>
  */
 export function searchPosts(posts: Post[], query: string, tags: Tags): Post[] {
   const tokens = tokenize(query)
+  // Solo signos o emojis: no hay nada que buscar
+  if (query.trim() && tokens.length === 0) return []
 
   return posts
     .filter((p) => (Object.keys(tags) as (keyof Tags)[]).every((k) => !tags[k] || p[k] === tags[k]))
@@ -40,4 +49,22 @@ export function searchPosts(posts: Post[], query: string, tags: Tags): Post[] {
     .filter((r): r is { p: Post; score: number } => r !== null)
     .sort((a, b) => b.score - a.score)
     .map((r) => r.p)
+}
+
+/** Cada palabra buscada debe ser el principio de alguna palabra de los textos: "dc" encuentra "dc2tog", pero no "hdc" */
+export function matchesPrefixes(texts: string[], query: string): boolean {
+  const split = (text: string) => normalize(text).split(/[^a-z0-9]+/).filter(Boolean)
+  const words = texts.flatMap(split)
+  return split(query).every((t) => words.some((w) => w.startsWith(t)))
+}
+
+const tagKeys = ['level', 'material', 'thickness', 'needle'] as const
+
+/** Otros proyectos para seguir mirando: primero los que comparten más etiquetas. */
+export function relatedPosts(posts: Post[], post: Post, limit = 18): Post[] {
+  const shared = (other: Post) => tagKeys.filter((k) => post[k] && post[k] === other[k]).length
+  return posts
+    .filter((p) => p.id !== post.id)
+    .sort((a, b) => shared(b) - shared(a)) // orden estable: a igualdad, el del feed
+    .slice(0, limit)
 }

@@ -1,0 +1,47 @@
+/* Símbolos y diagramas de la guía de patrones: heredan el color del texto */
+.stitch-symbol,
+.diagram {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  color: var(--primario);
+  stroke-width: 1.75;
+}
+
+.diagram--row {
+  max-width: 260px;
+}
+
+.diagram__base {
+  color: var(--texto-suave);
+  stroke: currentColor;
+}
+
+/* Filas o vueltas alternas; además llevan su número, para no depender solo del color */
+.diagram__odd {
+  color: var(--primario);
+  stroke: currentColor;
+}
+
+.diagram__even {
+  color: var(--acento);
+  stroke: currentColor;
+}
+
+.diagram__number {
+  fill: var(--texto);
+  stroke: none;
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
