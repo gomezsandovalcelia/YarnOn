@@ -1,0 +1,2417 @@
+diff --git a/index.html b/index.html
+index 3a45fa6..374c42b 100644
+--- a/index.html
++++ b/index.html
+@@ -7,7 +7,7 @@
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <link rel="alternate icon" type="image/png" href="/favicon.png" />
+     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+-    <meta name="theme-color" content="#663f4f" />
++    <meta name="theme-color" content="#354e41" />
+     <link rel="preconnect" href="https://fonts.googleapis.com" />
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..800&display=swap" rel="stylesheet" />
+diff --git a/public/apple-touch-icon.png b/public/apple-touch-icon.png
+index c24712a0485edc4e9d25e75c829265160e22e17b..36e77092d5f2b6bd76a5065166cc2ef7b8776197 100644
+GIT binary patch
+literal 2905
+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
+SqEUK04PaqnV_bgJJK=wobU{4;
+
+literal 3763
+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
+SE@iJ6GWAE=Ds@WFBL4*z#u$|V
+
+diff --git a/public/default-avatar.svg b/public/default-avatar.svg
+index 50bb295..f0e570c 100644
+--- a/public/default-avatar.svg
++++ b/public/default-avatar.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#e8e0e4"/><circle cx="50" cy="37" r="18" fill="#663f4f"/><path d="M17 91c0-42 66-42 66 0" fill="#663f4f"/></svg>
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#CEDAC5"/><circle cx="50" cy="37" r="18" fill="#354E41"/><path d="M17 91c0-42 66-42 66 0" fill="#354E41"/></svg>
+diff --git a/public/favicon.png b/public/favicon.png
+index f30041263ba3b9d4685f80b226834cbf06afffd1..ff225c99c0ba17d10931238ca78b212105d9e36c 100644
+GIT binary patch
+delta 1355
+zcmV-R1+@Bt58VooBYy=FNkl<ZcmeE~%}y0D6vsP*JcGpe0umRRfJR)XL>HQ1Fn$Dg
+z`T$1VYt-mojSrwZjUSOnq6-Y_LX2Xf3xhA92A%=9<M~Y}40C5XA8m)ry^#KCd)hfY
+z|9?+=@10PU_!}A@J#gUk=<VUt$EF2;1<Qh{!$3^LHchO=Tz`U^G72D$&JT|roef&i
+z*GNUT#NlzlE<vB5(+V*W+i_wgX4#<6a4-d$DZs&#M|Tg6jlLE~&s7i{GCAn*u@N}H
+z1x{J9wh1sicI-&2KbQ-GXguqIt!RS_oZyy@e}e$=gg{Npqya&<l>sH(VvY%BYXZb6
+z5~yb~)-UMR(tj@^Jd3%mGF%g2Wk>i(Yy*N?W#8c5TF-65Lj$W^<E3K(xG6a&v8Cd_
+zOJ^t4!<+YFe0n;m=vQ=+IUPaqr{T&ki@_Dnv||Ax6<woK6$E+t+=Qam&(gOImgf;w
+z`=rKi+J?O@qNsJ9XTu@+k|T`~LFIB;c0cPOg3Yqq+JBNl+xk-S@ecPeY^hUqotXkM
+zjTNo8-*BJU_)V`1_fXRRaC)Fu`f%qC80;0o89WCOU}wfaub6fs06!vng>af@9|EL}
+zUENQU+ZG_LNU!y`GoaUYJk57I1Ja6A>HnPnRb_hVxh}u%7A@*61NQCN8t(_J1o&ad
+z0Mic|(|@isx%<RnCBV<$?vFsznPVjY3g&^G1bO3~Vz&~Y=n|~Do4g6~^)e+-a4P|D
+zY7zl5kYZjD$QI@o&2v3&Ex_Yfyh+aw3sOZQK;Gs1zWiv~N2~=P13<g$bqgZsx4RHU
+z5Nd#(dVO}YEo%V?w<rskqrq+?2sP05&8nRUKz{~2erY}mn?<l_T_*yt$P>8>ni7G`
+z0URZ2)~^d^0uVqGB5+@5aFl2x1nbv<QvnD75w707L9;O+MBPkqE&!~#6OLRQR~!jI
+zAG=Rf{nDjl@gjhBPBs8C0w9JS>y+B70Hh^nRDaf!s=kQV{bA-s08Je7w0)7*e#xx5
+z$A8SZ0Nlt;5Qi|w3UJJ{7*%Vh0zlqpnnMo4T(H!L0I=7EGXa_)4@q0X_(;N;0CjgB
+zLV$D3u2Lrh^xbwM0J~o%P>2GE0-egVIme8d{1lCwp3NI`B0!#VZ6|O@YS0IId^2k&
+z0+`aDl!ka&!X{s)x6pM(v=*S~bDq>L8-HBUQL5sr?3&gBlwGK39zvRSpG+$9!FW}8
+z7occY2^jKxd7|AktOej~gS^1mRelR(2?25JWyt$Te_}>}6&f}u^G;9;ffx|hHTI&l
+zeWkywyMh3V(y%II04VE(oi95V^1gOoVpv3gd1+XeGFeb{5k&P!o^a;FKn0&^*?)py
+z`MkIFlYHK_zoc*4a1UFddP~Oz5P_7n^@Shb<cSgP;rGdzZz_tuU~mCamhbp=gwVtx
+zPuoR21|PF<=MGRo5Z*UTtTmJr0x|LkVF!=~v}-L`@gYh72RsrB@a@gaizo^vF}Mao
+z0LYOUAl;_l6mj^$70$F{0ci9sw|}lky&&*jnk1V+W?_|UJhUdj*LNTPs7OtSbxF{z
+zWeJWk*HwmV0??nE`tV66oRD@SnIP*lSr*_Hb4;wdK>+Mb2$!N^&I$c)09@b%w=|zN
+z0hmCFe4m;*6R6;V^k)TIv&hFg9N+?{EE1Ul=!x8vb8kKzj>6!eIJzVD_e6q!0_z`8
+z;=@TvI3Xrtdrz#yJU8`m1P+NgZO#7x00960@`~j<00006Nkl<Z0|3R!TVKgit~LMw
+N002ovPDHLkV1ntwZz=!)
+
+delta 1908
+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
+
+diff --git a/public/favicon.svg b/public/favicon.svg
+index ffaa320..2c7826b 100644
+--- a/public/favicon.svg
++++ b/public/favicon.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#663f4f"/><g transform="translate(40.5 9)"><g fill="none" stroke="#fabed7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V50C12 71 24 84 43 84C62 84 74 71 74 50V20V100C74 128 61 142 42 142C23 142 11 128 19 114C28 99 62 104 92 92"/></g></g></svg>
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#354E41"/><g transform="translate(40.5 9)"><g fill="none" stroke="#F6F5F1" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V50C12 71 24 84 43 84C62 84 74 71 74 50V20V100C74 128 61 142 42 142C23 142 11 128 19 114C28 99 62 104 92 92"/></g></g></svg>
+diff --git a/src/assets/icons/add-plus.svg b/src/assets/icons/add-plus.svg
+index 256b4d1..6753ae2 100644
+--- a/src/assets/icons/add-plus.svg
++++ b/src/assets/icons/add-plus.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Add_Plus">
+-<path id="Vector" d="M6 12H12M12 12H18M12 12V18M12 12V6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M6 12H12M12 12H18M12 12V18M12 12V6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/bookmark-filled.svg b/src/assets/icons/bookmark-filled.svg
+index 5e47bb7..b3f2799 100644
+--- a/src/assets/icons/bookmark-filled.svg
++++ b/src/assets/icons/bookmark-filled.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Bookmark_01">
+-<path id="Vector" d="M6 7.2002V16.6854C6 18.0464 6 18.7268 6.20412 19.1433C6.58245 19.9151 7.41157 20.3588 8.26367 20.2454C8.7234 20.1842 9.28964 19.8067 10.4221 19.0518L10.4248 19.0499C10.8737 18.7507 11.0981 18.6011 11.333 18.5181C11.7642 18.3656 12.2348 18.3656 12.666 18.5181C12.9013 18.6012 13.1266 18.7515 13.5773 19.0519C14.7098 19.8069 15.2767 20.1841 15.7364 20.2452C16.5885 20.3586 17.4176 19.9151 17.7959 19.1433C18 18.7269 18 18.0462 18 16.6854V7.19691C18 6.07899 18 5.5192 17.7822 5.0918C17.5905 4.71547 17.2837 4.40973 16.9074 4.21799C16.4796 4 15.9203 4 14.8002 4H9.2002C8.08009 4 7.51962 4 7.0918 4.21799C6.71547 4.40973 6.40973 4.71547 6.21799 5.0918C6 5.51962 6 6.08009 6 7.2002Z" fill="#663F4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M6 7.2002V16.6854C6 18.0464 6 18.7268 6.20412 19.1433C6.58245 19.9151 7.41157 20.3588 8.26367 20.2454C8.7234 20.1842 9.28964 19.8067 10.4221 19.0518L10.4248 19.0499C10.8737 18.7507 11.0981 18.6011 11.333 18.5181C11.7642 18.3656 12.2348 18.3656 12.666 18.5181C12.9013 18.6012 13.1266 18.7515 13.5773 19.0519C14.7098 19.8069 15.2767 20.1841 15.7364 20.2452C16.5885 20.3586 17.4176 19.9151 17.7959 19.1433C18 18.7269 18 18.0462 18 16.6854V7.19691C18 6.07899 18 5.5192 17.7822 5.0918C17.5905 4.71547 17.2837 4.40973 16.9074 4.21799C16.4796 4 15.9203 4 14.8002 4H9.2002C8.08009 4 7.51962 4 7.0918 4.21799C6.71547 4.40973 6.40973 4.71547 6.21799 5.0918C6 5.51962 6 6.08009 6 7.2002Z" fill="#354E41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/bookmark.svg b/src/assets/icons/bookmark.svg
+index 6da6ebe..b99cc38 100644
+--- a/src/assets/icons/bookmark.svg
++++ b/src/assets/icons/bookmark.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Bookmark_01">
+-<path id="Vector" d="M6 16.6854V7.2002C6 6.08009 6 5.51962 6.21799 5.0918C6.40973 4.71547 6.71547 4.40973 7.0918 4.21799C7.51962 4 8.08009 4 9.2002 4H14.8002C15.9203 4 16.4796 4 16.9074 4.21799C17.2837 4.40973 17.5905 4.71547 17.7822 5.0918C18 5.5192 18 6.07899 18 7.19691V16.6854C18 18.0462 18 18.7269 17.7959 19.1433C17.4176 19.9151 16.5885 20.3586 15.7364 20.2452C15.2767 20.1841 14.7098 19.8069 13.5773 19.0519C13.1266 18.7515 12.9013 18.6012 12.666 18.5181C12.2348 18.3656 11.7642 18.3656 11.333 18.5181C11.0981 18.6011 10.8737 18.7507 10.4248 19.0499L10.4221 19.0518C9.28964 19.8067 8.7234 20.1842 8.26367 20.2454C7.41157 20.3588 6.58245 19.9151 6.20412 19.1433C6 18.7268 6 18.0464 6 16.6854Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M6 16.6854V7.2002C6 6.08009 6 5.51962 6.21799 5.0918C6.40973 4.71547 6.71547 4.40973 7.0918 4.21799C7.51962 4 8.08009 4 9.2002 4H14.8002C15.9203 4 16.4796 4 16.9074 4.21799C17.2837 4.40973 17.5905 4.71547 17.7822 5.0918C18 5.5192 18 6.07899 18 7.19691V16.6854C18 18.0462 18 18.7269 17.7959 19.1433C17.4176 19.9151 16.5885 20.3586 15.7364 20.2452C15.2767 20.1841 14.7098 19.8069 13.5773 19.0519C13.1266 18.7515 12.9013 18.6012 12.666 18.5181C12.2348 18.3656 11.7642 18.3656 11.333 18.5181C11.0981 18.6011 10.8737 18.7507 10.4248 19.0499L10.4221 19.0518C9.28964 19.8067 8.7234 20.1842 8.26367 20.2454C7.41157 20.3588 6.58245 19.9151 6.20412 19.1433C6 18.7268 6 18.0464 6 16.6854Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/chat-circle.svg b/src/assets/icons/chat-circle.svg
+index cdacafc..5fe51d3 100644
+--- a/src/assets/icons/chat-circle.svg
++++ b/src/assets/icons/chat-circle.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Chat_Circle">
+-<path id="Vector" d="M11.9996 21C10.3645 21 8.83126 20.5639 7.50977 19.8018L7.50563 19.7994C7.37783 19.7257 7.31368 19.6887 7.25293 19.6719C7.19578 19.6561 7.14475 19.6507 7.08559 19.6548C7.02214 19.6591 6.95537 19.6813 6.82405 19.7251L4.51758 20.4939L4.51155 20.4962C4.02705 20.6577 3.78482 20.7384 3.62305 20.6807C3.48169 20.6303 3.36979 20.5187 3.31938 20.3774C3.26157 20.2152 3.34268 19.9719 3.50489 19.4853L3.50586 19.4823L4.27468 17.1758C4.3186 17.044 4.34003 16.9781 4.34437 16.9146C4.34842 16.8554 4.34401 16.804 4.32821 16.7469C4.31146 16.6863 4.27448 16.6221 4.20114 16.495L4.19819 16.4899C3.43604 15.1684 3 13.6351 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9702 21 11.9996 21Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M11.9996 21C10.3645 21 8.83126 20.5639 7.50977 19.8018L7.50563 19.7994C7.37783 19.7257 7.31368 19.6887 7.25293 19.6719C7.19578 19.6561 7.14475 19.6507 7.08559 19.6548C7.02214 19.6591 6.95537 19.6813 6.82405 19.7251L4.51758 20.4939L4.51155 20.4962C4.02705 20.6577 3.78482 20.7384 3.62305 20.6807C3.48169 20.6303 3.36979 20.5187 3.31938 20.3774C3.26157 20.2152 3.34268 19.9719 3.50489 19.4853L3.50586 19.4823L4.27468 17.1758C4.3186 17.044 4.34003 16.9781 4.34437 16.9146C4.34842 16.8554 4.34401 16.804 4.32821 16.7469C4.31146 16.6863 4.27448 16.6221 4.20114 16.495L4.19819 16.4899C3.43604 15.1684 3 13.6351 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9702 21 11.9996 21Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/chevron-left.svg b/src/assets/icons/chevron-left.svg
+index 0454ab6..2840103 100644
+--- a/src/assets/icons/chevron-left.svg
++++ b/src/assets/icons/chevron-left.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Chevron_Left_MD">
+-<path id="Vector" d="M14 16L10 12L14 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M14 16L10 12L14 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/chevron-right-light.svg b/src/assets/icons/chevron-right-light.svg
+index 63b0378..b3bbe7a 100644
+--- a/src/assets/icons/chevron-right-light.svg
++++ b/src/assets/icons/chevron-right-light.svg
+@@ -1,3 +1,3 @@
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+-<path d="M10 8L14 12L10 16" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
++<path d="M10 8L14 12L10 16" stroke="#F6F5F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+diff --git a/src/assets/icons/close-circle.svg b/src/assets/icons/close-circle.svg
+index 71dafc2..4b98ca4 100644
+--- a/src/assets/icons/close-circle.svg
++++ b/src/assets/icons/close-circle.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Close_Circle">
+-<path id="Vector" d="M9 9L11.9999 11.9999M11.9999 11.9999L14.9999 14.9999M11.9999 11.9999L9 14.9999M11.9999 11.9999L14.9999 9M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M9 9L11.9999 11.9999M11.9999 11.9999L14.9999 14.9999M11.9999 11.9999L9 14.9999M11.9999 11.9999L14.9999 9M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/edit-pencil.svg b/src/assets/icons/edit-pencil.svg
+index 835edc7..e4c5bde 100644
+--- a/src/assets/icons/edit-pencil.svg
++++ b/src/assets/icons/edit-pencil.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Edit_Pencil_01">
+-<path id="Vector" d="M14 9.33347L4.66667 18.6668V23.3335L9.33333 23.3334L18.6667 14.0001M14 9.33347L17.3467 5.98671L17.3487 5.98472C17.8094 5.52403 18.0402 5.29327 18.3062 5.20684C18.5405 5.13071 18.7929 5.13071 19.0273 5.20684C19.2931 5.29321 19.5236 5.5237 19.9836 5.98375L22.0134 8.01351C22.4754 8.47553 22.7065 8.70664 22.7931 8.97303C22.8692 9.20734 22.8692 9.45975 22.793 9.69406C22.7065 9.96026 22.4758 10.191 22.0144 10.6524L22.0134 10.6534L18.6667 14.0001M14 9.33347L18.6667 14.0001" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M14 9.33347L4.66667 18.6668V23.3335L9.33333 23.3334L18.6667 14.0001M14 9.33347L17.3467 5.98671L17.3487 5.98472C17.8094 5.52403 18.0402 5.29327 18.3062 5.20684C18.5405 5.13071 18.7929 5.13071 19.0273 5.20684C19.2931 5.29321 19.5236 5.5237 19.9836 5.98375L22.0134 8.01351C22.4754 8.47553 22.7065 8.70664 22.7931 8.97303C22.8692 9.20734 22.8692 9.45975 22.793 9.69406C22.7065 9.96026 22.4758 10.191 22.0144 10.6524L22.0134 10.6534L18.6667 14.0001M14 9.33347L18.6667 14.0001" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/file-upload.svg b/src/assets/icons/file-upload.svg
+index 2786a8b..9e8594a 100644
+--- a/src/assets/icons/file-upload.svg
++++ b/src/assets/icons/file-upload.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="File_Upload">
+-<path id="Vector" d="M12 18V12M15 14L12 12L9 14M13 3.00087C12.9045 3 12.7973 3 12.6747 3H8.2002C7.08009 3 6.51962 3 6.0918 3.21799C5.71547 3.40973 5.40973 3.71547 5.21799 4.0918C5 4.51962 5 5.08009 5 6.2002V17.8002C5 18.9203 5 19.4801 5.21799 19.9079C5.40973 20.2842 5.71547 20.5905 6.0918 20.7822C6.51921 21 7.079 21 8.19694 21L15.8031 21C16.921 21 17.48 21 17.9074 20.7822C18.2837 20.5905 18.5905 20.2842 18.7822 19.9079C19 19.4805 19 18.9215 19 17.8036V9.32568C19 9.20296 19 9.09561 18.9991 9M13 3.00087C13.2856 3.00347 13.4663 3.01385 13.6388 3.05526C13.8429 3.10425 14.0379 3.18526 14.2168 3.29492C14.4186 3.41857 14.5918 3.59182 14.9375 3.9375L18.063 7.06298C18.4089 7.40889 18.5809 7.58136 18.7046 7.78319C18.8142 7.96214 18.8953 8.15726 18.9443 8.36133C18.9857 8.53376 18.9963 8.71451 18.9991 9M13 3.00087V5.8C13 6.9201 13 7.47977 13.218 7.90759C13.4097 8.28392 13.7155 8.59048 14.0918 8.78223C14.5192 9 15.079 9 16.1969 9H18.9991M18.9991 9H19.0002" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M12 18V12M15 14L12 12L9 14M13 3.00087C12.9045 3 12.7973 3 12.6747 3H8.2002C7.08009 3 6.51962 3 6.0918 3.21799C5.71547 3.40973 5.40973 3.71547 5.21799 4.0918C5 4.51962 5 5.08009 5 6.2002V17.8002C5 18.9203 5 19.4801 5.21799 19.9079C5.40973 20.2842 5.71547 20.5905 6.0918 20.7822C6.51921 21 7.079 21 8.19694 21L15.8031 21C16.921 21 17.48 21 17.9074 20.7822C18.2837 20.5905 18.5905 20.2842 18.7822 19.9079C19 19.4805 19 18.9215 19 17.8036V9.32568C19 9.20296 19 9.09561 18.9991 9M13 3.00087C13.2856 3.00347 13.4663 3.01385 13.6388 3.05526C13.8429 3.10425 14.0379 3.18526 14.2168 3.29492C14.4186 3.41857 14.5918 3.59182 14.9375 3.9375L18.063 7.06298C18.4089 7.40889 18.5809 7.58136 18.7046 7.78319C18.8142 7.96214 18.8953 8.15726 18.9443 8.36133C18.9857 8.53376 18.9963 8.71451 18.9991 9M13 3.00087V5.8C13 6.9201 13 7.47977 13.218 7.90759C13.4097 8.28392 13.7155 8.59048 14.0918 8.78223C14.5192 9 15.079 9 16.1969 9H18.9991M18.9991 9H19.0002" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/heart-filled.svg b/src/assets/icons/heart-filled.svg
+index a8a65af..8eac8b0 100644
+--- a/src/assets/icons/heart-filled.svg
++++ b/src/assets/icons/heart-filled.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Heart_01">
+-<path id="Vector" d="M12 7.69428C10 2.99984 3 3.49984 3 9.49987C3 15.4999 12 20.5001 12 20.5001C12 20.5001 21 15.4999 21 9.49987C21 3.49984 14 2.99984 12 7.69428Z" fill="#FABED7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M12 7.69428C10 2.99984 3 3.49984 3 9.49987C3 15.4999 12 20.5001 12 20.5001C12 20.5001 21 15.4999 21 9.49987C21 3.49984 14 2.99984 12 7.69428Z" fill="#BDB7AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#797269"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/heart.svg b/src/assets/icons/heart.svg
+index 82995aa..2ffd2e5 100644
+--- a/src/assets/icons/heart.svg
++++ b/src/assets/icons/heart.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Heart_01">
+-<path id="Vector" d="M3 9.49987C3 3.49984 10 2.99984 12 7.69428C14 2.99984 21 3.49984 21 9.49987C21 15.4999 12 20.5001 12 20.5001C12 20.5001 3 15.4999 3 9.49987Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M3 9.49987C3 3.49984 10 2.99984 12 7.69428C14 2.99984 21 3.49984 21 9.49987C21 15.4999 12 20.5001 12 20.5001C12 20.5001 3 15.4999 3 9.49987Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/map.svg b/src/assets/icons/map.svg
+index 80529c4..15c9f10 100644
+--- a/src/assets/icons/map.svg
++++ b/src/assets/icons/map.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Map">
+-<path id="Vector" d="M15 6V21M9 18L15 21L21 18V3L15 6M9 18L3 21V6L9 3L15 6M9 18V3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M15 6V21M9 18L15 21L21 18V3L15 6M9 18L3 21V6L9 3L15 6M9 18V3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/play.svg b/src/assets/icons/play.svg
+index 00bb316..5cc7b0c 100644
+--- a/src/assets/icons/play.svg
++++ b/src/assets/icons/play.svg
+@@ -1,3 +1,3 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.9186" height="17.25" viewBox="0 0 19.9186 17.25" fill="none" xmlns="http://www.w3.org/2000/svg">
+-<path id="Polygon 1" d="M9.95929 0L19.9186 17.25H0L9.95929 0Z" fill="#FFFDF2"/>
++<path id="Polygon 1" d="M9.95929 0L19.9186 17.25H0L9.95929 0Z" fill="#F6F5F1"/>
+ </svg>
+diff --git a/src/assets/icons/profile-divider.svg b/src/assets/icons/profile-divider.svg
+index f74074c..e7c59ab 100644
+--- a/src/assets/icons/profile-divider.svg
++++ b/src/assets/icons/profile-divider.svg
+@@ -1,3 +1,3 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="359.001" height="1" viewBox="0 0 359.001 1" fill="none" xmlns="http://www.w3.org/2000/svg">
+-<line id="Line 1" y1="0.5" x2="359.001" y2="0.5" stroke="#E8E0E4"/>
++<line id="Line 1" y1="0.5" x2="359.001" y2="0.5" stroke="#DCD9D2"/>
+ </svg>
+diff --git a/src/assets/icons/search.svg b/src/assets/icons/search.svg
+index 65a757b..9bb0092 100644
+--- a/src/assets/icons/search.svg
++++ b/src/assets/icons/search.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Search_Magnifying_Glass">
+-<path id="Vector" d="M15 15L21 21M10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10C17 13.866 13.866 17 10 17Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6B6266"/>
++<path id="Vector" d="M15 15L21 21M10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10C17 13.866 13.866 17 10 17Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#58554E"/>
+ </g>
+ </svg>
+diff --git a/src/assets/icons/trash.svg b/src/assets/icons/trash.svg
+index 02aeab1..6ee4f1a 100644
+--- a/src/assets/icons/trash.svg
++++ b/src/assets/icons/trash.svg
+@@ -1,3 +1,3 @@
+ <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+-  <path d="M4.6667 7H23.3333M10.5 7V4.6667H17.5V7M7 7L8.1667 23.3333H19.8333L21 7M11.6667 11.6667V18.6667M16.3333 11.6667V18.6667" stroke="#6B6266" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
++  <path d="M4.6667 7H23.3333M10.5 7V4.6667H17.5V7M7 7L8.1667 23.3333H19.8333L21 7M11.6667 11.6667V18.6667M16.3333 11.6667V18.6667" stroke="#58554E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+diff --git a/src/assets/landing/arrow-right.svg b/src/assets/landing/arrow-right.svg
+index 5f9d940..46be009 100644
+--- a/src/assets/landing/arrow-right.svg
++++ b/src/assets/landing/arrow-right.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M3.33333 8H12.6667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+-<path id="Vector_2" d="M8 3.33333L12.6667 8L8 12.6667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
++<path id="Vector" d="M3.33333 8H12.6667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F6F5F1"/>
++<path id="Vector_2" d="M8 3.33333L12.6667 8L8 12.6667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F6F5F1"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/bookmark-badge.svg b/src/assets/landing/bookmark-badge.svg
+index 31194a1..dcceab2 100644
+--- a/src/assets/landing/bookmark-badge.svg
++++ b/src/assets/landing/bookmark-badge.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M10.2917 11.375L6.5 9.20833L2.70833 11.375V2.70833C2.70833 2.42102 2.82247 2.14547 3.02563 1.9423C3.2288 1.73914 3.50435 1.625 3.79167 1.625H9.20833C9.49565 1.625 9.7712 1.73914 9.97437 1.9423C10.1775 2.14547 10.2917 2.42102 10.2917 2.70833V11.375Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#708DB5"/>
++<path id="Vector" d="M10.2917 11.375L6.5 9.20833L2.70833 11.375V2.70833C2.70833 2.42102 2.82247 2.14547 3.02563 1.9423C3.2288 1.73914 3.50435 1.625 3.79167 1.625H9.20833C9.49565 1.625 9.7712 1.73914 9.97437 1.9423C10.1775 2.14547 10.2917 2.42102 10.2917 2.70833V11.375Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#78947A"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/card-bookmark.svg b/src/assets/landing/card-bookmark.svg
+index f19af26..dfc0f34 100644
+--- a/src/assets/landing/card-bookmark.svg
++++ b/src/assets/landing/card-bookmark.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M11.0833 12.25L7 9.91667L2.91667 12.25V2.91667C2.91667 2.60725 3.03958 2.3105 3.25838 2.09171C3.47717 1.87292 3.77391 1.75 4.08333 1.75H9.91667C10.2261 1.75 10.5228 1.87292 10.7416 2.09171C10.9604 2.3105 11.0833 2.60725 11.0833 2.91667V12.25Z" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#708DB5"/>
++<path id="Vector" d="M11.0833 12.25L7 9.91667L2.91667 12.25V2.91667C2.91667 2.60725 3.03958 2.3105 3.25838 2.09171C3.47717 1.87292 3.77391 1.75 4.08333 1.75H9.91667C10.2261 1.75 10.5228 1.87292 10.7416 2.09171C10.9604 2.3105 11.0833 2.60725 11.0833 2.91667V12.25Z" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#78947A"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/card-comment.svg b/src/assets/landing/card-comment.svg
+index 26c8ff5..9576dd4 100644
+--- a/src/assets/landing/card-comment.svg
++++ b/src/assets/landing/card-comment.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M4.9375 12.5C6.13036 13.1119 7.50255 13.2777 8.8068 12.9674C10.1111 12.6571 11.2616 11.8911 12.0511 10.8076C12.8406 9.72408 13.2171 8.39419 13.1129 7.0576C13.0086 5.72101 12.4304 4.46561 11.4824 3.51762C10.5344 2.56964 9.27899 1.99141 7.9424 1.88714C6.60581 1.78286 5.27592 2.1594 4.19239 2.9489C3.10886 3.7384 2.34293 4.88894 2.03264 6.1932C1.72235 7.49745 1.88809 8.86964 2.5 10.0625L1.25 13.75L4.9375 12.5Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#8B5E6E"/>
++<path id="Vector" d="M4.9375 12.5C6.13036 13.1119 7.50255 13.2777 8.8068 12.9674C10.1111 12.6571 11.2616 11.8911 12.0511 10.8076C12.8406 9.72408 13.2171 8.39419 13.1129 7.0576C13.0086 5.72101 12.4304 4.46561 11.4824 3.51762C10.5344 2.56964 9.27899 1.99141 7.9424 1.88714C6.60581 1.78286 5.27592 2.1594 4.19239 2.9489C3.10886 3.7384 2.34293 4.88894 2.03264 6.1932C1.72235 7.49745 1.88809 8.86964 2.5 10.0625L1.25 13.75L4.9375 12.5Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#797269"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/card-heart.svg b/src/assets/landing/card-heart.svg
+index 9977b56..3f76b83 100644
+--- a/src/assets/landing/card-heart.svg
++++ b/src/assets/landing/card-heart.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M11.875 8.75C12.8063 7.8375 13.75 6.74375 13.75 5.3125C13.75 4.40082 13.3878 3.52648 12.7432 2.88182C12.0985 2.23716 11.2242 1.875 10.3125 1.875C9.2125 1.875 8.4375 2.1875 7.5 3.125C6.5625 2.1875 5.7875 1.875 4.6875 1.875C3.77582 1.875 2.90148 2.23716 2.25682 2.88182C1.61216 3.52648 1.25 4.40082 1.25 5.3125C1.25 6.75 2.1875 7.84375 3.125 8.75L7.5 13.125L11.875 8.75Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#8B5E6E"/>
++<path id="Vector" d="M11.875 8.75C12.8063 7.8375 13.75 6.74375 13.75 5.3125C13.75 4.40082 13.3878 3.52648 12.7432 2.88182C12.0985 2.23716 11.2242 1.875 10.3125 1.875C9.2125 1.875 8.4375 2.1875 7.5 3.125C6.5625 2.1875 5.7875 1.875 4.6875 1.875C3.77582 1.875 2.90148 2.23716 2.25682 2.88182C1.61216 3.52648 1.25 4.40082 1.25 5.3125C1.25 6.75 2.1875 7.84375 3.125 8.75L7.5 13.125L11.875 8.75Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#797269"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/cta-arrow.svg b/src/assets/landing/cta-arrow.svg
+index 029813d..a71cf92 100644
+--- a/src/assets/landing/cta-arrow.svg
++++ b/src/assets/landing/cta-arrow.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M3.75 9H14.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
+-<path id="Vector_2" d="M9 3.75L14.25 9L9 14.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M3.75 9H14.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
++<path id="Vector_2" d="M9 3.75L14.25 9L9 14.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/cta-icon.svg b/src/assets/landing/cta-icon.svg
+index 0a17c9d..5c087c6 100644
+--- a/src/assets/landing/cta-icon.svg
++++ b/src/assets/landing/cta-icon.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M100 150C127.614 150 150 127.614 150 100C150 72.3858 127.614 50 100 50C72.3858 50 50 72.3858 50 100C50 127.614 72.3858 150 100 150Z" fill="#FABED7"/>
++<path id="Vector" d="M100 150C127.614 150 150 127.614 150 100C150 72.3858 127.614 50 100 50C72.3858 50 50 72.3858 50 100C50 127.614 72.3858 150 100 150Z" fill="#BDB7AD"/>
+ <path id="Vector_2" d="M60 80C60.6662 79.5003 61.3324 79.0132 61.9987 78.5385M140 80C139.334 79.5003 138.668 79.0132 138.001 78.5385M64.4394 76.8552C65.8348 75.9248 67.2302 75.0492 68.6256 74.2283M71.2074 72.772C72.6806 71.9767 74.1537 71.2424 75.6269 70.5692M78.3492 69.3946C79.8967 68.7664 81.4442 68.2055 82.9917 67.712M85.8378 66.8803C87.4454 66.4534 89.053 66.0992 90.6606 65.8177M93.5932 65.3848C95.2348 65.1876 96.8765 65.0662 98.5181 65.0206M101.482 65.0206C103.124 65.0662 104.765 65.1876 106.407 65.3848M109.339 65.8177C110.947 66.0992 112.555 66.4534 114.162 66.8803M117.008 67.712C118.556 68.2055 120.103 68.7664 121.651 69.3946M124.373 70.5692C125.846 71.2424 127.319 71.9767 128.793 72.772M131.374 74.2283C132.77 75.0492 134.165 75.9248 135.561 76.8552" stroke-width="2" stroke="white"/>
+ <path id="Vector_3" d="M55 100C55.702 99.532 56.4041 99.0749 57.1061 98.6288M145 100C144.298 99.532 143.596 99.0749 142.894 98.6288M59.6679 97.0495C61.1222 96.1805 62.5766 95.3585 64.031 94.5835M66.7069 93.2106C68.2257 92.4615 69.7446 91.7636 71.2634 91.117M74.0517 89.9875C75.6296 89.3809 77.2076 88.8297 78.7855 88.3337M81.6723 87.4882C83.2984 87.0467 84.9246 86.6639 86.5507 86.3399M89.5129 85.8147C91.172 85.5569 92.831 85.3603 94.4901 85.2249M97.4934 85.0465C99.1645 84.9845 100.836 84.9845 102.507 85.0465M105.51 85.2249C107.169 85.3603 108.828 85.5569 110.487 85.8147M113.449 86.3399C115.075 86.6639 116.702 87.0467 118.328 87.4882M121.214 88.3337C122.792 88.8297 124.37 89.3809 125.948 89.9875M128.737 91.117C130.255 91.7636 131.774 92.4615 133.293 93.2106M135.969 94.5835C137.423 95.3585 138.878 96.1805 140.332 97.0495" stroke-width="2" stroke="white"/>
+ <path id="Vector_4" d="M60 120C60.6662 119.5 61.3324 119.013 61.9987 118.538M140 120C139.334 119.5 138.668 119.013 138.001 118.538M64.4394 116.855C65.8348 115.925 67.2302 115.049 68.6256 114.228M71.2074 112.772C72.6806 111.977 74.1537 111.242 75.6269 110.569M78.3492 109.395C79.8967 108.766 81.4442 108.206 82.9917 107.712M85.8378 106.88C87.4454 106.453 89.053 106.099 90.6606 105.818M93.5932 105.385C95.2348 105.188 96.8765 105.066 98.5181 105.021M101.482 105.021C103.124 105.066 104.765 105.188 106.407 105.385M109.339 105.818C110.947 106.099 112.555 106.453 114.162 106.88M117.008 107.712C118.556 108.206 120.103 108.766 121.651 109.395M124.373 110.569C125.846 111.242 127.319 111.977 128.793 112.772M131.374 114.228C132.77 115.049 134.165 115.925 135.561 116.855" stroke-width="2" stroke="white"/>
+diff --git a/src/assets/landing/cta-sparkle-1.svg b/src/assets/landing/cta-sparkle-1.svg
+index d11b8e9..f8d72e7 100644
+--- a/src/assets/landing/cta-sparkle-1.svg
++++ b/src/assets/landing/cta-sparkle-1.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Sparkle" opacity="0.4">
+-<path id="Vector" d="M16 3.2L17.92 14.08L28.8 16L17.92 17.92L16 28.8L14.08 17.92L3.2 16L14.08 14.08L16 3.2Z" fill="#FAF5AA"/>
++<path id="Vector" d="M16 3.2L17.92 14.08L28.8 16L17.92 17.92L16 28.8L14.08 17.92L3.2 16L14.08 14.08L16 3.2Z" fill="#DCD9D2"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/cta-sparkle-2.svg b/src/assets/landing/cta-sparkle-2.svg
+index 87a19f6..5b6d02b 100644
+--- a/src/assets/landing/cta-sparkle-2.svg
++++ b/src/assets/landing/cta-sparkle-2.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Sparkle" opacity="0.3">
+-<path id="Vector" d="M10 2L11.2 8.8L18 10L11.2 11.2L10 18L8.8 11.2L2 10L8.8 8.8L10 2Z" fill="#FABED7"/>
++<path id="Vector" d="M10 2L11.2 8.8L18 10L11.2 11.2L10 18L8.8 11.2L2 10L8.8 8.8L10 2Z" fill="#BDB7AD"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/cta-yarnball-1.svg b/src/assets/landing/cta-yarnball-1.svg
+index 59ba76c..d34d61c 100644
+--- a/src/assets/landing/cta-yarnball-1.svg
++++ b/src/assets/landing/cta-yarnball-1.svg
+@@ -1,10 +1,10 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="YarnBall" opacity="0.2">
+-<path id="Vector" opacity="0.85" d="M60 107.143C86.0363 107.143 107.143 86.0363 107.143 60C107.143 33.9637 86.0363 12.8571 60 12.8571C33.9637 12.8571 12.8571 33.9637 12.8571 60C12.8571 86.0363 33.9637 107.143 60 107.143Z" fill="#FABED7"/>
+-<path id="Vector_2" opacity="0.4" d="M21.4286 47.1429C47.1429 30 72.8571 30 98.5714 47.1429" stroke-width="3.21429" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_3" opacity="0.4" d="M17.1429 64.2857C45.7143 47.1429 74.2857 47.1429 102.857 64.2857" stroke-width="3.21429" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_4" opacity="0.4" d="M21.4286 81.4286C47.1429 64.2857 72.8571 64.2857 98.5714 81.4286" stroke-width="3.21429" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_5" opacity="0.5" d="M98.5714 34.2857C107.143 22.8571 110 14.2857 107.143 8.57143" stroke-width="4.28571" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_6" opacity="0.5" d="M107.143 13.9286C110.102 13.9286 112.5 11.5301 112.5 8.57143C112.5 5.61276 110.102 3.21429 107.143 3.21429C104.184 3.21429 101.786 5.61276 101.786 8.57143C101.786 11.5301 104.184 13.9286 107.143 13.9286Z" fill="#663F4F"/>
++<path id="Vector" opacity="0.85" d="M60 107.143C86.0363 107.143 107.143 86.0363 107.143 60C107.143 33.9637 86.0363 12.8571 60 12.8571C33.9637 12.8571 12.8571 33.9637 12.8571 60C12.8571 86.0363 33.9637 107.143 60 107.143Z" fill="#BDB7AD"/>
++<path id="Vector_2" opacity="0.4" d="M21.4286 47.1429C47.1429 30 72.8571 30 98.5714 47.1429" stroke-width="3.21429" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_3" opacity="0.4" d="M17.1429 64.2857C45.7143 47.1429 74.2857 47.1429 102.857 64.2857" stroke-width="3.21429" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_4" opacity="0.4" d="M21.4286 81.4286C47.1429 64.2857 72.8571 64.2857 98.5714 81.4286" stroke-width="3.21429" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_5" opacity="0.5" d="M98.5714 34.2857C107.143 22.8571 110 14.2857 107.143 8.57143" stroke-width="4.28571" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_6" opacity="0.5" d="M107.143 13.9286C110.102 13.9286 112.5 11.5301 112.5 8.57143C112.5 5.61276 110.102 3.21429 107.143 3.21429C104.184 3.21429 101.786 5.61276 101.786 8.57143C101.786 11.5301 104.184 13.9286 107.143 13.9286Z" fill="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/cta-yarnball-2.svg b/src/assets/landing/cta-yarnball-2.svg
+index 419a6f8..e06e4a7 100644
+--- a/src/assets/landing/cta-yarnball-2.svg
++++ b/src/assets/landing/cta-yarnball-2.svg
+@@ -1,10 +1,10 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="YarnBall" opacity="0.15">
+-<path id="Vector" opacity="0.85" d="M40 71.4286C57.3575 71.4286 71.4286 57.3575 71.4286 40C71.4286 22.6425 57.3575 8.57143 40 8.57143C22.6425 8.57143 8.57143 22.6425 8.57143 40C8.57143 57.3575 22.6425 71.4286 40 71.4286Z" fill="#FAF5AA"/>
+-<path id="Vector_2" opacity="0.4" d="M14.2857 31.4286C31.4286 20 48.5714 20 65.7143 31.4286" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_3" opacity="0.4" d="M11.4286 42.8571C30.4762 31.4286 49.5238 31.4286 68.5714 42.8571" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_4" opacity="0.4" d="M14.2857 54.2857C31.4286 42.8571 48.5714 42.8571 65.7143 54.2857" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_5" opacity="0.5" d="M65.7143 22.8571C71.4286 15.2381 73.3333 9.52381 71.4286 5.71428" stroke-width="2.85714" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_6" opacity="0.5" d="M71.4286 9.28571C73.401 9.28571 75 7.68673 75 5.71428C75 3.74184 73.401 2.14286 71.4286 2.14286C69.4561 2.14286 67.8571 3.74184 67.8571 5.71428C67.8571 7.68673 69.4561 9.28571 71.4286 9.28571Z" fill="#663F4F"/>
++<path id="Vector" opacity="0.85" d="M40 71.4286C57.3575 71.4286 71.4286 57.3575 71.4286 40C71.4286 22.6425 57.3575 8.57143 40 8.57143C22.6425 8.57143 8.57143 22.6425 8.57143 40C8.57143 57.3575 22.6425 71.4286 40 71.4286Z" fill="#DCD9D2"/>
++<path id="Vector_2" opacity="0.4" d="M14.2857 31.4286C31.4286 20 48.5714 20 65.7143 31.4286" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_3" opacity="0.4" d="M11.4286 42.8571C30.4762 31.4286 49.5238 31.4286 68.5714 42.8571" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_4" opacity="0.4" d="M14.2857 54.2857C31.4286 42.8571 48.5714 42.8571 65.7143 54.2857" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_5" opacity="0.5" d="M65.7143 22.8571C71.4286 15.2381 73.3333 9.52381 71.4286 5.71428" stroke-width="2.85714" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_6" opacity="0.5" d="M71.4286 9.28571C73.401 9.28571 75 7.68673 75 5.71428C75 3.74184 73.401 2.14286 71.4286 2.14286C69.4561 2.14286 67.8571 3.74184 67.8571 5.71428C67.8571 7.68673 69.4561 9.28571 71.4286 9.28571Z" fill="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/heart-badge.svg b/src/assets/landing/heart-badge.svg
+index 5a96742..a09757b 100644
+--- a/src/assets/landing/heart-badge.svg
++++ b/src/assets/landing/heart-badge.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M10.2917 7.58333C11.0988 6.7925 11.9167 5.84458 11.9167 4.60417C11.9167 3.81404 11.6028 3.05628 11.0441 2.49758C10.4854 1.93888 9.72762 1.625 8.9375 1.625C7.98417 1.625 7.3125 1.89583 6.5 2.70833C5.6875 1.89583 5.01583 1.625 4.0625 1.625C3.27238 1.625 2.51461 1.93888 1.95591 2.49758C1.39721 3.05628 1.08333 3.81404 1.08333 4.60417C1.08333 5.85 1.89583 6.79792 2.70833 7.58333L6.5 11.375L10.2917 7.58333Z" fill="#FABED7" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#FABED7"/>
++<path id="Vector" d="M10.2917 7.58333C11.0988 6.7925 11.9167 5.84458 11.9167 4.60417C11.9167 3.81404 11.6028 3.05628 11.0441 2.49758C10.4854 1.93888 9.72762 1.625 8.9375 1.625C7.98417 1.625 7.3125 1.89583 6.5 2.70833C5.6875 1.89583 5.01583 1.625 4.0625 1.625C3.27238 1.625 2.51461 1.93888 1.95591 2.49758C1.39721 3.05628 1.08333 3.81404 1.08333 4.60417C1.08333 5.85 1.89583 6.79792 2.70833 7.58333L6.5 11.375L10.2917 7.58333Z" fill="#BDB7AD" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#BDB7AD"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/hero-sparkle-1.svg b/src/assets/landing/hero-sparkle-1.svg
+index 37d3caf..2267dd4 100644
+--- a/src/assets/landing/hero-sparkle-1.svg
++++ b/src/assets/landing/hero-sparkle-1.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Sparkle" opacity="0.6">
+-<path id="Vector" d="M12 2.4L13.44 10.56L21.6 12L13.44 13.44L12 21.6L10.56 13.44L2.4 12L10.56 10.56L12 2.4Z" fill="#FAF5AA"/>
++<path id="Vector" d="M12 2.4L13.44 10.56L21.6 12L13.44 13.44L12 21.6L10.56 13.44L2.4 12L10.56 10.56L12 2.4Z" fill="#DCD9D2"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/hero-sparkle-2.svg b/src/assets/landing/hero-sparkle-2.svg
+index a067376..db3627d 100644
+--- a/src/assets/landing/hero-sparkle-2.svg
++++ b/src/assets/landing/hero-sparkle-2.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Sparkle" opacity="0.5">
+-<path id="Vector" d="M8 1.6L8.96 7.04L14.4 8L8.96 8.96L8 14.4L7.04 8.96L1.6 8L7.04 7.04L8 1.6Z" fill="#FABED7"/>
++<path id="Vector" d="M8 1.6L8.96 7.04L14.4 8L8.96 8.96L8 14.4L7.04 8.96L1.6 8L7.04 7.04L8 1.6Z" fill="#BDB7AD"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/hero-yarnball-1.svg b/src/assets/landing/hero-yarnball-1.svg
+index 1a16e63..b50cb6f 100644
+--- a/src/assets/landing/hero-yarnball-1.svg
++++ b/src/assets/landing/hero-yarnball-1.svg
+@@ -1,10 +1,10 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="YarnBall">
+-<path id="Vector" opacity="0.85" d="M40 71.4286C57.3575 71.4286 71.4286 57.3575 71.4286 40C71.4286 22.6425 57.3575 8.57143 40 8.57143C22.6425 8.57143 8.57143 22.6425 8.57143 40C8.57143 57.3575 22.6425 71.4286 40 71.4286Z" fill="#FABED7"/>
+-<path id="Vector_2" opacity="0.4" d="M14.2857 31.4286C31.4286 20 48.5714 20 65.7143 31.4286" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_3" opacity="0.4" d="M11.4286 42.8571C30.4762 31.4286 49.5238 31.4286 68.5714 42.8571" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_4" opacity="0.4" d="M14.2857 54.2857C31.4286 42.8571 48.5714 42.8571 65.7143 54.2857" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_5" opacity="0.5" d="M65.7143 22.8571C71.4286 15.2381 73.3333 9.52381 71.4286 5.71428" stroke-width="2.85714" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_6" opacity="0.5" d="M71.4286 9.28571C73.401 9.28571 75 7.68673 75 5.71428C75 3.74184 73.401 2.14286 71.4286 2.14286C69.4561 2.14286 67.8571 3.74184 67.8571 5.71428C67.8571 7.68673 69.4561 9.28571 71.4286 9.28571Z" fill="#663F4F"/>
++<path id="Vector" opacity="0.85" d="M40 71.4286C57.3575 71.4286 71.4286 57.3575 71.4286 40C71.4286 22.6425 57.3575 8.57143 40 8.57143C22.6425 8.57143 8.57143 22.6425 8.57143 40C8.57143 57.3575 22.6425 71.4286 40 71.4286Z" fill="#BDB7AD"/>
++<path id="Vector_2" opacity="0.4" d="M14.2857 31.4286C31.4286 20 48.5714 20 65.7143 31.4286" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_3" opacity="0.4" d="M11.4286 42.8571C30.4762 31.4286 49.5238 31.4286 68.5714 42.8571" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_4" opacity="0.4" d="M14.2857 54.2857C31.4286 42.8571 48.5714 42.8571 65.7143 54.2857" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_5" opacity="0.5" d="M65.7143 22.8571C71.4286 15.2381 73.3333 9.52381 71.4286 5.71428" stroke-width="2.85714" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_6" opacity="0.5" d="M71.4286 9.28571C73.401 9.28571 75 7.68673 75 5.71428C75 3.74184 73.401 2.14286 71.4286 2.14286C69.4561 2.14286 67.8571 3.74184 67.8571 5.71428C67.8571 7.68673 69.4561 9.28571 71.4286 9.28571Z" fill="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/hero-yarnball-2.svg b/src/assets/landing/hero-yarnball-2.svg
+index 07625a5..bf33bbd 100644
+--- a/src/assets/landing/hero-yarnball-2.svg
++++ b/src/assets/landing/hero-yarnball-2.svg
+@@ -1,10 +1,10 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="YarnBall">
+-<path id="Vector" opacity="0.85" d="M30 53.5714C43.0181 53.5714 53.5714 43.0181 53.5714 30C53.5714 16.9819 43.0181 6.42857 30 6.42857C16.9819 6.42857 6.42857 16.9819 6.42857 30C6.42857 43.0181 16.9819 53.5714 30 53.5714Z" fill="#708DB5"/>
+-<path id="Vector_2" opacity="0.4" d="M10.7143 23.5714C23.5714 15 36.4286 15 49.2857 23.5714" stroke-width="1.60714" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_3" opacity="0.4" d="M8.57143 32.1429C22.8571 23.5714 37.1429 23.5714 51.4286 32.1429" stroke-width="1.60714" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_4" opacity="0.4" d="M10.7143 40.7143C23.5714 32.1429 36.4286 32.1429 49.2857 40.7143" stroke-width="1.60714" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_5" opacity="0.5" d="M49.2857 17.1429C53.5714 11.4286 55 7.14286 53.5714 4.28572" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
+-<path id="Vector_6" opacity="0.5" d="M53.5714 6.96429C55.0508 6.96429 56.25 5.76505 56.25 4.28571C56.25 2.80638 55.0508 1.60714 53.5714 1.60714C52.0921 1.60714 50.8929 2.80638 50.8929 4.28571C50.8929 5.76505 52.0921 6.96429 53.5714 6.96429Z" fill="#663F4F"/>
++<path id="Vector" opacity="0.85" d="M30 53.5714C43.0181 53.5714 53.5714 43.0181 53.5714 30C53.5714 16.9819 43.0181 6.42857 30 6.42857C16.9819 6.42857 6.42857 16.9819 6.42857 30C6.42857 43.0181 16.9819 53.5714 30 53.5714Z" fill="#78947A"/>
++<path id="Vector_2" opacity="0.4" d="M10.7143 23.5714C23.5714 15 36.4286 15 49.2857 23.5714" stroke-width="1.60714" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_3" opacity="0.4" d="M8.57143 32.1429C22.8571 23.5714 37.1429 23.5714 51.4286 32.1429" stroke-width="1.60714" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_4" opacity="0.4" d="M10.7143 40.7143C23.5714 32.1429 36.4286 32.1429 49.2857 40.7143" stroke-width="1.60714" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_5" opacity="0.5" d="M49.2857 17.1429C53.5714 11.4286 55 7.14286 53.5714 4.28572" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
++<path id="Vector_6" opacity="0.5" d="M53.5714 6.96429C55.0508 6.96429 56.25 5.76505 56.25 4.28571C56.25 2.80638 55.0508 1.60714 53.5714 1.60714C52.0921 1.60714 50.8929 2.80638 50.8929 4.28571C50.8929 5.76505 52.0921 6.96429 53.5714 6.96429Z" fill="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/social-1.svg b/src/assets/landing/social-1.svg
+index 790220d..ddd108e 100644
+--- a/src/assets/landing/social-1.svg
++++ b/src/assets/landing/social-1.svg
+@@ -1,8 +1,8 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon" clip-path="url(#clip0_0_9)">
+-<path id="Vector" d="M4.375 1.25H10.625C12.3509 1.25 13.75 2.64911 13.75 4.375V10.625C13.75 12.3509 12.3509 13.75 10.625 13.75H4.375C2.64911 13.75 1.25 12.3509 1.25 10.625V4.375C1.25 2.64911 2.64911 1.25 4.375 1.25Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
+-<path id="Vector_2" d="M10 7.10625C10.0771 7.6264 9.98829 8.15764 9.7461 8.62438C9.50391 9.09113 9.12072 9.46963 8.65102 9.70605C8.18132 9.94246 7.64903 10.0247 7.12987 9.94121C6.6107 9.85767 6.1311 9.61255 5.75927 9.24073C5.38745 8.8689 5.14233 8.3893 5.05879 7.87013C4.97525 7.35097 5.05754 6.81868 5.29395 6.34898C5.53037 5.87928 5.90887 5.49609 6.37562 5.2539C6.84236 5.01171 7.3736 4.92287 7.89375 5C8.42433 5.07868 8.91553 5.32591 9.29481 5.70519C9.67409 6.08447 9.92132 6.57567 10 7.10625Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
+-<path id="Vector_3" d="M10.9375 4.0625H10.9438" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M4.375 1.25H10.625C12.3509 1.25 13.75 2.64911 13.75 4.375V10.625C13.75 12.3509 12.3509 13.75 10.625 13.75H4.375C2.64911 13.75 1.25 12.3509 1.25 10.625V4.375C1.25 2.64911 2.64911 1.25 4.375 1.25Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
++<path id="Vector_2" d="M10 7.10625C10.0771 7.6264 9.98829 8.15764 9.7461 8.62438C9.50391 9.09113 9.12072 9.46963 8.65102 9.70605C8.18132 9.94246 7.64903 10.0247 7.12987 9.94121C6.6107 9.85767 6.1311 9.61255 5.75927 9.24073C5.38745 8.8689 5.14233 8.3893 5.05879 7.87013C4.97525 7.35097 5.05754 6.81868 5.29395 6.34898C5.53037 5.87928 5.90887 5.49609 6.37562 5.2539C6.84236 5.01171 7.3736 4.92287 7.89375 5C8.42433 5.07868 8.91553 5.32591 9.29481 5.70519C9.67409 6.08447 9.92132 6.57567 10 7.10625Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
++<path id="Vector_3" d="M10.9375 4.0625H10.9438" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
+ </g>
+ <defs>
+ <clipPath id="clip0_0_9">
+diff --git a/src/assets/landing/social-2.svg b/src/assets/landing/social-2.svg
+index 49d4062..3ee1134 100644
+--- a/src/assets/landing/social-2.svg
++++ b/src/assets/landing/social-2.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M13.75 2.5C13.75 2.5 13.3125 3.8125 12.5 4.625C13.5 10.875 6.625 15.4375 1.25 11.875C2.625 11.9375 4 11.5 5 10.625C1.875 9.6875 0.3125 6 1.875 3.125C3.25 4.75 5.375 5.6875 7.5 5.625C6.9375 3 10 1.5 11.875 3.25C12.5625 3.25 13.75 2.5 13.75 2.5Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M13.75 2.5C13.75 2.5 13.3125 3.8125 12.5 4.625C13.5 10.875 6.625 15.4375 1.25 11.875C2.625 11.9375 4 11.5 5 10.625C1.875 9.6875 0.3125 6 1.875 3.125C3.25 4.75 5.375 5.6875 7.5 5.625C6.9375 3 10 1.5 11.875 3.25C12.5625 3.25 13.75 2.5 13.75 2.5Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/social-3.svg b/src/assets/landing/social-3.svg
+index 40596a6..3eb416c 100644
+--- a/src/assets/landing/social-3.svg
++++ b/src/assets/landing/social-3.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M1.5625 10.625C1.12589 8.56454 1.12589 6.43546 1.5625 4.375C1.61987 4.16576 1.73071 3.97505 1.88413 3.82163C2.03755 3.66821 2.22826 3.55737 2.4375 3.5C5.78966 2.94466 9.21035 2.94466 12.5625 3.5C12.7717 3.55737 12.9625 3.66821 13.1159 3.82163C13.2693 3.97505 13.3801 4.16576 13.4375 4.375C13.8741 6.43546 13.8741 8.56454 13.4375 10.625C13.3801 10.8342 13.2693 11.025 13.1159 11.1784C12.9625 11.3318 12.7717 11.4426 12.5625 11.5C9.21035 12.0555 5.78965 12.0555 2.4375 11.5C2.22826 11.4426 2.03755 11.3318 1.88413 11.1784C1.73071 11.025 1.61987 10.8342 1.5625 10.625Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
+-<path id="Vector_2" d="M6.25 9.375L9.375 7.5L6.25 5.625V9.375Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M1.5625 10.625C1.12589 8.56454 1.12589 6.43546 1.5625 4.375C1.61987 4.16576 1.73071 3.97505 1.88413 3.82163C2.03755 3.66821 2.22826 3.55737 2.4375 3.5C5.78966 2.94466 9.21035 2.94466 12.5625 3.5C12.7717 3.55737 12.9625 3.66821 13.1159 3.82163C13.2693 3.97505 13.3801 4.16576 13.4375 4.375C13.8741 6.43546 13.8741 8.56454 13.4375 10.625C13.3801 10.8342 13.2693 11.025 13.1159 11.1784C12.9625 11.3318 12.7717 11.4426 12.5625 11.5C9.21035 12.0555 5.78965 12.0555 2.4375 11.5C2.22826 11.4426 2.03755 11.3318 1.88413 11.1784C1.73071 11.025 1.61987 10.8342 1.5625 10.625Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
++<path id="Vector_2" d="M6.25 9.375L9.375 7.5L6.25 5.625V9.375Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#354E41"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/star.svg b/src/assets/landing/star.svg
+index 0d9c854..1128a5a 100644
+--- a/src/assets/landing/star.svg
++++ b/src/assets/landing/star.svg
+@@ -1,5 +1,5 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M6.72292 1.33875C6.74848 1.2871 6.78797 1.24363 6.83693 1.21323C6.88589 1.18284 6.94237 1.16673 7 1.16673C7.05763 1.16673 7.11411 1.18284 7.16307 1.21323C7.21203 1.24363 7.25152 1.2871 7.27708 1.33875L8.62458 4.06817C8.71335 4.24781 8.84439 4.40324 9.00645 4.5211C9.1685 4.63896 9.35674 4.71573 9.555 4.74483L12.5685 5.18583C12.6256 5.19411 12.6792 5.21819 12.7234 5.25537C12.7675 5.29254 12.8003 5.34132 12.8182 5.39619C12.836 5.45105 12.8382 5.50982 12.8243 5.56584C12.8105 5.62186 12.7813 5.67289 12.74 5.71317L10.5607 7.83533C10.4169 7.97539 10.3094 8.14828 10.2473 8.33912C10.1852 8.52995 10.1705 8.73302 10.2042 8.93083L10.7188 11.9292C10.7288 11.9862 10.7227 12.045 10.701 12.0987C10.6793 12.1525 10.6429 12.199 10.596 12.2331C10.5491 12.2671 10.4936 12.2873 10.4358 12.2914C10.3779 12.2954 10.3202 12.2831 10.269 12.2558L7.57517 10.8395C7.39767 10.7463 7.20019 10.6976 6.99971 10.6976C6.79923 10.6976 6.60175 10.7463 6.42425 10.8395L3.731 12.2558C3.67986 12.2829 3.62215 12.2951 3.56443 12.291C3.50671 12.2869 3.4513 12.2667 3.40451 12.2326C3.35771 12.1986 3.3214 12.1521 3.29972 12.0985C3.27803 12.0448 3.27183 11.9862 3.28183 11.9292L3.79575 8.93142C3.8297 8.73351 3.81499 8.53032 3.7529 8.33936C3.6908 8.14841 3.58319 7.97542 3.43933 7.83533L1.26 5.71375C1.21835 5.67352 1.18883 5.6224 1.17481 5.56621C1.16079 5.51002 1.16284 5.45103 1.18071 5.39594C1.19859 5.34086 1.23157 5.29191 1.27591 5.25466C1.32025 5.21741 1.37416 5.19336 1.4315 5.18525L4.44442 4.74483C4.6429 4.71596 4.83139 4.63928 4.99367 4.52141C5.15595 4.40353 5.28716 4.24799 5.376 4.06817L6.72292 1.33875Z" fill="#663F4F" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#663F4F"/>
++<path id="Vector" d="M6.72292 1.33875C6.74848 1.2871 6.78797 1.24363 6.83693 1.21323C6.88589 1.18284 6.94237 1.16673 7 1.16673C7.05763 1.16673 7.11411 1.18284 7.16307 1.21323C7.21203 1.24363 7.25152 1.2871 7.27708 1.33875L8.62458 4.06817C8.71335 4.24781 8.84439 4.40324 9.00645 4.5211C9.1685 4.63896 9.35674 4.71573 9.555 4.74483L12.5685 5.18583C12.6256 5.19411 12.6792 5.21819 12.7234 5.25537C12.7675 5.29254 12.8003 5.34132 12.8182 5.39619C12.836 5.45105 12.8382 5.50982 12.8243 5.56584C12.8105 5.62186 12.7813 5.67289 12.74 5.71317L10.5607 7.83533C10.4169 7.97539 10.3094 8.14828 10.2473 8.33912C10.1852 8.52995 10.1705 8.73302 10.2042 8.93083L10.7188 11.9292C10.7288 11.9862 10.7227 12.045 10.701 12.0987C10.6793 12.1525 10.6429 12.199 10.596 12.2331C10.5491 12.2671 10.4936 12.2873 10.4358 12.2914C10.3779 12.2954 10.3202 12.2831 10.269 12.2558L7.57517 10.8395C7.39767 10.7463 7.20019 10.6976 6.99971 10.6976C6.79923 10.6976 6.60175 10.7463 6.42425 10.8395L3.731 12.2558C3.67986 12.2829 3.62215 12.2951 3.56443 12.291C3.50671 12.2869 3.4513 12.2667 3.40451 12.2326C3.35771 12.1986 3.3214 12.1521 3.29972 12.0985C3.27803 12.0448 3.27183 11.9862 3.28183 11.9292L3.79575 8.93142C3.8297 8.73351 3.81499 8.53032 3.7529 8.33936C3.6908 8.14841 3.58319 7.97542 3.43933 7.83533L1.26 5.71375C1.21835 5.67352 1.18883 5.6224 1.17481 5.56621C1.16079 5.51002 1.16284 5.45103 1.18071 5.39594C1.19859 5.34086 1.23157 5.29191 1.27591 5.25466C1.32025 5.21741 1.37416 5.19336 1.4315 5.18525L4.44442 4.74483C4.6429 4.71596 4.83139 4.63928 4.99367 4.52141C5.15595 4.40353 5.28716 4.24799 5.376 4.06817L6.72292 1.33875Z" fill="#797269" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#797269"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/step-sparkle.svg b/src/assets/landing/step-sparkle.svg
+index b4cb98e..1e01f29 100644
+--- a/src/assets/landing/step-sparkle.svg
++++ b/src/assets/landing/step-sparkle.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon">
+-<path id="Vector" d="M5 12H19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#708DB5"/>
+-<path id="Vector_2" d="M12 5L19 12L12 19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#708DB5"/>
++<path id="Vector" d="M5 12H19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#78947A"/>
++<path id="Vector_2" d="M12 5L19 12L12 19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#78947A"/>
+ </g>
+ </svg>
+diff --git a/src/assets/landing/thread-line.svg b/src/assets/landing/thread-line.svg
+index b8f8775..ae374ec 100644
+--- a/src/assets/landing/thread-line.svg
++++ b/src/assets/landing/thread-line.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="ThreadLine" clip-path="url(#clip0_0_4)">
+-<path id="Vector" opacity="0.4" d="M0 20C0.594383 19.7028 1.18877 19.4144 1.78315 19.1349M120 20C119.406 20.2972 118.811 20.5856 118.217 20.8651M4.4976 17.9198C5.72616 17.3976 6.95471 16.9131 8.18327 16.4664M10.9956 15.5097C12.2657 15.1075 13.5357 14.7455 14.8057 14.4239M17.7033 13.7601C19.0046 13.4934 20.306 13.269 21.6074 13.087M24.5588 12.7467C25.8773 12.6272 27.1957 12.551 28.5142 12.5184M31.4858 12.5184C32.8043 12.551 34.1227 12.6272 35.4412 12.7467M38.3926 13.087C39.694 13.269 40.9954 13.4934 42.2967 13.7601M45.1943 14.4239C46.4643 14.7455 47.7343 15.1075 49.0044 15.5097M51.8167 16.4664C53.0453 16.9131 54.2738 17.3976 55.5024 17.9198M58.2168 19.1349C58.8112 19.4144 59.4056 19.7028 60 20C60.5944 20.2972 61.1888 20.5856 61.7831 20.8651M64.4976 22.0802C65.7262 22.6024 66.9547 23.0869 68.1833 23.5336M70.9956 24.4903C72.2657 24.8925 73.5357 25.2545 74.8057 25.5761M77.7033 26.2399C79.0046 26.5066 80.306 26.731 81.6074 26.913M84.5588 27.2533C85.8773 27.3728 87.1957 27.449 88.5142 27.4816M91.4858 27.4816C92.8043 27.449 94.1227 27.3728 95.4412 27.2533M98.3926 26.913C99.694 26.731 100.995 26.5066 102.297 26.2399M105.194 25.5761C106.464 25.2545 107.734 24.8925 109.004 24.4903M111.817 23.5336C113.045 23.0869 114.274 22.6024 115.502 22.0802" stroke-width="2" stroke-linecap="round" stroke="#708DB5"/>
++<path id="Vector" opacity="0.4" d="M0 20C0.594383 19.7028 1.18877 19.4144 1.78315 19.1349M120 20C119.406 20.2972 118.811 20.5856 118.217 20.8651M4.4976 17.9198C5.72616 17.3976 6.95471 16.9131 8.18327 16.4664M10.9956 15.5097C12.2657 15.1075 13.5357 14.7455 14.8057 14.4239M17.7033 13.7601C19.0046 13.4934 20.306 13.269 21.6074 13.087M24.5588 12.7467C25.8773 12.6272 27.1957 12.551 28.5142 12.5184M31.4858 12.5184C32.8043 12.551 34.1227 12.6272 35.4412 12.7467M38.3926 13.087C39.694 13.269 40.9954 13.4934 42.2967 13.7601M45.1943 14.4239C46.4643 14.7455 47.7343 15.1075 49.0044 15.5097M51.8167 16.4664C53.0453 16.9131 54.2738 17.3976 55.5024 17.9198M58.2168 19.1349C58.8112 19.4144 59.4056 19.7028 60 20C60.5944 20.2972 61.1888 20.5856 61.7831 20.8651M64.4976 22.0802C65.7262 22.6024 66.9547 23.0869 68.1833 23.5336M70.9956 24.4903C72.2657 24.8925 73.5357 25.2545 74.8057 25.5761M77.7033 26.2399C79.0046 26.5066 80.306 26.731 81.6074 26.913M84.5588 27.2533C85.8773 27.3728 87.1957 27.449 88.5142 27.4816M91.4858 27.4816C92.8043 27.449 94.1227 27.3728 95.4412 27.2533M98.3926 26.913C99.694 26.731 100.995 26.5066 102.297 26.2399M105.194 25.5761C106.464 25.2545 107.734 24.8925 109.004 24.4903M111.817 23.5336C113.045 23.0869 114.274 22.6024 115.502 22.0802" stroke-width="2" stroke-linecap="round" stroke="#78947A"/>
+ </g>
+ <defs>
+ <clipPath id="clip0_0_4">
+diff --git a/src/assets/landing/underline.svg b/src/assets/landing/underline.svg
+index 2b250fe..5168a3f 100644
+--- a/src/assets/landing/underline.svg
++++ b/src/assets/landing/underline.svg
+@@ -1,6 +1,6 @@
+ <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="527.828" height="6" viewBox="0 0 527.828 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g id="Icon" clip-path="url(#clip0_0_31)">
+-<path id="Vector" d="M0 5C87.9713 2.33333 175.943 2.33333 263.914 5C351.885 7.66667 439.857 7.66667 527.828 5" stroke-width="5.74363" stroke-linecap="round" stroke="#FABED7"/>
++<path id="Vector" d="M0 5C87.9713 2.33333 175.943 2.33333 263.914 5C351.885 7.66667 439.857 7.66667 527.828 5" stroke-width="5.74363" stroke-linecap="round" stroke="#BDB7AD"/>
+ </g>
+ <defs>
+ <clipPath id="clip0_0_31">
+diff --git a/src/assets/logo.svg b/src/assets/logo.svg
+index 9eccd86..f1ad9f1 100644
+--- a/src/assets/logo.svg
++++ b/src/assets/logo.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 12 573 138" width="573" height="138"><g fill="none" stroke="#663f4f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V50C12 71 24 84 43 84C62 84 74 71 74 50V20V100C74 128 61 142 42 142C23 142 11 128 19 114C28 99 62 103 88 94C102 89 108 82 112 72"/><path d="M170 52C170 70 156 84 139 84C121 84 107 70 107 52C107 34 121 20 139 20C156 20 170 34 170 52M170 20V62C170 77 177 84 187 84C199 84 208 76 210 60"/><path d="M210 20V84M210 56C210 34 220 20 235 20C249 20 247 38 261 38C271 38 277 29 280 20"/><path d="M280 20V84M280 54C280 33 291 20 310 20C329 20 340 33 340 54V64C340 77 346 84 356 84C368 84 374 74 376 60"/></g><g fill="none" stroke="#8b5e6e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M414 20C393 18 375 33 375 52C375 70 389 84 407 84C425 84 439 70 439 52C439 34 427 20 412 20C394 22 398 47 422 47C444 47 460 36 468 20"/><path d="M468 20V84M468 54C468 33 479 20 498 20C517 20 528 33 528 54V64C528 77 534 84 545 84C557 84 564 76 569 66"/></g></svg>
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 12 573 138" width="573" height="138"><g fill="none" stroke="#354E41" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V50C12 71 24 84 43 84C62 84 74 71 74 50V20V100C74 128 61 142 42 142C23 142 11 128 19 114C28 99 62 103 88 94C102 89 108 82 112 72"/><path d="M170 52C170 70 156 84 139 84C121 84 107 70 107 52C107 34 121 20 139 20C156 20 170 34 170 52M170 20V62C170 77 177 84 187 84C199 84 208 76 210 60"/><path d="M210 20V84M210 56C210 34 220 20 235 20C249 20 247 38 261 38C271 38 277 29 280 20"/><path d="M280 20V84M280 54C280 33 291 20 310 20C329 20 340 33 340 54V64C340 77 346 84 356 84C368 84 374 74 376 60"/></g><g fill="none" stroke="#797269" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M414 20C393 18 375 33 375 52C375 70 389 84 407 84C425 84 439 70 439 52C439 34 427 20 412 20C394 22 398 47 422 47C444 47 460 36 468 20"/><path d="M468 20V84M468 54C468 33 479 20 498 20C517 20 528 33 528 54V64C528 77 534 84 545 84C557 84 564 76 569 66"/></g></svg>
+diff --git a/src/components/Badge.css b/src/components/Badge.css
+index 7be8b60..1bc26f4 100644
+--- a/src/components/Badge.css
++++ b/src/components/Badge.css
+@@ -1,7 +1,7 @@
+ /* Un mismo chip para todas las categorías: misma altura, radio y lenguaje de color.
+    Cada categoría solo cambia su color (--badge-color). */
+ .badge {
+-  --badge-color: var(--morado-claro);
++  --badge-color: var(--fondo-secundario);
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+@@ -9,24 +9,24 @@
+   padding: 1px var(--space-2);
+   border-radius: var(--radius-pill);
+   background: var(--badge-color);
+-  color: var(--negro);
++  color: var(--texto);
+   white-space: nowrap;
+ }
+ 
+ .badge--nivel {
+-  --badge-color: var(--azul-claro);
++  --badge-color: var(--oliva);
+ }
+ 
+ .badge--material {
+-  --badge-color: var(--rosa);
++  --badge-color: color-mix(in srgb, var(--piedra) 75%, var(--fondo));
+ }
+ 
+ .badge--grosor {
+-  --badge-color: var(--morado-claro);
++  --badge-color: var(--superficie);
+ }
+ 
+ .badge--aguja {
+-  --badge-color: var(--amarillo);
++  --badge-color: color-mix(in srgb, var(--salvia) 70%, var(--fondo));
+ }
+ 
+ /* Chip seleccionable: sin sombras, el estado se marca con relleno y borde */
+@@ -36,10 +36,10 @@
+ }
+ 
+ .badge--button.is-selected {
+-  border-color: var(--morado-oscuro);
++  border-color: var(--primario);
+ }
+ 
+ .badge--button:focus-visible {
+-  outline: 2px solid var(--morado-oscuro);
++  outline: 2px solid var(--primario);
+   outline-offset: 2px;
+ }
+diff --git a/src/components/BottomNav.css b/src/components/BottomNav.css
+index 43eb697..f96aba8 100644
+--- a/src/components/BottomNav.css
++++ b/src/components/BottomNav.css
+@@ -29,7 +29,7 @@
+   padding: 0 var(--space-2);
+   border-radius: var(--radius-pill);
+   /* Casi opaca: los iconos deben leerse también sobre fotos oscuras */
+-  background: color-mix(in srgb, var(--blanco) 93%, transparent);
++  background: color-mix(in srgb, var(--superficie) 93%, transparent);
+   backdrop-filter: blur(18px) saturate(1.4);
+ }
+ 
+@@ -40,7 +40,7 @@
+   width: 48px;
+   height: 48px;
+   border-radius: 50%;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   text-decoration: none;
+   transition: background-color 0.15s ease, color 0.15s ease;
+ }
+@@ -51,14 +51,14 @@
+ 
+ @media (hover: hover) {
+   .bottom-nav__tab:hover {
+-    background: var(--fondo-suave);
++    background: color-mix(in srgb, var(--activo) 20%, transparent);
+   }
+ }
+ 
+ /* Pestaña abierta: fondo y forma del icono, para no depender solo del color */
+ .bottom-nav__tab.active {
+-  background: color-mix(in srgb, var(--rosa) 45%, var(--blanco));
+-  color: var(--morado-oscuro);
++  background: var(--activo);
++  color: var(--sobre-activo);
+ }
+ 
+ .bottom-nav__tab.active svg {
+@@ -77,8 +77,8 @@
+   width: var(--nav-size);
+   height: var(--nav-size);
+   border-radius: 50%;
+-  background: var(--morado-oscuro);
+-  color: var(--blanco);
++  background: var(--primario);
++  color: var(--sobre-primario);
+   transition: transform 0.15s ease, filter 0.15s ease;
+ }
+ 
+@@ -92,7 +92,7 @@
+ 
+ .bottom-nav__tab:focus-visible,
+ .bottom-nav__add:focus-visible {
+-  outline: 2px solid var(--morado-oscuro);
++  outline: 2px solid var(--primario);
+   outline-offset: 2px;
+ }
+ 
+diff --git a/src/components/Button.css b/src/components/Button.css
+index 186eeee..324b44a 100644
+--- a/src/components/Button.css
++++ b/src/components/Button.css
+@@ -27,8 +27,8 @@
+ }
+ 
+ .btn--primary {
+-  background: var(--morado-oscuro);
+-  color: var(--blanco);
++  background: var(--primario);
++  color: var(--sobre-primario);
+ }
+ 
+ .btn--primary:not(:disabled):hover {
+@@ -36,13 +36,13 @@
+ }
+ 
+ .btn--primary:disabled {
+-  background: var(--morado-claro);
+-  color: var(--negro-2);
++  background: color-mix(in srgb, var(--primario) 35%, var(--fondo));
++  color: var(--texto);
+ }
+ 
+ .btn--secondary {
+-  background: var(--fondo-suave);
+-  color: var(--negro);
++  background: var(--fondo-secundario);
++  color: var(--primario);
+ }
+ 
+ .btn--secondary:hover {
+@@ -50,5 +50,5 @@
+ }
+ 
+ .btn--ghost {
+-  color: var(--negro);
++  color: var(--texto);
+ }
+diff --git a/src/components/LogoScreen.css b/src/components/LogoScreen.css
+index 5628d5a..bdd868f 100644
+--- a/src/components/LogoScreen.css
++++ b/src/components/LogoScreen.css
+@@ -3,7 +3,7 @@
+   height: 100%;
+   overflow-y: auto;
+   scrollbar-width: none;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .logo-screen__logo {
+diff --git a/src/components/PhoneFrame.css b/src/components/PhoneFrame.css
+index e5bc31c..1e9b7e8 100644
+--- a/src/components/PhoneFrame.css
++++ b/src/components/PhoneFrame.css
+@@ -2,7 +2,7 @@
+   min-height: 100%;
+   display: grid;
+   place-items: center;
+-  background: var(--morado-claro);
++  background: var(--fondo-secundario);
+ }
+ 
+ .phone-frame {
+@@ -10,9 +10,9 @@
+   width: var(--screen-width);
+   height: var(--screen-height);
+   overflow: hidden;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+   border-radius: var(--radius-frame);
+-  box-shadow: 0 30px 60px rgba(102, 63, 79, 0.25);
++  box-shadow: 0 30px 60px rgba(48, 44, 38, 0.25);
+   transform: scale(var(--frame-scale, 1));
+ }
+ 
+@@ -20,7 +20,7 @@
+ @media (max-width: 500px) {
+   .phone-stage {
+     display: block;
+-    background: var(--blanco-2);
++    background: var(--fondo);
+   }
+ 
+   .phone-frame {
+diff --git a/src/components/ProgressDots.css b/src/components/ProgressDots.css
+index 8dbefa3..5c7cdd7 100644
+--- a/src/components/ProgressDots.css
++++ b/src/components/ProgressDots.css
+@@ -9,11 +9,11 @@
+   width: 8px;
+   height: 8px;
+   border-radius: var(--radius-pill);
+-  background: var(--morado-claro);
++  background: var(--borde);
+   transition: width 0.3s ease, background-color 0.3s ease;
+ }
+ 
+ .progress-dots__dot.is-active {
+   width: 24px;
+-  background: var(--morado-oscuro);
++  background: var(--activo);
+ }
+diff --git a/src/components/ScreenHeader.css b/src/components/ScreenHeader.css
+index 3f4bfbd..76db43e 100644
+--- a/src/components/ScreenHeader.css
++++ b/src/components/ScreenHeader.css
+@@ -9,7 +9,7 @@
+   align-items: start;
+   gap: var(--space-2);
+   padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) 0 var(--space-3);
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ /* Zona de pulsación de 44 px; la flecha queda alineada con el margen de la pantalla */
+@@ -21,7 +21,7 @@
+ .screen-header .screen-header__title {
+   margin: 0;
+   padding: 10px 0;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   font-weight: 700;
+   text-align: center;
+   text-wrap: balance;
+diff --git a/src/components/TextField.css b/src/components/TextField.css
+index e1d23b1..04cae73 100644
+--- a/src/components/TextField.css
++++ b/src/components/TextField.css
+@@ -6,7 +6,7 @@
+ }
+ 
+ .text-field .text-field__label {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   font-size: var(--text-sm);
+ }
+ 
+@@ -15,15 +15,15 @@
+   padding: 0 14px;
+   border: 1px solid transparent;
+   border-radius: var(--radius-control);
+-  background: var(--fondo-suave);
+-  color: var(--negro);
++  background: var(--superficie);
++  color: var(--texto);
+   font-family: inherit;
+   outline: none;
+   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+ }
+ 
+ .text-field__input::placeholder {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   opacity: 1;
+ }
+ 
+diff --git a/src/components/YarnLoader.css b/src/components/YarnLoader.css
+index a5b866d..9acad61 100644
+--- a/src/components/YarnLoader.css
++++ b/src/components/YarnLoader.css
+@@ -7,7 +7,7 @@
+   gap: var(--space-4);
+   height: 100%;
+   padding: var(--space-6);
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   text-align: center;
+   animation: yarn-loader-in 0.25s ease-out 0.2s backwards;
+ }
+@@ -20,7 +20,7 @@
+ /* Sin animación (movimiento reducido) se ve el final: ovillo a la derecha y el hilo entero.
+    El ovillo recorre 100 px; con radio 24 son 239° de giro para que ruede sin patinar. */
+ .yarn-loader__thread {
+-  stroke: var(--rosa);
++  stroke: var(--acento);
+   stroke-width: 3;
+   stroke-dasharray: 1;
+   animation: yarn-loader-thread 1.4s ease-in-out infinite alternate;
+@@ -31,7 +31,7 @@
+ }
+ 
+ .yarn-loader__ball {
+-  stroke: var(--morado-oscuro);
++  stroke: var(--primario);
+   stroke-width: 2;
+   stroke-opacity: 0.55;
+   transform-box: view-box;
+@@ -40,7 +40,7 @@
+ }
+ 
+ .yarn-loader__body {
+-  fill: var(--rosa);
++  fill: var(--acento);
+   stroke-opacity: 1;
+ }
+ 
+diff --git a/src/features/posts/CommentsSheet.css b/src/features/posts/CommentsSheet.css
+index 1585ebf..a620f60 100644
+--- a/src/features/posts/CommentsSheet.css
++++ b/src/features/posts/CommentsSheet.css
+@@ -16,7 +16,7 @@
+   gap: 26px;
+   padding: 17px 23px 25px 25px;
+   border-radius: var(--radius-card);
+-  background: var(--blanco);
++  background: var(--superficie);
+   border: var(--line);
+   box-shadow: var(--shadow-soft);
+   animation: comments-in 0.35s var(--ease-out);
+@@ -47,7 +47,7 @@
+ 
+ .comments__empty {
+   margin: 0;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ .comment {
+@@ -83,7 +83,7 @@
+   flex-direction: column;
+   align-items: flex-start;
+   min-width: 0;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .comment__text {
+@@ -91,7 +91,7 @@
+ }
+ 
+ .comment__reply {
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .comment__reply:hover {
+@@ -103,15 +103,15 @@
+   padding: 10px;
+   border: var(--line);
+   border-radius: var(--radius-control);
+-  background: var(--blanco);
+-  color: var(--negro);
++  background: var(--fondo);
++  color: var(--texto);
+   font-family: inherit;
+   box-shadow: var(--shadow-soft);
+   outline: none;
+ }
+ 
+ .comments__input::placeholder {
+-  color: var(--negro);
++  color: var(--texto);
+   opacity: 1;
+ }
+ 
+diff --git a/src/features/posts/FilterBlock.css b/src/features/posts/FilterBlock.css
+index e514e1d..f862524 100644
+--- a/src/features/posts/FilterBlock.css
++++ b/src/features/posts/FilterBlock.css
+@@ -30,11 +30,11 @@
+ 
+ .filter-block__title {
+   margin: 0;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .filter-block__hint {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ .filter-block__options {
+@@ -52,8 +52,8 @@
+ 
+ /* Sin seleccionar: tono suave de la categoría. Seleccionado: color pleno + borde + ✓ */
+ .filter-block__options .badge--button:not(.is-selected) {
+-  background: color-mix(in srgb, var(--badge-color) 35%, var(--blanco));
+-  color: var(--negro-2);
++  background: color-mix(in srgb, var(--badge-color) 35%, var(--fondo));
++  color: var(--texto-suave);
+ }
+ 
+ .filter-block__options .badge--button:not(.is-selected):hover {
+diff --git a/src/features/posts/FiltersScreen.css b/src/features/posts/FiltersScreen.css
+index 0612d77..0c9090d 100644
+--- a/src/features/posts/FiltersScreen.css
++++ b/src/features/posts/FiltersScreen.css
+@@ -7,7 +7,7 @@
+   align-items: center;
+   overflow-y: auto;
+   scrollbar-width: none;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .filters .screen-header {
+@@ -21,7 +21,7 @@
+   gap: 2px;
+   width: calc(100% - 2 * var(--space-gutter));
+   margin: var(--space-1) 0 0;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ /* Bloque y botón comparten ancho para leerse como una unidad */
+diff --git a/src/features/posts/PostContent.css b/src/features/posts/PostContent.css
+index 91646bd..38d149f 100644
+--- a/src/features/posts/PostContent.css
++++ b/src/features/posts/PostContent.css
+@@ -20,7 +20,7 @@
+ .post__level {
+   flex-shrink: 0;
+   margin-left: auto;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   font-size: var(--text-sm);
+ }
+ 
+@@ -33,7 +33,7 @@
+ .post .post__heading {
+   margin: 0;
+   font-weight: 700;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   overflow-wrap: anywhere;
+ }
+ 
+@@ -111,12 +111,12 @@
+   from {
+     opacity: 1;
+     box-shadow:
+-      0 0 var(--rosa),
+-      0 0 var(--azul-claro),
+-      0 0 var(--morado-oscuro),
+-      0 0 var(--rosa),
+-      0 0 var(--azul-claro),
+-      0 0 var(--morado-oscuro);
++      0 0 var(--acento),
++      0 0 var(--salvia),
++      0 0 var(--primario),
++      0 0 var(--acento),
++      0 0 var(--salvia),
++      0 0 var(--primario);
+   }
+   60% {
+     opacity: 1;
+@@ -124,12 +124,12 @@
+   to {
+     opacity: 0;
+     box-shadow:
+-      0 -28px var(--rosa),
+-      24px -14px var(--azul-claro),
+-      24px 14px var(--morado-oscuro),
+-      0 28px var(--rosa),
+-      -24px 14px var(--azul-claro),
+-      -24px -14px var(--morado-oscuro);
++      0 -28px var(--acento),
++      24px -14px var(--salvia),
++      24px 14px var(--primario),
++      0 28px var(--acento),
++      -24px 14px var(--salvia),
++      -24px -14px var(--primario);
+   }
+ }
+ 
+@@ -141,7 +141,7 @@
+ 
+ .post__description {
+   margin: 0;
+-  color: var(--negro);
++  color: var(--texto);
+   line-height: 1.5;
+   white-space: pre-wrap;
+   overflow-wrap: anywhere;
+@@ -149,7 +149,7 @@
+ 
+ /* En el feed la descripción acompaña; manda el título */
+ .post--summary .post__description {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ .post__badges {
+diff --git a/src/features/posts/PostGrid.css b/src/features/posts/PostGrid.css
+index a0c894f..08f6ea1 100644
+--- a/src/features/posts/PostGrid.css
++++ b/src/features/posts/PostGrid.css
+@@ -18,7 +18,7 @@
+ /* Dos clases: si no, gana el tamaño de .text-title */
+ .post-grid .post-grid__title {
+   width: 100%;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   font-size: var(--text-md);
+   line-height: 1.4;
+   white-space: nowrap;
+@@ -32,12 +32,12 @@
+   aspect-ratio: 1;
+   object-fit: cover;
+   border-radius: var(--radius-card);
+-  background: var(--morado-claro);
++  background: var(--superficie);
+   transition: transform 0.15s ease;
+ }
+ 
+ .post-grid__card:focus-visible {
+-  outline: 2px solid var(--morado-oscuro);
++  outline: 2px solid var(--primario);
+   outline-offset: 5px;
+ }
+ 
+diff --git a/src/features/posts/ProjectForm.css b/src/features/posts/ProjectForm.css
+index 113b070..0f09a1c 100644
+--- a/src/features/posts/ProjectForm.css
++++ b/src/features/posts/ProjectForm.css
+@@ -4,7 +4,7 @@
+   flex-direction: column;
+   height: 100%;
+   overflow: hidden;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .project__scroll {
+@@ -24,13 +24,13 @@
+ 
+ .project .project__label {
+   margin: 0;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   font-size: var(--text-sm);
+ }
+ 
+ .project__hint {
+   margin: 0;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ /* Imagen elegida, con el mismo encuadre que tendrá al publicarla */
+@@ -56,8 +56,8 @@
+   bottom: 10px;
+   padding: var(--space-1) 10px;
+   border-radius: var(--radius-pill);
+-  background: color-mix(in srgb, var(--negro) 70%, transparent);
+-  color: var(--blanco);
++  background: color-mix(in srgb, var(--texto) 70%, transparent);
++  color: var(--fondo);
+ }
+ 
+ /* Sin imagen: zona con borde de puntadas */
+@@ -71,19 +71,19 @@
+   height: 180px;
+   flex-shrink: 0;
+   border-radius: var(--radius-card);
+-  background: var(--fondo-suave);
+-  color: var(--morado-oscuro);
+-  border: 2px dashed color-mix(in srgb, var(--malva) 55%, transparent);
++  background: var(--superficie);
++  color: var(--primario);
++  border: 2px dashed color-mix(in srgb, var(--primario) 55%, transparent);
+   transition: border-color 0.15s ease;
+ }
+ 
+ .project__image-empty:hover {
+-  border-color: var(--morado-oscuro);
++  border-color: var(--primario);
+ }
+ 
+ .project__image:focus-visible,
+ .project__image-empty:focus-visible {
+-  outline: 2px solid var(--morado-oscuro);
++  outline: 2px solid var(--primario);
+   outline-offset: 2px;
+ }
+ 
+@@ -104,8 +104,8 @@
+   padding: 12px 14px;
+   border: 1px solid transparent;
+   border-radius: var(--radius-control);
+-  background: var(--fondo-suave);
+-  color: var(--negro);
++  background: var(--superficie);
++  color: var(--texto);
+   font-family: inherit;
+   resize: none;
+   overflow: hidden;
+@@ -113,7 +113,7 @@
+ }
+ 
+ .project__textarea::placeholder {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   opacity: 1;
+ }
+ 
+@@ -131,7 +131,7 @@
+   min-height: 72px;
+   padding: 10px;
+   border-radius: var(--radius-control);
+-  background: var(--fondo-suave);
++  background: var(--superficie);
+   border: 1px solid transparent;
+   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+ }
+@@ -146,7 +146,7 @@
+   flex-direction: column;
+   align-items: center;
+   gap: 5px;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .project__files-list {
+@@ -154,7 +154,7 @@
+   padding: 0;
+   list-style: none;
+   text-align: center;
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   overflow-wrap: anywhere;
+   max-width: 100%;
+ }
+@@ -162,22 +162,22 @@
+ .project__file-remove {
+   width: 32px;
+   height: 32px;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   font-size: var(--text-md);
+   line-height: 1;
+ }
+ 
+ .project__file-remove:hover {
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+ }
+ 
+ .project__files-add {
+   min-height: 44px;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ .project__files-add:hover {
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   text-decoration: underline;
+ }
+ 
+diff --git a/src/screens/ComingSoon.tsx b/src/screens/ComingSoon.tsx
+index 3749708..f0ab65a 100644
+--- a/src/screens/ComingSoon.tsx
++++ b/src/screens/ComingSoon.tsx
+@@ -5,8 +5,8 @@ export function ComingSoon() {
+   const navigate = useNavigate()
+   return (
+     <div style={{ height: '100%', display: 'grid', placeContent: 'center', gap: 24, textAlign: 'center', padding: 32 }}>
+-      <h1 className="text-h1" style={{ margin: 0, color: 'var(--morado-oscuro)' }}>Próximamente</h1>
+-      <p className="text-body" style={{ margin: 0, color: 'var(--morado-oscuro)' }}>
++      <h1 className="text-h1" style={{ margin: 0, color: 'var(--titulo)' }}>Próximamente</h1>
++      <p className="text-body" style={{ margin: 0, color: 'var(--primario)' }}>
+         Aquí irá la siguiente pantalla del diseño.
+       </p>
+       <Button onClick={() => navigate(-1)}>Volver</Button>
+diff --git a/src/screens/auth/AuthForm.css b/src/screens/auth/AuthForm.css
+index e0bdd75..e56c451 100644
+--- a/src/screens/auth/AuthForm.css
++++ b/src/screens/auth/AuthForm.css
+@@ -2,7 +2,7 @@
+   width: 296px;
+   margin: 0;
+   text-align: center;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .auth__form {
+@@ -21,11 +21,11 @@
+ }
+ 
+ .auth__switch-text {
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+ }
+ 
+ .auth__switch-link {
+-  color: var(--negro);
++  color: var(--texto);
+   text-decoration: underline;
+   text-underline-offset: 2px;
+ }
+diff --git a/src/screens/home/Home.css b/src/screens/home/Home.css
+index 83f7460..8252cf2 100644
+--- a/src/screens/home/Home.css
++++ b/src/screens/home/Home.css
+@@ -4,7 +4,7 @@
+   flex-direction: column;
+   height: 100%;
+   overflow: hidden;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .home__feed {
+diff --git a/src/screens/intro/Intro.css b/src/screens/intro/Intro.css
+index a1fdc73..cf4edc4 100644
+--- a/src/screens/intro/Intro.css
++++ b/src/screens/intro/Intro.css
+@@ -2,7 +2,7 @@
+   width: 296px;
+   margin: 0;
+   text-align: center;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .intro__actions {
+@@ -19,7 +19,7 @@
+   gap: 37px;
+   width: 296px;
+   text-align: center;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .guide__header {
+@@ -33,7 +33,7 @@
+ }
+ 
+ .guide__header h1 {
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .guide__body {
+diff --git a/src/screens/landing/Landing.css b/src/screens/landing/Landing.css
+index ea814b3..035b567 100644
+--- a/src/screens/landing/Landing.css
++++ b/src/screens/landing/Landing.css
+@@ -1,7 +1,7 @@
+ /* Landing (Figma 210:2386): contenedor de 1280 px con 32 px de margen interior */
+ .landing {
+-  background: var(--blanco);
+-  color: var(--negro);
++  background: var(--fondo);
++  color: var(--texto);
+   font-weight: 600;
+   overflow-x: clip;
+ }
+@@ -71,8 +71,8 @@ html:has(.landing) {
+ }
+ 
+ .lbtn--primary {
+-  background: var(--morado-oscuro);
+-  color: var(--blanco) !important;
++  background: var(--primario);
++  color: var(--sobre-primario) !important;
+ }
+ 
+ .lbtn--primary:hover {
+@@ -81,12 +81,12 @@ html:has(.landing) {
+ 
+ .lbtn--secondary {
+   padding: 5px 20px;
+-  border: 2px solid var(--morado-oscuro);
+-  color: var(--morado-oscuro) !important;
++  border: 2px solid var(--primario);
++  color: var(--primario) !important;
+ }
+ 
+ .lbtn--secondary:hover {
+-  background: rgba(102, 63, 79, 0.06);
++  background: color-mix(in srgb, var(--primario) 6%, transparent);
+ }
+ 
+ /* CTA principal del hero: el único botón que se eleva */
+@@ -100,14 +100,14 @@ html:has(.landing) {
+ 
+ .lbtn--light {
+   padding: 10px 40px;
+-  border: 2px solid var(--morado-oscuro);
+-  background: var(--blanco);
+-  color: var(--morado-oscuro) !important;
++  border: 2px solid var(--primario);
++  background: var(--fondo);
++  color: var(--primario) !important;
+   filter: drop-shadow(0 20px 12.5px rgba(0, 0, 0, 0.1)) drop-shadow(0 8px 5px rgba(0, 0, 0, 0.1));
+ }
+ 
+ .lbtn--light:hover {
+-  background: var(--blanco-2);
++  background: var(--superficie);
+ }
+ 
+ /* ---------- Cabecera ---------- */
+@@ -115,9 +115,9 @@ html:has(.landing) {
+   position: sticky;
+   top: 0;
+   z-index: 20;
+-  background: rgba(254, 250, 248, 0.92);
++  background: color-mix(in srgb, var(--fondo) 92%, transparent);
+   backdrop-filter: blur(8px);
+-  border-bottom: 1px solid var(--rosa);
++  border-bottom: 1px solid var(--superficie);
+ }
+ 
+ .landing-header__inner {
+@@ -139,7 +139,7 @@ html:has(.landing) {
+   gap: 24px;
+   font-size: var(--text-sm);
+   line-height: 20px;
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+ }
+ 
+ .landing-header__nav a:hover,
+@@ -158,7 +158,7 @@ html:has(.landing) {
+   --hero-title: 60px;
+   position: relative;
+   padding: 96px 0 128px;
+-  background: linear-gradient(155.7deg, rgba(250, 245, 170, 0.333) 0%, #fefaf8 40%, rgba(250, 190, 215, 0.333) 100%);
++  background: linear-gradient(155.7deg, color-mix(in srgb, var(--oliva) 55%, var(--fondo)) 0%, var(--fondo) 40%, color-mix(in srgb, var(--superficie) 75%, var(--fondo)) 100%);
+ }
+ 
+ .landing-hero__ball-1 {
+@@ -207,8 +207,8 @@ html:has(.landing) {
+   margin: 1px 0 16px;
+   padding: 4px 12px;
+   border-radius: var(--radius-pill);
+-  background: var(--rosa);
+-  color: var(--morado-oscuro);
++  background: var(--fondo-secundario);
++  color: var(--primario);
+   font-size: var(--text-xs);
+   font-weight: 700;
+   line-height: 16px;
+@@ -217,7 +217,7 @@ html:has(.landing) {
+ }
+ 
+ .landing-hero__title {
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   font-size: var(--hero-title);
+   font-weight: 700;
+   line-height: 1.25;
+@@ -225,7 +225,7 @@ html:has(.landing) {
+ 
+ .landing-hero__title-accent {
+   display: block;
+-  color: var(--azul-oscuro);
++  color: var(--primario);
+ }
+ 
+ /* "en un mismo lugar" mide 8,92 veces el tamaño del titular en Quicksand */
+@@ -270,14 +270,14 @@ html:has(.landing) {
+   height: 32px;
+   flex-shrink: 0;
+   border-radius: 50%;
+-  color: var(--morado-oscuro);
++  color: var(--texto);
+   font-size: var(--text-xs);
+   font-weight: 700;
+   line-height: 16px;
+ }
+ 
+ .landing-hero__avatars span {
+-  border: 2px solid var(--blanco);
++  border: 2px solid var(--fondo);
+ }
+ 
+ .landing-hero__avatars span + span {
+@@ -301,7 +301,7 @@ html:has(.landing) {
+ .landing-shot {
+   overflow: hidden;
+   padding: 4px;
+-  border: 4px solid var(--blanco);
++  border: 4px solid var(--fondo);
+   border-radius: var(--radius-card);
+ }
+ 
+@@ -351,8 +351,8 @@ html:has(.landing) {
+   gap: 8px;
+   padding: 9px 13px;
+   border-radius: var(--radius-control);
+-  background: var(--blanco);
+-  color: var(--morado-oscuro);
++  background: var(--fondo);
++  color: var(--primario);
+   font-size: var(--text-xs);
+   font-weight: 700;
+   line-height: 16px;
+@@ -364,13 +364,13 @@ html:has(.landing) {
+ .landing-hero__chip--likes {
+   top: 16px;
+   left: -56px;
+-  border: 1px solid var(--rosa);
++  border: 1px solid var(--piedra);
+ }
+ 
+ .landing-hero__chip--saved {
+   top: 240px;
+   left: 271px;
+-  border: 1px solid var(--azul-claro);
++  border: 1px solid var(--salvia);
+   animation-delay: -2s;
+ }
+ 
+@@ -397,15 +397,15 @@ html:has(.landing) {
+ }
+ 
+ .landing-section--white {
+-  background: var(--blanco);
++  background: var(--fondo);
+ }
+ 
+ .landing-section--cream {
+-  background: var(--crema);
++  background: color-mix(in srgb, var(--superficie) 50%, var(--fondo));
+ }
+ 
+ .landing-section--features {
+-  background: linear-gradient(160.2deg, rgba(181, 212, 255, 0.25) 0%, rgba(250, 190, 215, 0.19) 100%);
++  background: linear-gradient(160.2deg, color-mix(in srgb, var(--oliva) 60%, var(--fondo)) 0%, color-mix(in srgb, var(--superficie) 60%, var(--fondo)) 100%);
+ }
+ 
+ .landing-heading {
+@@ -418,7 +418,7 @@ html:has(.landing) {
+ 
+ .landing-heading h2,
+ .landing-community__head h2 {
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   font-size: 36px;
+   font-weight: 700;
+   line-height: 40px;
+@@ -444,7 +444,7 @@ html:has(.landing) {
+   gap: 16px;
+   padding: 32px;
+   border-radius: var(--radius-card);
+-  background: var(--morado-oscuro);
++  background: var(--primario);
+ }
+ 
+ .landing-value__emoji {
+@@ -453,14 +453,14 @@ html:has(.landing) {
+ }
+ 
+ .landing-value h3 {
+-  color: var(--blanco);
++  color: var(--sobre-primario);
+   font-size: 20px;
+   font-weight: 700;
+   line-height: 28px;
+ }
+ 
+ .landing-value p {
+-  color: rgba(255, 255, 255, 0.8);
++  color: color-mix(in srgb, var(--sobre-primario) 85%, transparent);
+   font-size: var(--text-sm);
+   line-height: 22.75px;
+ }
+@@ -493,14 +493,14 @@ html:has(.landing) {
+ .landing-card {
+   overflow: hidden;
+   border-radius: var(--radius-card);
+-  background: var(--blanco);
++  background: var(--fondo);
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+   transition: transform 0.2s ease, box-shadow 0.2s ease;
+ }
+ 
+ .landing-card:hover {
+   transform: translateY(-3px);
+-  box-shadow: 0 12px 24px -8px rgba(102, 63, 79, 0.2);
++  box-shadow: 0 12px 24px -8px rgba(48, 44, 38, 0.2);
+ }
+ 
+ .landing-card__media {
+@@ -523,13 +523,13 @@ html:has(.landing) {
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+-  background: rgba(255, 255, 255, 0.9);
++  background: color-mix(in srgb, var(--fondo) 90%, transparent);
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.1);
+   transition: background-color 0.15s ease;
+ }
+ 
+ .landing-card__save.is-active {
+-  background: var(--azul-claro);
++  background: var(--fondo-secundario);
+ }
+ 
+ .landing-card__body {
+@@ -550,7 +550,7 @@ html:has(.landing) {
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   font-size: var(--text-sm);
+   font-weight: 700;
+   line-height: 20px;
+@@ -560,7 +560,7 @@ html:has(.landing) {
+   margin-left: auto;
+   height: 20px;
+   padding: 0 10px;
+-  color: var(--negro);
++  color: var(--texto);
+   font-weight: 700;
+ }
+ 
+@@ -582,7 +582,7 @@ html:has(.landing) {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+-  color: var(--negro);
++  color: var(--texto);
+   font-size: var(--text-xs);
+   font-weight: 700;
+   line-height: 16px;
+@@ -594,7 +594,7 @@ html:has(.landing) {
+ }
+ 
+ .landing-card__action--like {
+-  color: var(--malva);
++  color: var(--primario);
+ }
+ 
+ button.landing-card__action {
+@@ -605,11 +605,11 @@ button.landing-card__action {
+ }
+ 
+ button.landing-card__action:hover {
+-  background: rgba(250, 190, 215, 0.4);
++  background: color-mix(in srgb, var(--acento) 25%, transparent);
+ }
+ 
+ .landing-card__action--like.is-active {
+-  background: var(--rosa);
++  background: color-mix(in srgb, var(--acento) 45%, transparent);
+ }
+ 
+ /* Cómo funciona */
+@@ -641,7 +641,7 @@ button.landing-card__action:hover {
+ }
+ 
+ .landing-step__number {
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   opacity: 0.2;
+   font-size: 36px;
+   font-weight: 700;
+@@ -650,7 +650,7 @@ button.landing-card__action:hover {
+ 
+ .landing-step h3 {
+   padding-top: 4px;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   font-size: 20px;
+   font-weight: 700;
+   line-height: 28px;
+@@ -684,7 +684,7 @@ button.landing-card__action:hover {
+   gap: 20px;
+   padding: 28px;
+   border-radius: var(--radius-card);
+-  background: var(--blanco);
++  background: var(--fondo);
+ }
+ 
+ .landing-feature__emoji {
+@@ -693,7 +693,7 @@ button.landing-card__action:hover {
+ }
+ 
+ .landing-feature h3 {
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   font-size: var(--text-md);
+   font-weight: 700;
+   line-height: 24px;
+@@ -719,7 +719,7 @@ button.landing-card__action:hover {
+   gap: 20px;
+   padding: 32px;
+   border-radius: var(--radius-card);
+-  background: var(--crema);
++  background: var(--superficie);
+ }
+ 
+ .landing-testimonial__stars {
+@@ -751,7 +751,7 @@ button.landing-card__action:hover {
+ 
+ .landing-testimonial figcaption strong {
+   display: block;
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   font-size: var(--text-sm);
+   font-weight: 800;
+   line-height: 20px;
+@@ -768,7 +768,7 @@ button.landing-card__action:hover {
+   position: relative;
+   overflow: hidden;
+   padding: 112px 24px;
+-  background: var(--morado-oscuro);
++  background: var(--primario);
+ }
+ 
+ .landing-cta__ball-1 {
+@@ -808,7 +808,7 @@ button.landing-card__action:hover {
+ }
+ 
+ .landing-cta h2 {
+-  color: var(--blanco);
++  color: var(--sobre-primario);
+   font-size: 48px;
+   font-weight: 700;
+   line-height: 60px;
+@@ -816,7 +816,7 @@ button.landing-card__action:hover {
+ 
+ .landing-cta p {
+   padding: 20px 0 40px;
+-  color: rgba(255, 255, 255, 0.8);
++  color: color-mix(in srgb, var(--sobre-primario) 85%, transparent);
+   font-size: var(--text-md);
+   line-height: 26px;
+ }
+@@ -824,8 +824,8 @@ button.landing-card__action:hover {
+ /* ---------- Pie ---------- */
+ .landing-footer {
+   padding: 49px 0 48px;
+-  border-top: 1px solid var(--rosa);
+-  background: var(--crema);
++  border-top: 1px solid var(--superficie);
++  background: color-mix(in srgb, var(--superficie) 50%, var(--fondo));
+ }
+ 
+ .landing-footer__top {
+@@ -861,14 +861,14 @@ button.landing-card__action:hover {
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+-  background: var(--rosa);
++  background: var(--fondo-secundario);
+ }
+ 
+ .landing-footer__links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 32px;
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   font-size: var(--text-sm);
+   line-height: 20px;
+ }
+@@ -876,7 +876,7 @@ button.landing-card__action:hover {
+ .landing-footer__copy {
+   margin-top: 32px !important;
+   padding-top: 25px;
+-  border-top: 1px solid var(--rosa);
++  border-top: 1px solid var(--borde);
+   font-size: var(--text-xs);
+   line-height: 16px;
+   text-align: center;
+diff --git a/src/screens/landing/Landing.tsx b/src/screens/landing/Landing.tsx
+index 73fcf93..356b5e7 100644
+--- a/src/screens/landing/Landing.tsx
++++ b/src/screens/landing/Landing.tsx
+@@ -44,10 +44,10 @@ const nav = [
+ ]
+ 
+ const avatars = [
+-  { initial: 'M', color: 'var(--rosa)' },
+-  { initial: 'C', color: 'var(--azul-claro)' },
+-  { initial: 'L', color: 'var(--amarillo)' },
+-  { initial: 'A', color: 'var(--lila)' },
++  { initial: 'M', color: 'var(--piedra)' },
++  { initial: 'C', color: 'var(--oliva)' },
++  { initial: 'L', color: 'var(--superficie)' },
++  { initial: 'A', color: 'color-mix(in srgb, var(--salvia) 70%, var(--fondo))' },
+ ]
+ 
+ const values = [
+@@ -69,18 +69,18 @@ type CommunityPost = {
+ }
+ 
+ const communityPosts: CommunityPost[] = [
+-  { image: community1, initials: 'LC', color: 'var(--azul-claro)', user: '@lana_crochet', tag: 'Principiante', tagKind: 'nivel', title: 'Bolso de rayas ¡¡superfeliz con el resultado!! 🧡', likes: 142, comments: 18 },
+-  { image: community2, initials: 'AW', color: 'var(--rosa)', user: '@amigurumi_world', tag: 'Algodón', tagKind: 'material', title: 'Mi conejita de primavera 🐰 patrón en mi perfil', likes: 289, comments: 34 },
+-  { image: community3, initials: 'FL', color: 'var(--amarillo)', user: '@fibra_libre', tag: 'Intermedio', tagKind: 'nivel', title: 'Punto fantasía en azul y amarillo, lo que me encanta 💙', likes: 97, comments: 11 },
+-  { image: community4, initials: 'TM', color: 'var(--lila)', user: '@tejedora_mayor', tag: 'Avanzado', tagKind: 'nivel', title: 'Ranita con mono ¡¡terminada después de 3 semanas!! 🐸', likes: 203, comments: 27 },
+-  { image: community5, initials: 'CM', color: 'var(--azul-claro)', user: '@crochet_market', tag: '3.00 - 3.50mm', tagKind: 'aguja', title: 'Mercado de artesanía, todo a mano con amor 🛍️', likes: 78, comments: 9 },
+-  { image: community6, initials: 'YS', color: 'var(--rosa)', user: '@yarn_studio', tag: 'Lana', tagKind: 'material', title: 'Nueva colección de lanas de otoño en el estudio 🍂', likes: 156, comments: 22 },
++  { image: community1, initials: 'LC', color: 'var(--oliva)', user: '@lana_crochet', tag: 'Principiante', tagKind: 'nivel', title: 'Bolso de rayas ¡¡superfeliz con el resultado!! 🧡', likes: 142, comments: 18 },
++  { image: community2, initials: 'AW', color: 'var(--piedra)', user: '@amigurumi_world', tag: 'Algodón', tagKind: 'material', title: 'Mi conejita de primavera 🐰 patrón en mi perfil', likes: 289, comments: 34 },
++  { image: community3, initials: 'FL', color: 'var(--superficie)', user: '@fibra_libre', tag: 'Intermedio', tagKind: 'nivel', title: 'Punto fantasía en azul y amarillo, lo que me encanta 💙', likes: 97, comments: 11 },
++  { image: community4, initials: 'TM', color: 'color-mix(in srgb, var(--salvia) 70%, var(--fondo))', user: '@tejedora_mayor', tag: 'Avanzado', tagKind: 'nivel', title: 'Ranita con mono ¡¡terminada después de 3 semanas!! 🐸', likes: 203, comments: 27 },
++  { image: community5, initials: 'CM', color: 'var(--oliva)', user: '@crochet_market', tag: '3.00 - 3.50mm', tagKind: 'aguja', title: 'Mercado de artesanía, todo a mano con amor 🛍️', likes: 78, comments: 9 },
++  { image: community6, initials: 'YS', color: 'var(--piedra)', user: '@yarn_studio', tag: 'Lana', tagKind: 'material', title: 'Nueva colección de lanas de otoño en el estudio 🍂', likes: 156, comments: 22 },
+ ]
+ 
+ const steps = [
+-  { image: shotFeed, color: 'var(--amarillo)', width: 300, title: 'Descubre', text: 'Busca proyectos según tu nivel, estilo o técnica.' },
+-  { image: shotPost, color: 'var(--azul-claro)', width: 300, title: 'Guarda y aprende', text: 'Consulta materiales, patrones y tutoriales cuando los necesites.' },
+-  { image: shotOnboarding, color: 'var(--rosa)', width: 420, title: 'Crea y comparte', text: 'Publica el resultado, recibe feedback y ayuda a inspirar a la comunidad.' },
++  { image: shotFeed, color: 'var(--superficie)', width: 300, title: 'Descubre', text: 'Busca proyectos según tu nivel, estilo o técnica.' },
++  { image: shotPost, color: 'var(--oliva)', width: 300, title: 'Guarda y aprende', text: 'Consulta materiales, patrones y tutoriales cuando los necesites.' },
++  { image: shotOnboarding, color: 'var(--piedra)', width: 420, title: 'Crea y comparte', text: 'Publica el resultado, recibe feedback y ayuda a inspirar a la comunidad.' },
+ ]
+ 
+ const features = [
+@@ -91,9 +91,9 @@ const features = [
+ ]
+ 
+ const testimonials = [
+-  { quote: 'Antes guardaba vídeos y patrones en sitios diferentes. Ahora puedo encontrar todo desde el mismo proyecto.', initials: 'MT', color: 'var(--amarillo)', name: 'Marta', level: 'Nivel Principiante' },
+-  { quote: 'Me encanta poder compartir los cambios que hago en cada patrón y ver cómo lo adaptan otras personas.', initials: 'CL', color: 'var(--rosa)', name: 'Clara', level: 'Nivel Avanzada' },
+-  { quote: 'Cuando me atasco, siempre encuentro a alguien que puede ayudarme.', initials: 'LU', color: 'var(--azul-claro)', name: 'Lucía', level: 'Nivel Intermedia' },
++  { quote: 'Antes guardaba vídeos y patrones en sitios diferentes. Ahora puedo encontrar todo desde el mismo proyecto.', initials: 'MT', color: 'var(--fondo)', name: 'Marta', level: 'Nivel Principiante' },
++  { quote: 'Me encanta poder compartir los cambios que hago en cada patrón y ver cómo lo adaptan otras personas.', initials: 'CL', color: 'var(--piedra)', name: 'Clara', level: 'Nivel Avanzada' },
++  { quote: 'Cuando me atasco, siempre encuentro a alguien que puede ayudarme.', initials: 'LU', color: 'var(--oliva)', name: 'Lucía', level: 'Nivel Intermedia' },
+ ]
+ 
+ const footerLinks = [
+diff --git a/src/screens/post/PostDetail.css b/src/screens/post/PostDetail.css
+index 1150fef..d425531 100644
+--- a/src/screens/post/PostDetail.css
++++ b/src/screens/post/PostDetail.css
+@@ -2,7 +2,7 @@
+   position: relative;
+   height: 100%;
+   overflow: hidden;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .detail__scroll {
+@@ -22,7 +22,7 @@
+ 
+ .detail__label {
+   margin: var(--space-3) 0 0;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .detail__video {
+@@ -32,7 +32,7 @@
+   aspect-ratio: 16 / 9;
+   border-radius: var(--radius-card);
+   overflow: hidden;
+-  background: var(--negro);
++  background: var(--texto);
+ }
+ 
+ .detail__video-thumb {
+@@ -51,7 +51,7 @@
+   height: 40px;
+   translate: -50% -50%;
+   border-radius: var(--radius-control);
+-  background: var(--morado-oscuro);
++  background: var(--primario);
+   transition: transform 0.15s ease;
+ }
+ 
+@@ -85,7 +85,7 @@
+ 
+ .detail__files-title {
+   margin: 0;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .detail__files-list {
+@@ -94,12 +94,12 @@
+   margin: 0;
+   padding: 0;
+   list-style: none;
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+ }
+ 
+ .detail__youtube { display: grid; gap: 10px; min-width: 0; }
+ .detail__youtube iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-card); }
+-.detail__youtube a, .detail__files-list a { color: var(--morado-oscuro); overflow-wrap: anywhere; }
++.detail__youtube a, .detail__files-list a { color: var(--primario); overflow-wrap: anywhere; }
+ /* Cada patrón, una fila de 44 px como mínimo */
+ .detail__files-list li {
+   display: flex;
+@@ -109,11 +109,11 @@
+   min-height: 44px;
+   padding: 0 14px;
+   border-radius: var(--radius-control);
+-  background: var(--fondo-suave);
++  background: var(--superficie);
+   overflow-wrap: anywhere;
+ }
+ .detail__files-list a { flex: 1; min-width: 0; padding: var(--space-3) 0; }
+-.detail__files-list .text-caption { flex-shrink: 0; color: var(--negro-2); }
++.detail__files-list .text-caption { flex-shrink: 0; color: var(--texto-suave); }
+ 
+ .detail__spacer {
+   height: calc(var(--space-10) + env(safe-area-inset-bottom, 0px));
+@@ -127,8 +127,8 @@
+   translate: -50% 0;
+   padding: var(--space-2) 14px;
+   border-radius: var(--radius-pill);
+-  background: var(--negro);
+-  color: var(--blanco);
++  background: var(--texto);
++  color: var(--fondo);
+   white-space: nowrap;
+   animation: toast-in 0.2s ease-out;
+ }
+diff --git a/src/screens/profile/Profile.css b/src/screens/profile/Profile.css
+index 412d39d..af3ea63 100644
+--- a/src/screens/profile/Profile.css
++++ b/src/screens/profile/Profile.css
+@@ -6,7 +6,7 @@
+   overflow-x: hidden;
+   overflow-y: auto;
+   scrollbar-width: none;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .profile__hero {
+@@ -47,7 +47,7 @@
+ .profile__details { flex: 1; min-width: 100px; }
+ .profile__details h1 {
+   margin: 0 0 var(--space-1);
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   overflow-wrap: anywhere;
+ }
+ .profile__bio {
+@@ -61,7 +61,7 @@
+   flex-wrap: wrap;
+   gap: var(--space-2) var(--space-6);
+   margin: var(--space-4) 0 0;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ .profile__stats div {
+   display: flex;
+@@ -70,16 +70,16 @@
+   align-items: baseline;
+   gap: 6px;
+ }
+-.profile__stats dt { color: var(--negro-2); font-size: var(--text-sm); }
++.profile__stats dt { color: var(--texto-suave); font-size: var(--text-sm); }
+ .profile__stats dd { margin: 0; font-family: var(--font-title); font-size: var(--text-md); font-weight: 700; }
+ .profile__projects-title {
+   margin: 0 var(--space-gutter) var(--space-3);
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .profile__username {
+   margin: 0;
+-  color: var(--negro);
++  color: var(--texto);
+ }
+ 
+ .profile__grid {
+diff --git a/src/screens/profile/Settings.css b/src/screens/profile/Settings.css
+index 6a23d99..1ca5339 100644
+--- a/src/screens/profile/Settings.css
++++ b/src/screens/profile/Settings.css
+@@ -4,7 +4,7 @@
+   overflow-y: auto;
+   scrollbar-width: none;
+   padding: 0 var(--space-gutter) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ /* De lado a lado, por encima del margen de la pantalla */
+@@ -33,16 +33,16 @@
+ }
+ 
+ .btn.settings__photo-btn {
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+ }
+ 
+ .settings__label {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   font-size: var(--text-sm);
+ }
+ 
+ .settings__hint {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   text-align: center;
+ }
+ 
+@@ -59,15 +59,15 @@
+   padding: 12px 14px;
+   border: 1px solid transparent;
+   border-radius: var(--radius-control);
+-  background: var(--fondo-suave);
+-  color: var(--negro);
++  background: var(--superficie);
++  color: var(--texto);
+   font-family: inherit;
+   outline: none;
+   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+ }
+ 
+ .settings__input::placeholder {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   opacity: 1;
+ }
+ 
+@@ -83,11 +83,11 @@ textarea.settings__input {
+   field-sizing: content;
+ }
+ 
+-/* Flecha propia, en el gris de los iconos (--negro-2) */
++/* Flecha propia, en el gris de los iconos (--texto-suave) */
+ select.settings__input {
+   appearance: none;
+   padding-right: var(--space-10);
+-  background: var(--fondo-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%236B6266' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center;
++  background: var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2358554E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center;
+   cursor: pointer;
+ }
+ 
+@@ -95,7 +95,7 @@ select.settings__input {
+   margin: 0;
+   padding: var(--space-3);
+   border-radius: var(--radius-control);
+-  background: var(--amarillo);
++  background: var(--fondo-secundario);
+ }
+ 
+ .settings__account {
+@@ -108,19 +108,19 @@ select.settings__input {
+ 
+ .settings__subtitle {
+   margin: 0;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .settings__email {
+   margin: -12px 0 0;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   overflow-wrap: anywhere;
+ }
+ 
+ /* Avisos y estados del perfil */
+ .profile__details { min-width: 0; overflow-wrap: anywhere; }
+-.profile__details .text-title { color: var(--morado-oscuro); }
++.profile__details .text-title { color: var(--titulo); }
+ .profile__details p { margin: var(--space-1) 0; }
+ .profile__actions { margin: var(--space-5) var(--space-gutter) 0; }
+-.profile__notice { margin: var(--space-4) var(--space-gutter); padding: var(--space-3); background: var(--amarillo); border-radius: var(--radius-control); }
++.profile__notice { margin: var(--space-4) var(--space-gutter); padding: var(--space-3); background: var(--fondo-secundario); border-radius: var(--radius-control); }
+ .profile__notice button { text-decoration: underline; margin-left: 10px; }
+diff --git a/src/screens/saved/Saved.css b/src/screens/saved/Saved.css
+index 2fb44b4..e5462d1 100644
+--- a/src/screens/saved/Saved.css
++++ b/src/screens/saved/Saved.css
+@@ -4,7 +4,7 @@
+   overflow-x: hidden;
+   overflow-y: auto;
+   scrollbar-width: none;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .saved__header {
+@@ -14,17 +14,17 @@
+ 
+ .saved__title {
+   margin: 0;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .saved__count {
+   margin: 6px 0 0;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+ 
+ .saved__empty {
+   animation: reveal-rise 0.4s var(--ease-out) 0.1s backwards;
+   margin: 80px var(--space-10) 0;
+   text-align: center;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+diff --git a/src/screens/search/Search.css b/src/screens/search/Search.css
+index 25bfd3d..a83fa42 100644
+--- a/src/screens/search/Search.css
++++ b/src/screens/search/Search.css
+@@ -3,7 +3,7 @@
+   flex-direction: column;
+   height: 100%;
+   overflow: hidden;
+-  background: var(--blanco-2);
++  background: var(--fondo);
+ }
+ 
+ .search__box {
+@@ -15,7 +15,7 @@
+   gap: var(--space-2);
+   padding: 0 var(--space-4);
+   border-radius: var(--radius-pill);
+-  background: var(--fondo-suave);
++  background: var(--superficie);
+   border: 1px solid transparent;
+   cursor: text;
+   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+@@ -32,13 +32,13 @@
+   border: 0;
+   padding: 0;
+   background: transparent;
+-  color: var(--negro);
++  color: var(--texto);
+   font-family: inherit;
+   outline: none;
+ }
+ 
+ .search__input::placeholder {
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+   opacity: 1;
+ }
+ 
+@@ -63,7 +63,7 @@
+ 
+ .search__label {
+   margin: 0;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+ }
+ 
+ .search__filters-btn {
+@@ -72,13 +72,13 @@
+   margin-right: calc(-1 * var(--space-3));
+   padding: 0 var(--space-3);
+   border-radius: var(--radius-control);
+-  color: var(--negro);
++  color: var(--texto);
+   transition: background-color 0.15s ease;
+ }
+ 
+-/* Panel abierto: texto morado y subrayado */
++/* Panel abierto: texto en color primario y subrayado */
+ .search__filters-btn.is-open {
+-  color: var(--morado-oscuro);
++  color: var(--primario);
+   text-decoration: underline;
+   text-underline-offset: 4px;
+ }
+@@ -149,7 +149,7 @@
+ 
+ .search__name {
+   min-width: 0;
+-  color: var(--morado-oscuro);
++  color: var(--titulo);
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+@@ -158,5 +158,5 @@
+ .search__empty {
+   margin: 60px var(--space-10) 0;
+   text-align: center;
+-  color: var(--negro-2);
++  color: var(--texto-suave);
+ }
+diff --git a/src/styles/crochet.css b/src/styles/crochet.css
+index 1a8c9bf..6d23f69 100644
+--- a/src/styles/crochet.css
++++ b/src/styles/crochet.css
+@@ -10,7 +10,7 @@
+ .settings__account::before {
+   content: '';
+   position: absolute;
+-  background: var(--rosa);
++  background: var(--acento);
+   pointer-events: none;
+ }
+ 
+diff --git a/src/styles/global.css b/src/styles/global.css
+index 82b7541..cda40df 100644
+--- a/src/styles/global.css
++++ b/src/styles/global.css
+@@ -17,8 +17,8 @@ body,
+ 
+ body {
+   font-family: var(--font-base);
+-  color: var(--negro);
+-  background: var(--blanco-2);
++  color: var(--texto);
++  background: var(--fondo);
+   -webkit-font-smoothing: antialiased;
+ }
+ 
+@@ -37,7 +37,7 @@ button {
+   cursor: pointer;
+ }
+ 
+-.api-notice { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 100; padding: var(--space-4); background: var(--amarillo); border: var(--line); border-radius: var(--radius-control); }
++.api-notice { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 100; padding: var(--space-4); background: var(--fondo-secundario); border: var(--line); border-radius: var(--radius-control); }
+ .api-notice button { margin-left: var(--space-3); }
+ 
+ /* Estilos de texto. Los títulos usan Quicksand con el alto de línea de Nunito Sans */
+diff --git a/src/styles/tokens.css b/src/styles/tokens.css
+index fcda334..6f9a4cb 100644
+--- a/src/styles/tokens.css
++++ b/src/styles/tokens.css
+@@ -1,21 +1,29 @@
+-/* Design tokens — variables de Figma (YarnOn) */
++/* Design tokens de YarnOn */
+ :root {
+-  --blanco: #ffffff;
+-  --blanco-2: #fffdf2;
+-  --negro: #1f1f1f;
+-  --negro-2: #6b6266;
+-  /* Campos y botones sin borde: un tono por debajo del fondo */
+-  --fondo-suave: #f5efea;
+-  --morado-oscuro: #663f4f;
+-  --morado-claro: #e8e0e4;
+-  --rosa: #fabed7;
+-  --azul-claro: #b5d4ff;
+-  --amarillo: #faf5aa;
+-  /* Solo en la landing */
+-  --azul-oscuro: #708db5;
+-  --crema: #faf9f0;
+-  --lila: #d4b5ff;
+-  --malva: #8b5e6e;
++  /* Paleta «Piedra y topo» */
++  --bosque: #354e41;
++  --salvia: #78947a;
++  --oliva: #cedac5;
++  --topo: #797269;
++  --piedra: #bdb7ad;
++  --niebla: #f6f5f1;
++  --cacao: #302c26; /* texto */
++
++  /* Función de cada color: la interfaz usa estos; los de la paleta, solo para decorar y etiquetar */
++  --fondo: var(--niebla);
++  --fondo-secundario: var(--oliva);
++  /* Campos, paneles y barra de navegación. Piedra aclarada: pura no deja leer --texto-suave */
++  --superficie: color-mix(in srgb, var(--piedra) 45%, var(--niebla));
++  --texto: var(--cacao);
++  --texto-suave: #58554e; /* cacao aclarado; los iconos SVG llevan este mismo tono */
++  --titulo: var(--bosque);
++  --primario: var(--bosque);
++  --sobre-primario: var(--niebla);
++  /* Salvia, topo y piedra: sin contraste suficiente para texto pequeño sobre fondos claros */
++  --activo: var(--salvia);
++  --sobre-activo: var(--niebla);
++  --acento: var(--topo);
++  --borde: color-mix(in srgb, var(--piedra) 45%, var(--niebla));
+ 
+   --font-base: 'Nunito Sans', system-ui, sans-serif;
+   /* Títulos: redondeada como el logo */
+@@ -53,12 +61,12 @@
+   /* Sin sombras por defecto */
+   --shadow-soft: none;
+   /* Solo lo que flota sobre el contenido: la barra de navegación */
+-  --shadow-float: 0 8px 28px rgba(102, 63, 79, 0.18);
+-  /* Campo que estás rellenando: borde morado (--focus-border) con halo rosa */
+-  --focus-border: var(--morado-oscuro);
+-  --shadow-focus: 0 0 0 3px var(--rosa);
+-  /* Borde fino para que los recuadros blancos se distingan del fondo */
+-  --line: 1px solid var(--morado-claro);
++  --shadow-float: 0 8px 28px rgba(48, 44, 38, 0.18);
++  /* Campo que estás rellenando: borde primario (--focus-border) con halo suave */
++  --focus-border: var(--primario);
++  --shadow-focus: 0 0 0 3px var(--fondo-secundario);
++  /* Borde fino para que los recuadros se distingan del fondo */
++  --line: 1px solid var(--borde);
+ 
+   /* Movimiento: la primera rebota al llegar; la segunda frena suave */
+   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
