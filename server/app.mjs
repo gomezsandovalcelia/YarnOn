@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { hashPassword, verifyPassword, tokenHash } from './security.mjs'
 import { attachmentSchema, prepareAttachments } from './attachments.mjs'
 import { decodeImage, image, sendImage } from './images.mjs'
+import { registerResults } from './results.mjs'
 import { youtubeId } from '../shared/youtube.mjs'
 
 z.config(z.locales.es())
@@ -60,11 +61,13 @@ export async function createApp(db, { production = false, origins = ['http://loc
   const posts = db.collection('posts')
   const comments = db.collection('comments')
   const interactions = db.collection('interactions')
+  const results = db.collection('results')
   await Promise.all([
     users.createIndex({ email: 1 }, { unique: true }), users.createIndex({ username: 1 }, { unique: true }),
     sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }), sessions.createIndex({ userId: 1 }),
     posts.createIndex({ authorId: 1, createdAt: -1 }), comments.createIndex({ postId: 1, createdAt: 1 }),
     interactions.createIndex({ userId: 1, postId: 1 }, { unique: true }),
+    results.createIndex({ postId: 1, authorId: 1 }, { unique: true }), results.createIndex({ postId: 1, createdAt: -1 }), results.createIndex({ authorId: 1, createdAt: -1 }),
   ])
   const dummyHash = await hashPassword(randomBytes(32).toString('hex'))
   const app = express()
@@ -228,6 +231,7 @@ export async function createApp(db, { production = false, origins = ['http://loc
     await comments.insertOne(comment)
     res.status(201).json({ comment: { id: comment._id, text, author: publicUser(req.user) } })
   })
+  registerResults(app, { results, posts, users, auth, publicUser, publicFields, fail })
   app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }))
   app.use((error, req, res, next) => {
     if (error instanceof z.ZodError) return res.status(400).json({ error: error.issues[0]?.message ?? 'Datos no válidos.' })

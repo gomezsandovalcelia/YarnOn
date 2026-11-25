@@ -14,7 +14,7 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
   const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
   // Colecciones exclusivas de esta ejecución. Nunca se borran las colecciones de la app.
   const prefix = `test_${randomUUID().replaceAll('-', '')}_`
-  const names = ['users', 'sessions', 'posts', 'comments', 'interactions']
+  const names = ['users', 'sessions', 'posts', 'comments', 'interactions', 'results']
   const db = client.db(process.env.MONGODB_DB)
   const scoped = { collection: name => { assert(names.includes(name)); return db.collection(prefix + name) } }
   let server
@@ -174,6 +174,95 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
       assert.equal((await as(a.data.user.id, '/auth/me')).data.user.id, b.data.user.id)
       assert.equal((await as(b.data.user.id, '/state')).status, 200)
       assert.equal((await request('/state', { headers: { 'X-Yarnon-User': a.data.user.id } })).status, 401)
+    })
+    await t.test('resultados: foto enlazada al proyecto, permisos, ocultar y proyecto borrado', async () => {
+      const image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='
+      const carol = await request('/auth/register', { method: 'POST', body: { name: 'Carol', username: 'carol_test', email: 'carol@example.test', password: 'Testing-password-321' } })
+      const gallery = async cookie => (await request(`/posts/${postId}/results`, { cookie })).data
+      const share = (cookie, body = { image, note: ' Con hilo fino ' }) => request(`/posts/${postId}/results`, { method: 'POST', cookie, body })
+      const photo = (id, cookie) => fetch(`${origin}/api/results/${id}/image`, { headers: cookie ? { Cookie: cookie } : {} })
+      assert.equal((await share()).status, 401)
+      assert.equal((await share(a.cookie)).status, 400) // proyecto propio
+      assert.equal((await share(b.cookie, { image: 'data:image/png;base64,' + Buffer.from('<script>').toString('base64') })).status, 400)
+      assert.equal((await share(b.cookie, { image, note: 'x'.repeat(501) })).status, 400)
+      assert.equal((await request('/posts/unknown/results', { method: 'POST', cookie: b.cookie, body: { image } })).status, 404)
+      const created = await share(b.cookie, { image, note: ' Con hilo fino ', authorId: a.data.user.id, hidden: true })
+      assert.equal(created.status, 201)
+      const { result } = created.data
+      assert.equal(result.author.id, b.data.user.id); assert.equal(result.note, 'Con hilo fino'); assert.equal(result.hidden, false)
+      assert.deepEqual([result.project.id, result.project.name, result.project.author.id], [postId, 'Editado', a.data.user.id])
+      assert.equal((await share(b.cookie)).status, 409)
+      assert.equal((await Promise.all([share(carol.cookie), share(carol.cookie)])).filter(r => r.status === 201).length, 1)
+
+      const seen = await gallery(a.cookie)
+      assert.equal(seen.total, 2); assert.equal(seen.mine, null); assert.equal(seen.more, false)
+      assert(!/base64|example\.test|passwordHash/.test(JSON.stringify(seen)))
+      assert.equal((await gallery(b.cookie)).mine.id, result.id)
+      assert(!JSON.stringify((await request('/state', { cookie: a.cookie })).data).includes(result.id))
+      assert.equal((await photo(result.id)).status, 401)
+      const file = await photo(result.id, a.cookie)
+      assert.equal(file.headers.get('content-type'), 'image/png')
+      assert.deepEqual(Buffer.from(await file.arrayBuffer()), Buffer.from(image.split(',')[1], 'base64'))
+
+      // Solo quien la subió la edita o elimina; solo quien publicó el proyecto la oculta
+      const call = (path, method, cookie, body = {}) => request(`/results/${result.id}${path}`, { method, cookie, body })
+      assert.equal((await call('', 'PATCH', a.cookie, { note: 'Robado' })).status, 404)
+      assert.equal((await call('', 'DELETE', a.cookie)).status, 404)
+      assert.equal((await request(`/results/${result.id}`, { cookie: a.cookie })).status, 404)
+      assert.equal((await call('/hidden', 'PUT', b.cookie, { hidden: true })).status, 404)
+      assert.equal((await call('/hidden', 'PUT', carol.cookie, { hidden: true })).status, 404)
+      assert.equal((await call('', 'PATCH', b.cookie)).status, 400)
+      assert.equal((await call('', 'PATCH', b.cookie, { note: 'Nueva nota' })).data.result.note, 'Nueva nota')
+      assert.equal((await photo(result.id, a.cookie)).status, 200)
+
+      // El nombre y la descripción del proyecto van enlazados, no copiados
+      const made = async cookie => (await request(`/users/${b.data.user.id}/results`, { cookie })).data
+      await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: { name: 'Bolso', description: 'Pasos' } })
+      const linked = (await made(carol.cookie)).results[0].project
+      assert.deepEqual([linked.name, linked.description], ['Bolso', 'Pasos'])
+
+      // Oculta: fuera de la galería, sigue en su perfil, y no vuelve borrándola y subiéndola otra vez
+      assert.equal((await call('/hidden', 'PUT', a.cookie, { hidden: true })).status, 200)
+      assert.equal((await gallery(carol.cookie)).total, 1)
+      assert(!(await gallery(carol.cookie)).results.some(r => r.id === result.id))
+      assert((await gallery(a.cookie)).results.find(r => r.id === result.id).hidden)
+      assert.equal((await gallery(b.cookie)).mine.hidden, true)
+      assert.equal((await made(carol.cookie)).results[0].hidden, false)
+      assert.equal((await call('', 'DELETE', b.cookie)).status, 200)
+      assert.equal((await photo(result.id, b.cookie)).status, 404)
+      assert.equal((await made(b.cookie)).total, 0)
+      assert.equal((await share(b.cookie)).data.result.hidden, true)
+      assert.equal((await call('/hidden', 'PUT', a.cookie, { hidden: false })).status, 200)
+      assert.equal((await gallery(carol.cookie)).total, 2)
+
+      // Proyecto borrado: la foto se conserva en el perfil, sin descripción ni autoría
+      await request(`/posts/${postId}`, { method: 'DELETE', cookie: a.cookie, body: {} })
+      assert.equal((await request(`/posts/${postId}/results`, { cookie: b.cookie })).status, 404)
+      assert.equal((await share(carol.cookie)).status, 404)
+      assert.equal((await call('/hidden', 'PUT', a.cookie, { hidden: true })).status, 404)
+      const orphan = (await made(carol.cookie)).results[0].project
+      assert.deepEqual([orphan.available, orphan.name, orphan.description, orphan.author], [false, 'Bolso', '', undefined])
+      assert.equal((await call('', 'PATCH', b.cookie, { note: '' })).status, 200)
+      await request(`/posts/${postId}/restore`, { method: 'POST', cookie: a.cookie, body: {} })
+      assert.equal((await made(carol.cookie)).results[0].project.available, true)
+      assert.equal((await call('', 'DELETE', b.cookie)).status, 200)
+      assert.equal(await scoped.collection('results').countDocuments({ _id: result.id }), 0)
+      await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: { name: 'Editado' } })
+    })
+    await t.test('perfil público sin datos privados y resultados por páginas', async () => {
+      const profile = await request(`/users/${a.data.user.id}`, { cookie: b.cookie })
+      assert.equal(profile.data.user.username, '@alice_nueva')
+      assert(!/example\.test|passwordHash|authVersion/.test(JSON.stringify(profile.data)))
+      assert.equal((await request(`/users/${a.data.user.id}`)).status, 401)
+      assert.equal((await request('/users/unknown', { cookie: b.cookie })).status, 404)
+      const made = Array.from({ length: 30 }, (_, i) => ({ _id: `r${i}`, postId: `p${i}`, authorId: b.data.user.id, note: '', projectName: `P${i}`, imageAt: new Date(), createdAt: new Date(i), hidden: false, deleted: false }))
+      await scoped.collection('results').insertMany(made)
+      const path = `/users/${b.data.user.id}/results`
+      const first = (await request(path, { cookie: a.cookie })).data
+      const second = (await request(`${path}?offset=24`, { cookie: a.cookie })).data
+      assert.deepEqual([first.results.length, first.more, first.total, second.results.length, second.more], [24, true, 30, 6, false])
+      assert.equal(new Set([...first.results, ...second.results].map(r => r.id)).size, 30)
+      assert.equal((await request(`${path}?offset=-1`, { cookie: a.cookie })).status, 400)
     })
     await t.test('sesiones y contenido persisten tras reiniciar la API', async () => {
       await stop(); await start()
