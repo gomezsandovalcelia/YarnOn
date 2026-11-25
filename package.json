@@ -4,6 +4,8 @@
   "description": "",
   "scripts": {
     "db:check": "node --env-file=.env scripts/check-db.mjs",
+    "db:seed:demo": "node --env-file-if-exists=.env scripts/seed-demo.mjs",
+    "test:seed": "node --test tests/seed.test.mjs",
     "dev": "concurrently -k -n api,web \"npm:dev:server\" \"npm:dev:client\"",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
