@@ -11,6 +11,8 @@ import { Home } from './screens/home/Home'
 import { PostDetail } from './screens/post/PostDetail'
 import { EditPost } from './screens/post/EditPost'
 import { AddPost } from './screens/post/AddPost'
+import { AddResult } from './screens/post/AddResult'
+import { EditResult } from './screens/post/EditResult'
 import { Search } from './screens/search/Search'
 import { Saved } from './screens/saved/Saved'
 import { Settings } from './screens/profile/Settings'
@@ -44,6 +46,8 @@ const router = createBrowserRouter(createRoutesFromElements(
               <Route path="perfil" element={<Profile />} />
               <Route path="publicacion/:id" element={<PostDetail />} />
               <Route path="publicacion/:id/editar" element={<EditPost />} />
+              <Route path="publicacion/:id/resultado" element={<AddResult />} />
+              <Route path="resultado/:id" element={<EditResult />} />
               <Route path="publicar" element={<AddPost />} />
               <Route path="perfil/ajustes" element={<Settings />} />
               <Route path="perfil/guia" element={<BeginnerGuide fromProfile />} />

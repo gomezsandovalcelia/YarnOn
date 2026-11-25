@@ -1,0 +1,16 @@
+.result-form__project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.result-form__name {
+  margin: 0;
+  color: var(--titulo);
+  overflow-wrap: anywhere;
+}
+
+/* Aquí la nota es corta y no crece: si no cabe, se desplaza */
+.project__textarea.result-form__note {
+  overflow: auto;
+}
