@@ -1,24 +1,160 @@
 .profile {
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: none;
-  background: var(--blanco-2);
+  scrollbar-width: var(--scrollbar);
+  scrollbar-gutter: stable;
+  background: var(--fondo);
 }
 
-/* Avatar de 93 px en (42, 171), usuario y mapa alineados a su centro */
+.profile__hero {
+  padding: var(--screen-top) var(--space-gutter) 0;
+  animation: reveal-rise 0.4s var(--ease-out) backwards;
+}
+
+/* Entrada: mismas animaciones que en las publicaciones (motion.css) */
+.profile__info > img {
+  animation: reveal-pop 0.45s var(--ease-spring) 0.1s backwards;
+}
+
+.profile__details {
+  animation: reveal-rise 0.4s var(--ease-out) 0.2s backwards;
+}
+
+.profile__stats dd {
+  animation: reveal-pop 0.45s var(--ease-spring) 0.35s backwards;
+}
+
+.profile__stats div:last-child dd {
+  animation-delay: 0.45s;
+}
+
 .profile__info {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 171px 24px 0;
+  flex-wrap: wrap;
 }
 
+/* Icono de 24 px con una zona de pulsación de 44, alineado con el margen */
+.profile__guide {
+  margin-right: -10px;
+  padding: 10px;
+}
+
+.profile__details { flex: 1; min-width: 100px; }
+.profile__details h1 {
+  margin: 0 0 var(--space-1);
+  color: var(--titulo);
+  overflow-wrap: anywhere;
+}
+.profile__bio {
+  margin: var(--space-4) 0 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.profile__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-4) 0 0;
+  color: var(--titulo);
+}
+.profile__stats div {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 6px;
+}
+.profile__stats dt { color: var(--texto-suave); font-size: var(--text-sm); }
+.profile__stats dd { margin: 0; font-family: var(--font-title); font-size: var(--text-md); font-weight: 700; }
 .profile__username {
   margin: 0;
-  color: var(--negro);
+  color: var(--texto);
 }
 
 .profile__grid {
-  margin-top: 33px;
+  margin-top: var(--space-7);
+}
+
+.profile__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Abajo del todo: pegado a la barra si sobra sitio, tras las publicaciones si no */
+.profile__logout {
+  margin: auto var(--space-gutter) 0;
+  text-align: center;
+}
+
+/* Pantallas anchas: cabecera centrada sobre el muro */
+@media (min-width: 600px) {
+  .profile__hero,
+  .profile__actions,
+  .profile__logout {
+    width: 100%;
+    max-width: calc(var(--column) + 2 * var(--space-gutter));
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+
+  .profile__info {
+    position: relative;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile__info > img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile__guide {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .profile__bio {
+    text-align: center;
+  }
+
+  .profile__stats {
+    justify-content: center;
+  }
+
+  .profile .profile__actions {
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  .profile__actions .btn {
+    width: auto;
+  }
+
+  .profile > .profile__notice {
+    align-self: center;
+  }
+
+  .profile__grid {
+    margin-top: var(--space-10);
+  }
+}
+
+/* Perfil de otra persona: la cabecera con la flecha ya deja el margen de arriba */
+.profile--public .profile__hero {
+  padding-top: var(--space-2);
+}
+
+@media (min-width: 600px) {
+  .profile--public .screen-header {
+    padding-inline: var(--space-gutter);
+  }
 }

@@ -2,11 +2,13 @@ import { useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Avatar } from '../../components/Avatar'
 import { Button } from '../../components/Button'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import { TextField } from '../../components/TextField'
 import { usePosts } from '../../data/PostsContext'
 import { tagOptions } from '../../data/demo'
 import { useAuth } from '../../data/AuthContext'
 import { useDragScroll } from '../../hooks/useDragScroll'
+import { useGoBack } from '../../hooks/useGoBack'
 import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
 import { loadImageFile } from '../../utils/image'
 import './Settings.css'
@@ -24,10 +26,12 @@ export function Settings() {
   const [message, setMessage] = useState('')
   const { user, logout, changePassword } = useAuth()
   const navigate = useNavigate()
+  const goBack = useGoBack('/app/perfil')
   const scroll = useRef<HTMLDivElement>(null)
+  const photoInput = useRef<HTMLInputElement>(null)
   useDragScroll(scroll)
   const dirty = JSON.stringify(draft) !== JSON.stringify(profile) || loading || !!currentPassword || !!newPassword || !!repeatPassword
-  const markSaved = useUnsavedChanges(dirty)
+  const markSaved = useUnsavedChanges(dirty, busy)
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (busy || loading) return
@@ -39,24 +43,24 @@ export function Settings() {
     if (!draft.name?.trim()) { setError('Escribe tu nombre.'); return }
     setBusy(true); setError('')
     try {
-      await updateProfile({ ...draft, username, name: draft.name.trim(), bio: draft.bio?.trim() })
-      setDraft({ ...draft, username, name: draft.name.trim(), bio: draft.bio?.trim() })
-      if (!currentPassword && !newPassword && !repeatPassword) { markSaved(); navigate('/app/perfil') }
+      const { avatar, ...fields } = draft
+      // La foto guardada llega como enlace: solo se envía si se ha elegido otra
+      setDraft(await updateProfile({ ...fields, ...(avatar !== profile.avatar ? { avatar } : {}), username, name: draft.name.trim(), bio: draft.bio?.trim() }))
+      if (!currentPassword && !newPassword && !repeatPassword) { markSaved(); goBack() }
       else setMessage('Perfil guardado. Todavía tienes un cambio de contraseña pendiente.')
     } catch (e) { setError((e as Error).message) }
     finally { setBusy(false) }
   }
   return (
     <div className="settings" ref={scroll}>
-      <header className="settings__header">
-        <button type="button" onClick={() => navigate('/app/perfil')} aria-label="Volver al perfil">←</button>
-        <h1 className="text-h2">Ajustes de perfil</h1>
-      </header>
+      <ScreenHeader title="Ajustes de perfil" backLabel="Volver al perfil" onBack={goBack} />
       <form className="settings__form" onSubmit={submit}>
         <div className="settings__photo">
-          <Avatar user={draft} size={88} />
-          <label className="text-boton">Cambiar foto
-            <input type="file" accept="image/*" disabled={loading} onChange={async event => {
+          <Avatar user={draft} size={96} />
+          <div className="settings__photo-actions">
+            <Button type="button" variant="ghost" size="block" className="settings__photo-btn" disabled={loading} onClick={() => photoInput.current?.click()}>{loading ? 'Preparando…' : 'Cambiar foto'}</Button>
+            <span className="settings__hint text-caption">Imagen de hasta 10 MB</span>
+            <input ref={photoInput} type="file" accept="image/*" disabled={loading} hidden onChange={async event => {
               const file = event.target.files?.[0]
               event.target.value = ''
               if (!file) return
@@ -69,26 +73,25 @@ export function Settings() {
               } catch { setError('Elige una imagen válida de hasta 10 MB.') }
               finally { setLoading(false) }
             }} />
-          </label>
+          </div>
         </div>
         <TextField label="Nombre" value={draft.name ?? ''} required maxLength={60} autoComplete="name" onChange={event => setDraft({ ...draft, name: event.target.value })} />
         <TextField label="Usuario" value={draft.username} required maxLength={31} autoCapitalize="none" autoComplete="username" onChange={event => setDraft({ ...draft, username: event.target.value })} />
-        <label className="settings__field">Biografía
-          <textarea maxLength={240} rows={3} value={draft.bio ?? ''} onChange={event => setDraft({ ...draft, bio: event.target.value })} />
+        <label className="settings__field text-body"><span className="settings__label">Biografía</span>
+          <textarea className="settings__input text-body" placeholder="Cuéntanos qué te gusta tejer..." maxLength={240} rows={3} value={draft.bio ?? ''} onChange={event => setDraft({ ...draft, bio: event.target.value })} />
         </label>
-        <label className="settings__field">Nivel de crochet
-          <select value={draft.level ?? ''} onChange={event => setDraft({ ...draft, level: event.target.value })}>
+        <label className="settings__field text-body"><span className="settings__label">Nivel de crochet</span>
+          <select className="settings__input text-body" value={draft.level ?? ''} onChange={event => setDraft({ ...draft, level: event.target.value })}>
             <option value="">Sin indicar</option>
             {tagOptions.level.map(level => <option key={level}>{level}</option>)}
           </select>
         </label>
-        {error && <p role="alert">{error}</p>}
+        {error && <p className="settings__notice" role="alert">{error}</p>}
         <Button type="submit" size="block" disabled={loading || busy}>{loading ? 'Preparando foto…' : busy ? 'Guardando…' : 'Guardar cambios'}</Button>
-        <Button type="button" variant="secondary" size="block" onClick={() => navigate('/app/perfil')}>Cancelar</Button>
       </form>
       <section className="settings__account">
-        <h2 className="text-title">Cuenta y contraseña</h2>
-        <p>{user?.email}</p>
+        <h2 className="settings__subtitle text-title">Cuenta y contraseña</h2>
+        <p className="settings__email text-body">{user?.email}</p>
         <form className="settings__form" onSubmit={async event => {
           event.preventDefault()
           if (busy) return
@@ -105,11 +108,11 @@ export function Settings() {
           <TextField label="Contraseña actual" type="password" autoComplete="current-password" required maxLength={128} value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} />
           <TextField label="Nueva contraseña" type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={newPassword} onChange={e => setNewPassword(e.target.value)} />
           <TextField label="Repetir nueva contraseña" type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={repeatPassword} onChange={e => setRepeatPassword(e.target.value)} />
-          <Button type="submit" size="block" disabled={busy}>Cambiar contraseña</Button>
+          <Button type="submit" variant="secondary" size="block" disabled={busy}>Cambiar contraseña</Button>
         </form>
-        {accountError && <p role="alert">{accountError}</p>}
-        {message && <p role="status">{message}</p>}
-        <Button type="button" size="block" variant="secondary" disabled={busy || loading} onClick={async () => {
+        {accountError && <p className="settings__notice" role="alert">{accountError}</p>}
+        {message && <p className="settings__notice" role="status">{message}</p>}
+        <Button type="button" size="block" variant="ghost" className="settings__logout" disabled={busy || loading} onClick={async () => {
           if (dirty && !window.confirm('Tienes cambios sin guardar. ¿Quieres cerrar sesión y descartarlos?')) return
           setBusy(true); setAccountError('')
           try { await logout(); markSaved(); navigate('/app/login', { replace: true }) }
