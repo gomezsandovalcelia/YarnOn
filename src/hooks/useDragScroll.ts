@@ -1,11 +1,13 @@
 import { useEffect, type RefObject } from 'react'
+import { DESKTOP } from './useMediaQuery'
 
 const DRAG_THRESHOLD = 5 // px antes de considerar que es un arrastre y no un clic
 const FRICTION = 0.95
 
 /**
  * Permite desplazar un contenedor arrastrando con el ratón, como con el dedo en un móvil.
- * En pantallas táctiles no hace nada (ya funciona de forma nativa).
+ * En pantallas táctiles no hace nada (ya funciona de forma nativa) y en escritorio tampoco:
+ * allí hay rueda y barra, y arrastrar debe servir para seleccionar texto.
  */
 export function useDragScroll(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -24,7 +26,7 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
     const stopInertia = () => cancelAnimationFrame(frame)
 
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      if (e.pointerType !== 'mouse' || e.button !== 0 || window.matchMedia(DESKTOP).matches) return
       if ((e.target as HTMLElement).closest('input, textarea, select, video')) return
       stopInertia()
       pressed = true

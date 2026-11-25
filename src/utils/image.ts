@@ -11,9 +11,13 @@ export function loadImageFile(file: File): Promise<string> {
     img.onload = () => {
       const scale = Math.min(1, MAX_SIZE / Math.max(img.width, img.height))
       const canvas = document.createElement('canvas')
-      canvas.width = Math.round(img.width * scale)
-      canvas.height = Math.round(img.height * scale)
-      canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
+      canvas.width = Math.max(1, Math.round(img.width * scale))
+      canvas.height = Math.max(1, Math.round(img.height * scale))
+      const context = canvas.getContext('2d')!
+      // JPEG no tiene transparencia: sin fondo saldría negra
+      context.fillStyle = '#fff'
+      context.fillRect(0, 0, canvas.width, canvas.height)
+      context.drawImage(img, 0, 0, canvas.width, canvas.height)
       URL.revokeObjectURL(url)
       resolve(canvas.toDataURL('image/jpeg', 0.85))
     }
