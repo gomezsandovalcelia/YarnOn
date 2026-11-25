@@ -42,10 +42,15 @@ export type Comment = {
 
 export type Attachment = { id?: string; name: string; size: number; mime: string; data?: string }
 
+/** Patrón escrito de los proyectos básicos de YarnOn (scripts/base-projects.mjs) */
+export type Pattern = { size: string; materials: string[]; sections: { title: string; steps: string[] }[] }
+
 export type Post = {
+  pattern?: Pattern
   youtubeUrl?: string
   attachments?: Attachment[]
   id: string
+  createdAt?: string
   /** Título que aparece en el feed */
   title: string
   /** Nombre del proyecto en la cabecera de la publicación */
