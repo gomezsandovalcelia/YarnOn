@@ -41,6 +41,7 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
     await t.test('registro validado, unicidad y hashes sin exposición', async () => {
       assert.equal((await request('/state')).status, 401)
       assert.equal((await request('/auth/register', { method: 'POST', body: { ...alice, password: 'short' } })).status, 400)
+      assert.equal((await request('/auth/register', { method: 'POST', body: { ...alice, password: '          ' } })).status, 400)
       a = await request('/auth/register', { method: 'POST', body: alice })
       b = await request('/auth/register', { method: 'POST', body: bob })
       assert.equal(a.status, 201); assert.equal(b.status, 201)
@@ -61,6 +62,10 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
       assert.equal((await request('/auth/login', { method: 'POST', body: { email: { $ne: null }, password: alice.password } })).status, 400)
       assert.equal((await request('/auth/login', { method: 'POST', body: alice, headers: { Origin: 'https://otro-sitio.test' } })).status, 403)
       assert.equal((await request('/auth/login', { method: 'POST', body: alice, headers: { 'X-Yarnon-Request': '' } })).status, 403)
+      // Cookies manipuladas y entradas mal formadas: sin errores 500 ni mensajes en inglés
+      for (const cookie of ['yarnon_session=' + encodeURIComponent('j:{"a":1}'), 'yarnon_session=x']) assert.equal((await request('/auth/logout', { method: 'POST', cookie, body: {} })).status, 200)
+      assert.equal((await request('/auth/login', { method: 'POST', body: { ...alice, password: 'x'.repeat(129) } })).data.error, 'Correo o contraseña incorrectos.')
+      assert.equal((await request('/posts/%E0%A4%A')).data.error, 'Solicitud no válida.')
       secondSession = await request('/auth/login', { method: 'POST', body: alice })
       assert.equal(secondSession.status, 200)
       assert.equal((await request('/auth/me', { cookie: a.cookie })).data.user.id, a.data.user.id)
@@ -74,11 +79,17 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
       assert.equal((await request(`/posts/${postId}`, { method: 'PATCH', cookie: b.cookie, body: { name: 'Robado' } })).status, 404)
       assert.equal((await request(`/posts/${postId}`, { method: 'DELETE', cookie: b.cookie, body: {} })).status, 404)
       assert.equal((await request(`/posts/${postId}/restore`, { method: 'POST', cookie: b.cookie, body: {} })).status, 404)
-      assert.equal((await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: { name: 'Editado' } })).status, 200)
-      assert.equal((await request(`/posts/${postId}/interaction`, { method: 'PUT', cookie: b.cookie, body: { liked: true, saved: true, viewed: true } })).status, 200)
+      await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: { description: 'Pasos', level: 'Principiante', material: 'Lana', files: ['a.pdf'] } })
+      const edited = await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: { name: 'Editado' } })
+      assert.equal(edited.status, 200)
+      // Lo que no se envía no cambia
+      assert.equal(edited.data.post.description, 'Pasos'); assert.equal(edited.data.post.level, 'Principiante'); assert.equal(edited.data.post.material, 'Lana'); assert.deepEqual(edited.data.post.files, ['a.pdf'])
+      assert.equal((await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: {} })).status, 400)
+      for (const fake of ['data:image/png;base64,' + Buffer.from('<script>alert(1)</script>').toString('base64'), 'data:image/png;base64,A', image.replace('image/png', 'image/jpeg')]) assert.equal((await request(`/posts/${postId}`, { method: 'PATCH', cookie: a.cookie, body: { image: fake } })).status, 400)
+      assert.equal((await request(`/posts/${postId}/interaction`, { method: 'PUT', cookie: b.cookie, body: { saved: true, viewed: true } })).status, 200)
       assert.equal((await request(`/posts/${postId}/comments`, { method: 'POST', cookie: b.cookie, body: { text: 'Comentario de Bob', authorId: a.data.user.id } })).status, 201)
       const state = (await request('/state', { cookie: b.cookie })).data
-      assert.deepEqual(state.saved, [postId]); assert.deepEqual(state.liked, [postId]); assert.deepEqual(state.recents, [postId])
+      assert.deepEqual(state.saved, [postId]); assert.equal(state.liked, undefined); assert.deepEqual(state.recents, [postId])
       assert.equal(state.posts[0].comments[0].author.id, b.data.user.id)
       assert(!JSON.stringify(state).includes('passwordHash')); assert(!JSON.stringify(state).includes('example.test'))
       assert.deepEqual((await request('/state', { cookie: a.cookie })).data.saved, [])
@@ -123,6 +134,24 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
       assert.equal((await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: { ...profile, username: bob.username } })).status, 409)
       assert.equal((await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: { ...profile, avatar: 'javascript:alert(1)' } })).status, 400)
       assert.equal((await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: profile })).status, 200)
+      const partial = await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: { name: 'Alice nueva' } })
+      assert.equal(partial.data.user.bio, 'Crochet'); assert.equal(partial.data.user.level, 'Principiante'); assert.equal(partial.data.user.username, '@alice_nueva')
+      assert.equal((await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: {} })).status, 400)
+      // La foto se sirve aparte: ni /state ni los comentarios la repiten
+      const avatar = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='
+      const photo = await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: { avatar } })
+      assert.match(photo.data.user.avatar, /^\/api\/users\/[^/]+\/avatar\?v=\d+$/)
+      assert.equal((await request('/account/profile', { method: 'PATCH', cookie: a.cookie, body: { avatar: photo.data.user.avatar } })).status, 400)
+      const served = await fetch(origin + photo.data.user.avatar, { headers: { Cookie: b.cookie } })
+      assert.equal(served.status, 200); assert.equal(served.headers.get('content-type'), 'image/png'); assert.equal(served.headers.get('x-content-type-options'), 'nosniff')
+      assert.deepEqual(Buffer.from(await served.arrayBuffer()), Buffer.from(avatar.split(',')[1], 'base64'))
+      assert.equal((await fetch(origin + photo.data.user.avatar)).status, 401)
+      assert.equal((await fetch(`${origin}/api/users/${b.data.user.id}/avatar`, { headers: { Cookie: a.cookie } })).status, 404)
+      await request(`/posts/${postId}/comments`, { method: 'POST', cookie: a.cookie, body: { text: 'Con foto' } })
+      const seen = (await request('/state', { cookie: b.cookie })).data
+      assert.equal(seen.posts[0].author.avatar, photo.data.user.avatar)
+      assert.equal(seen.posts[0].comments.at(-1).author.avatar, photo.data.user.avatar)
+      assert(!JSON.stringify(seen.posts.map(p => [p.author, p.comments])).includes('data:image'))
       const state = (await request('/state', { cookie: b.cookie })).data
       assert.equal(state.posts[0].author.username, '@alice_nueva')
       assert.equal((await request(`/posts/${postId}`, { method: 'DELETE', cookie: a.cookie, body: {} })).status, 200)
@@ -133,6 +162,18 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
       assert.equal((await request(`/posts/${postId}/restore`, { method: 'POST', cookie: a.cookie, body: {} })).status, 200)
       assert.equal((await download(b.cookie)).status, 200)
       assert.deepEqual((await request('/state', { cookie: b.cookie })).data.saved, [postId])
+    })
+    await t.test('una pestaña con otra cuenta no lee ni escribe con la sesión actual', async () => {
+      const as = (id, path, method = 'GET', body) => request(path, { method, cookie: b.cookie, body, headers: { 'X-Yarnon-User': id } })
+      const before = (await request('/state', { cookie: b.cookie })).data
+      for (const [path, method, body] of [['/state'], [`/posts/${postId}/comments`, 'POST', { text: 'De otra cuenta' }], ['/account/profile', 'PATCH', { username: 'suplantada', bio: 'X' }], [`/posts/${postId}/interaction`, 'PUT', { saved: false }], ['/auth/logout', 'POST', {}]]) {
+        const rejected = await as(a.data.user.id, path, method, body)
+        assert.equal(rejected.status, 409); assert.equal(rejected.data.reason, 'ACCOUNT_CHANGED')
+      }
+      assert.deepEqual((await request('/state', { cookie: b.cookie })).data, before)
+      assert.equal((await as(a.data.user.id, '/auth/me')).data.user.id, b.data.user.id)
+      assert.equal((await as(b.data.user.id, '/state')).status, 200)
+      assert.equal((await request('/state', { headers: { 'X-Yarnon-User': a.data.user.id } })).status, 401)
     })
     await t.test('sesiones y contenido persisten tras reiniciar la API', async () => {
       await stop(); await start()
@@ -158,6 +199,15 @@ test('Cuentas, sesiones, publicaciones y aislamiento en Atlas', { timeout: 12000
       const login = await request('/auth/login', { method: 'POST', headers: { Origin: 'https://yarnon.test' }, body: bob })
       assert.equal(login.status, 200); assert.match(login.rawCookie, /Secure/)
       assert.equal((await request('/auth/login', { method: 'POST', headers: { Origin: 'https://yarnon.test' }, body: bob })).status, 429)
+    })
+    await t.test('tras un proxy de confianza, el límite de intentos es por cliente', async () => {
+      const from = ip => request('/auth/login', { method: 'POST', headers: { Origin: 'https://yarnon.test', 'X-Forwarded-For': ip }, body: bob })
+      await stop(); await start({ production: true, origins: ['https://yarnon.test'], authLimit: 1, trustProxy: 1 })
+      assert.equal((await from('203.0.113.1')).status, 200)
+      assert.equal((await from('203.0.113.1')).status, 429)
+      assert.equal((await from('203.0.113.2')).status, 200)
+      // Solo cuenta lo que añade el proxy: una IP inventada por el cliente no esquiva el límite
+      assert.equal((await from('198.51.100.9, 203.0.113.2')).status, 429)
     })
   } finally {
     if (server?.listening) await stop()

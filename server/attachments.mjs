@@ -7,7 +7,7 @@ export const attachmentSchema = z.array(z.union([
   z.object({ id: z.string().uuid() }),
   z.object({ name: z.string().trim().min(1).max(160), data: z.string().max(4 * 1024 * 1024).regex(/^[A-Za-z0-9+/]+={0,2}$/) }),
 ])).max(3, 'Puedes adjuntar hasta 3 patrones.')
-const invalid = message => Object.assign(new Error(message), { status: 400 })
+const invalid = message => Object.assign(new Error(message), { status: 400, expose: 'yarnon' })
 
 export function prepareAttachments(input, existing = []) {
   const ids = new Set()
