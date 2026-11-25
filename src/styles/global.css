@@ -1,4 +1,6 @@
 @import './tokens.css';
+@import './motion.css';
+@import './crochet.css';
 
 *,
 *::before,
@@ -15,15 +17,60 @@ body,
 
 body {
   font-family: var(--font-base);
-  color: var(--negro);
-  background: var(--blanco-2);
+  color: var(--texto);
+  background: var(--fondo);
   -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--piedra) transparent;
 }
 
 /* Que las imágenes no se "arrastren" al desplazar con el ratón */
 img {
   -webkit-user-drag: none;
   user-select: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Solo se ve al llegar con el teclado */
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: -100px;
+  left: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+.plain-screen {
+  height: 100%;
+}
+
+/* Mensajes de error de los formularios */
+.form-error {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--fondo-secundario);
+  overflow-wrap: anywhere;
+}
+
+/* Solo para lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 button {
@@ -35,42 +82,49 @@ button {
   cursor: pointer;
 }
 
-.api-notice { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 100; padding: 16px; background: var(--amarillo); border: var(--line); border-radius: var(--radius-button); }
-.api-notice button { margin-left: 12px; }
+.api-notice { position: absolute; bottom: calc(var(--nav-height) + var(--space-3)); left: 12px; right: 12px; max-width: var(--column); margin: 0 auto; z-index: 100; padding: var(--space-4); background: var(--fondo-secundario); border: var(--line); border-radius: var(--radius-control); }
+.api-notice { display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-float); }
+.api-notice button { flex-shrink: 0; min-width: 44px; min-height: 44px; margin: -10px -10px -10px var(--space-3); }
 
-/* Estilos de texto de Figma */
+/* Estilos de texto. Los títulos usan Quicksand con el alto de línea de Nunito Sans */
+.text-h1,
+.text-h2,
+.text-title {
+  font-family: var(--font-title);
+}
+
 .text-h1 {
-  font-size: 28px;
+  font-size: var(--text-2xl);
   font-weight: 700;
-  line-height: normal;
+  line-height: 1.364;
 }
 
 .text-title {
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 600;
-  line-height: normal;
+  line-height: 1.364;
 }
 
 .text-boton {
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 600;
   line-height: normal;
 }
 
 .text-h2 {
-  font-size: 22px;
+  font-size: var(--text-xl);
   font-weight: 700;
-  line-height: normal;
+  line-height: 1.364;
 }
 
 .text-body {
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 400;
   line-height: normal;
 }
 
 .text-caption {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 500;
   line-height: normal;
 }

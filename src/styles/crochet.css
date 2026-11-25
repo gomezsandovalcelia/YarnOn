@@ -1,0 +1,27 @@
+/* Separador de crochet: puntada entre secciones de una misma pantalla.
+   El dibujo es una máscara: el color sale de los tokens. */
+:root {
+  --puntada: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='3'%3E%3Crect x='3' width='8' height='3' rx='1.5'/%3E%3C/svg%3E");
+}
+
+.filter-block__section + .filter-block__section::before,
+.settings__account::before {
+  content: '';
+  position: absolute;
+  background: var(--acento);
+  pointer-events: none;
+}
+
+.filter-block__section,
+.settings__account {
+  position: relative;
+}
+
+.filter-block__section + .filter-block__section::before,
+.settings__account::before {
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  mask: var(--puntada) 0 0 / 14px 3px round no-repeat;
+}

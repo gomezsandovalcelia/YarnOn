@@ -1,0 +1,104 @@
+/* Animaciones compartidas de la app */
+
+/* ---- Aparición al hacer scroll (useReveal) ---- */
+/* Mientras esperan solo se ocultan: moverlos cambiaría cuándo se detecta que entran en pantalla */
+[data-reveal-root] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+/* Una sola animación por tipo de elemento, igual en todas las pantallas:
+   foto de proyecto → reveal-bloom · texto → reveal-rise · avatar, icono o cifra → reveal-pop */
+[data-revealed='in'] {
+  --d: var(--reveal-delay, 0ms);
+  animation: reveal-fade 0.2s ease-out var(--d) backwards;
+}
+
+/* Foto de proyecto (Inicio, Buscar, Guardados y Perfil): se abre en círculo, como un ovillo */
+[data-revealed='in'] .project-photo {
+  animation: reveal-bloom 0.7s cubic-bezier(0.4, 0, 0.2, 1) var(--d) backwards;
+}
+
+[data-revealed='in'] :is(.post__username, .post__level, .post__body, .post-grid__title, .search__name, .project-card__text, .profile-card__text) {
+  animation: reveal-rise 0.4s var(--ease-out) calc(var(--d) + 0.25s) backwards;
+}
+
+[data-revealed='in'] :is(.post__author > img, .post__actions button > img, .post__save > img, .project-card__save > img) {
+  animation: reveal-pop 0.45s var(--ease-spring) calc(var(--d) + 0.25s) backwards;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 75 %: el círculo ya cubre las esquinas de la foto */
+@keyframes reveal-bloom {
+  from {
+    clip-path: circle(0%);
+    transform: scale(1.12);
+  }
+  to {
+    clip-path: circle(75%);
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* ---- Entrada de pantallas ---- */
+/* `backwards` y no `both`: al terminar no debe quedar un transform que afecte a los paneles */
+.tabs__screen {
+  animation: screen-fade 0.22s ease-out backwards;
+}
+
+.detail,
+.project,
+.settings,
+.patterns__inner,
+.filters,
+.logo-screen__content {
+  animation: screen-rise 0.35s var(--ease-out) backwards;
+}
+
+@keyframes screen-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---- Movimiento reducido: todo se muestra al instante ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal-root] [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+  }
+}

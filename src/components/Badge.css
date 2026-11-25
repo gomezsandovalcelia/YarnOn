@@ -1,32 +1,32 @@
 /* Un mismo chip para todas las categorías: misma altura, radio y lenguaje de color.
    Cada categoría solo cambia su color (--badge-color). */
 .badge {
-  --badge-color: var(--morado-claro);
+  --badge-color: var(--fondo-secundario);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
+  gap: var(--space-1);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
   background: var(--badge-color);
-  color: var(--negro);
+  color: var(--texto);
   white-space: nowrap;
 }
 
 .badge--nivel {
-  --badge-color: var(--azul-claro);
+  --badge-color: var(--oliva);
 }
 
 .badge--material {
-  --badge-color: var(--rosa);
+  --badge-color: color-mix(in srgb, var(--piedra) 75%, var(--fondo));
 }
 
 .badge--grosor {
-  --badge-color: var(--morado-claro);
+  --badge-color: var(--superficie);
 }
 
 .badge--aguja {
-  --badge-color: var(--amarillo);
+  --badge-color: color-mix(in srgb, var(--salvia) 70%, var(--fondo));
 }
 
 /* Chip seleccionable: sin sombras, el estado se marca con relleno y borde */
@@ -36,10 +36,10 @@
 }
 
 .badge--button.is-selected {
-  border-color: var(--morado-oscuro);
+  border-color: var(--primario);
 }
 
 .badge--button:focus-visible {
-  outline: 2px solid var(--morado-oscuro);
+  outline: 2px solid var(--primario);
   outline-offset: 2px;
 }

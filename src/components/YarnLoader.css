@@ -1,0 +1,72 @@
+/* Aparece tras un instante: en una carga rápida no llega a parpadear */
+.yarn-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6);
+  color: var(--primario);
+  text-align: center;
+  animation: yarn-loader-in 0.25s ease-out 0.2s backwards;
+}
+
+.yarn-loader__svg {
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Sin animación (movimiento reducido) se ve el final: ovillo a la derecha y el hilo entero.
+   El ovillo recorre 100 px; con radio 24 son 239° de giro para que ruede sin patinar. */
+.yarn-loader__thread {
+  stroke: var(--acento);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: yarn-loader-thread 1.4s ease-in-out infinite alternate;
+}
+
+.yarn-loader__roll {
+  animation: yarn-loader-roll 1.4s ease-in-out infinite alternate;
+}
+
+.yarn-loader__ball {
+  stroke: var(--primario);
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+  transform-box: view-box;
+  transform-origin: 130px 40px;
+  animation: yarn-loader-spin 1.4s ease-in-out infinite alternate;
+}
+
+.yarn-loader__body {
+  fill: var(--acento);
+  stroke-opacity: 1;
+}
+
+@keyframes yarn-loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes yarn-loader-thread {
+  from {
+    stroke-dashoffset: 0.82;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes yarn-loader-roll {
+  from {
+    transform: translateX(-100px);
+  }
+}
+
+@keyframes yarn-loader-spin {
+  from {
+    transform: rotate(-239deg);
+  }
+}

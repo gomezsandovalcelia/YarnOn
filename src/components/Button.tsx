@@ -3,7 +3,7 @@ import './Button.css'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost'
-  /** "lg": botones del onboarding · "block": botones de 40 px a todo el ancho (formularios) */
+  /** "lg": botones del onboarding · "block": botones de 44 px a todo el ancho (formularios) */
   size?: 'lg' | 'block'
 }
 
