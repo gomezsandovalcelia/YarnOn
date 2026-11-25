@@ -5,3 +5,6 @@ dist
 .env
 .env.*
 !.env.example
+/.claude/
+/mejoras.md
+/CLAUDE.md
