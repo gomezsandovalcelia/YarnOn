@@ -1,19 +1,19 @@
 .progress-dots {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
   justify-content: center;
 }
 
 .progress-dots__dot {
-  width: 18px;
-  height: 9px;
-  border-radius: 10px;
-  background: var(--morado-claro);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--borde);
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .progress-dots__dot.is-active {
-  width: 40px;
-  background: var(--rosa);
+  width: 24px;
+  background: var(--activo);
 }

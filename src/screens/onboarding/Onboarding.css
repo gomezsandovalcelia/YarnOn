@@ -1,104 +1,193 @@
 .onboarding {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  overflow: hidden;
-  background: var(--blanco-2);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: var(--scrollbar);
+  padding: var(--screen-top) var(--space-gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  background: var(--fondo);
   touch-action: pan-y;
   user-select: none;
 }
 
-.onboarding__slide {
-  position: absolute;
-  inset: 0;
-  animation: onboarding-in 0.4s ease both;
-}
-
-@keyframes onboarding-in {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-}
-
-.onboarding__glow,
-.onboarding__illustration {
-  position: absolute;
-  object-fit: cover;
-  pointer-events: none;
-}
-
-.onboarding__glow {
-  filter: blur(40px);
-}
-
-/* Bloque de texto: título centrado en una caja de 2 líneas (top 161) y descripción en top 267 */
-.onboarding__text {
-  position: relative;
+.onboarding__header {
+  flex-shrink: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  padding-top: 161px;
-  text-align: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.onboarding__logo {
+  display: block;
+  width: 125px;
+  height: 30px;
+}
+
+/* El texto queda alineado con el margen; el relleno amplía la zona de pulsación */
+.onboarding__skip {
+  height: 44px;
+  margin-right: calc(-1 * var(--space-3));
+  padding: 0 var(--space-3);
+  color: var(--texto-suave);
+}
+
+.onboarding .progress-dots {
+  flex-shrink: 0;
+  justify-content: flex-start;
+  margin-top: var(--space-7);
+}
+
+/* Alto para dos líneas de título y tres de texto: la ilustración no salta entre pasos */
+.onboarding__text {
+  flex-shrink: 0;
+  min-height: 180px;
+  padding-top: var(--space-4);
+}
+
+.onboarding__copy {
+  animation: reveal-rise 0.4s var(--ease-out) backwards;
 }
 
 .onboarding__title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 296px;
-  min-height: 76px;
   margin: 0;
-  color: var(--negro);
+  color: var(--titulo);
+  text-wrap: balance;
 }
 
-.onboarding__description {
-  width: 294px;
-  margin: 30px 0 0;
-  color: var(--morado-oscuro);
+/* p.: global.css se carga después y .text-body ganaría */
+p.onboarding__description {
+  margin: var(--space-2) 0 0;
+  color: var(--texto-suave);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.onboarding__description strong {
-  font-weight: 800;
+/* La ilustración ocupa el alto que dejan el texto y los botones */
+.onboarding__art {
+  flex: 1 1 0;
+  min-height: 140px;
+  /* Las ampliadas pueden llegar hasta el borde de la pantalla, pero no pasarlo */
+  margin: 0 calc(-1 * var(--space-gutter));
+  padding: 0 var(--space-gutter);
+  overflow: hidden;
 }
 
-.onboarding__header {
-  position: absolute;
-  top: 60px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-}
-
-.onboarding__back {
-  position: absolute;
-  top: -24px; /* el chevron está en top 36 */
-  left: 21px;
+.onboarding__illustration {
   display: block;
-  line-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  animation: onboarding-art-in 0.45s var(--ease-out) 0.08s backwards;
+}
+
+@keyframes onboarding-art-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
 }
 
 .onboarding__footer {
-  position: absolute;
-  top: 765px;
-  left: 0;
-  right: 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-4);
 }
 
-.onboarding__skip {
-  position: absolute;
-  left: 38px;
+.onboarding__buttons {
+  display: flex;
+  gap: var(--space-2);
 }
 
-.onboarding__next {
-  position: absolute;
-  left: calc(50% + 54px);
+/* Texto a la izquierda y flecha a la derecha */
+.btn.onboarding__next {
+  flex: 1;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 var(--space-4) 0 var(--space-5);
 }
 
-/* Pantallas más bajas que el frame de Figma: anclar los botones abajo */
-@media (max-height: 873px) and (max-width: 500px) {
+.btn.onboarding__back {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+}
+
+.onboarding__login {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-4);
+  color: var(--primario);
+  text-decoration: none;
+}
+
+.onboarding__login:hover,
+.onboarding__skip:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tableta: una columna centrada */
+@media (min-width: 600px) {
+  .onboarding {
+    padding-inline: max(var(--space-gutter), calc((100% - var(--column)) / 2));
+  }
+}
+
+/* Escritorio: ilustración a la izquierda y texto a la derecha */
+@media (min-width: 900px) {
+  .onboarding {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto auto 1.4fr;
+    justify-items: center;
+    padding: 0;
+  }
+
+  .onboarding > * {
+    grid-column: 2;
+    width: min(420px, 100% - 2 * var(--space-gutter));
+  }
+
+  .onboarding__header {
+    padding-top: var(--screen-top);
+  }
+
+  .onboarding .progress-dots {
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .onboarding__text {
+    grid-row: 4;
+    min-height: 168px;
+  }
+
   .onboarding__footer {
-    top: auto;
-    bottom: 109px;
+    grid-row: 5;
+    padding-bottom: var(--space-6);
+  }
+
+  .onboarding .onboarding__art {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    margin: 0;
+    padding: var(--space-10);
+    background: var(--fondo-secundario);
+  }
+
+  .onboarding__illustration {
+    max-width: 560px;
+    max-height: 560px;
   }
 }

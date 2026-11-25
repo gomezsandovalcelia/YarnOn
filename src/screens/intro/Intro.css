@@ -1,8 +1,9 @@
 .intro__title {
   width: 296px;
+  max-width: 100%;
   margin: 0;
   text-align: center;
-  color: var(--negro);
+  color: var(--titulo);
 }
 
 .intro__actions {
@@ -10,6 +11,7 @@
   flex-direction: column;
   gap: 46px;
   width: 269px;
+  max-width: 100%;
   margin-top: 68px;
 }
 
@@ -18,18 +20,24 @@
   flex-direction: column;
   gap: 37px;
   width: 296px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-align: center;
-  color: var(--negro);
+  color: var(--texto);
 }
 
 .guide__header {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .guide__header > * {
   margin: 0;
+}
+
+.guide__header h1 {
+  color: var(--titulo);
 }
 
 .guide__body {
@@ -44,6 +52,11 @@
 
 .guide__body strong {
   font-weight: 700;
+}
+
+.btn.guide__patterns {
+  width: 267px;
+  margin-top: var(--space-2);
 }
 
 .btn.guide__continue {

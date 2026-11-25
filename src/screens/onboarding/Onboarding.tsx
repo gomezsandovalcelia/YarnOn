@@ -1,28 +1,22 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useRef, useState, type PointerEvent } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { ProgressDots } from '../../components/ProgressDots'
+import logo from '../../assets/logo.svg'
 import chevronLeft from '../../assets/icons/chevron-left.svg'
+import chevronRight from '../../assets/icons/chevron-right-light.svg'
 import { slides } from './slides'
 import './Onboarding.css'
 
-const FRAME_CENTER = 201 // mitad del frame de 402 px
 const SWIPE_THRESHOLD = 50
-
-/** Posición absoluta centrada horizontalmente respecto al frame de Figma. */
-function boxStyle(box: { top: number; left: number; width: number; height: number }): CSSProperties {
-  return {
-    top: box.top,
-    left: `calc(50% + ${box.left - FRAME_CENTER}px)`,
-    width: box.width,
-    height: box.height,
-  }
-}
 
 export function Onboarding() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const [index, setIndex] = useState(() => Math.min(slides.length - 1, Math.max(0, Number(params.get('paso') ?? 1) - 1)))
+  const [index, setIndex] = useState(() => {
+    const step = Number(params.get('paso'))
+    return Number.isInteger(step) ? Math.min(slides.length - 1, Math.max(0, step - 1)) : 0
+  })
   const pointerStartX = useRef<number | null>(null)
 
   const slide = slides[index]
@@ -33,6 +27,8 @@ export function Onboarding() {
   const prev = () => setIndex(Math.max(0, index - 1))
 
   const onPointerDown = (e: PointerEvent) => {
+    // Arrastrar sobre un botón también lo pulsaría: contaría dos veces
+    if ((e.target as Element).closest('a, button')) return
     pointerStartX.current = e.clientX
   }
   const onPointerUp = (e: PointerEvent) => {
@@ -44,46 +40,51 @@ export function Onboarding() {
   }
 
   return (
-    <div className="onboarding" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-      <div key={index} className="onboarding__slide">
-        <img
-          className="onboarding__glow"
-          src={slide.image}
-          alt=""
-          aria-hidden
-          draggable={false}
-          style={{ ...boxStyle(slide.glow), opacity: slide.glow.opacity }}
-        />
-        <img
-          className="onboarding__illustration"
-          src={slide.image}
-          alt=""
-          draggable={false}
-          style={boxStyle(slide.illustration)}
-        />
+    <div
+      className="onboarding"
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => (pointerStartX.current = null)}
+    >
+      <header className="onboarding__header">
+        <img className="onboarding__logo" src={logo} alt="YarnOn" draggable={false} />
+        {/* En la última, "Empezar" ya hace lo mismo */}
+        {!isLast && (
+          <button className="onboarding__skip text-boton" onClick={finish}>
+            Saltar
+          </button>
+        )}
+      </header>
 
-        <div className="onboarding__text">
+      <ProgressDots total={slides.length} current={index} />
+
+      {/* aria-live fuera del key: al cambiar de paso se lee el texto nuevo */}
+      <div className="onboarding__text" aria-live="polite">
+        <div key={index} className="onboarding__copy">
           <h1 className="onboarding__title text-h1">{slide.title}</h1>
-          <p className="onboarding__description text-title">{slide.description}</p>
+          <p className="onboarding__description text-body">{slide.description}</p>
         </div>
       </div>
 
-      <header className="onboarding__header">
-        {index > 0 && (
-          <button className="onboarding__back" onClick={prev} aria-label="Anterior">
-            <img src={chevronLeft} alt="" width={57} height={57} />
-          </button>
-        )}
-        <ProgressDots total={slides.length} current={index} />
-      </header>
+      <div className="onboarding__art">
+        <img key={index} className="onboarding__illustration" src={slide.image} alt="" style={{ scale: slide.scale }} draggable={false} />
+      </div>
 
       <footer className="onboarding__footer">
-        <Button variant="ghost" className="onboarding__skip" onClick={finish}>
-          Saltar
-        </Button>
-        <Button className="onboarding__next" onClick={next}>
-          {isLast ? 'Empezar' : 'Siguiente'}
-        </Button>
+        <div className="onboarding__buttons">
+          {index > 0 && (
+            <Button variant="secondary" className="onboarding__back" aria-label="Anterior" title="Anterior" onClick={prev}>
+              <img src={chevronLeft} alt="" width={24} height={24} />
+            </Button>
+          )}
+          <Button className="onboarding__next" onClick={next}>
+            {isLast ? 'Empezar' : 'Siguiente'}
+            <img src={chevronRight} alt="" width={24} height={24} />
+          </Button>
+        </div>
+        <Link className="onboarding__login text-boton" to="/app/login" draggable={false}>
+          Ya tengo cuenta
+        </Link>
       </footer>
     </div>
   )
