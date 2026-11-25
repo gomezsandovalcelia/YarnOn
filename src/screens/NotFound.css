@@ -1,0 +1,23 @@
+.not-found {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-5);
+  padding: var(--space-8) var(--space-gutter);
+  background: var(--fondo);
+  text-align: center;
+}
+
+.not-found h1,
+.not-found p {
+  margin: 0;
+}
+
+.not-found h1 {
+  color: var(--titulo);
+}
+
+.not-found p {
+  color: var(--texto-suave);
+}

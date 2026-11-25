@@ -1,0 +1,212 @@
+/* Cápsula flotante con las pestañas y el botón de publicar aparte.
+   Por encima del contenido, por debajo de los paneles (comentarios: z-index 10) */
+.main-nav {
+  position: absolute;
+  z-index: 5;
+  left: var(--space-gutter);
+  right: var(--space-gutter);
+  bottom: var(--nav-bottom);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  stroke-width: 2; /* iconos */
+  pointer-events: none; /* el hueco entre ambos deja tocar lo de debajo */
+}
+
+.main-nav > * {
+  pointer-events: auto;
+  box-shadow: var(--shadow-float);
+}
+
+.main-nav__bar {
+  flex: 1;
+  min-width: 0;
+  max-width: 400px;
+  height: var(--nav-size);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  /* Casi opaca: los iconos deben leerse también sobre fotos oscuras */
+  background: color-mix(in srgb, var(--superficie) 93%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.main-nav__tab {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--texto-suave);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.main-nav__tab svg {
+  stroke-width: 1.75;
+}
+
+@media (hover: hover) {
+  .main-nav__tab:hover {
+    background: color-mix(in srgb, var(--activo) 20%, transparent);
+  }
+}
+
+/* Pestaña abierta: fondo y forma del icono, para no depender solo del color */
+.main-nav__tab.active {
+  background: var(--activo);
+  color: var(--sobre-activo);
+}
+
+.main-nav__tab.active svg {
+  stroke-width: 2.5;
+}
+
+.main-nav__tab--fill.active svg {
+  fill: currentColor;
+  stroke-width: 1.75;
+}
+
+.main-nav__add {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--nav-size);
+  height: var(--nav-size);
+  border-radius: 50%;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.main-nav__add:hover {
+  filter: brightness(1.1);
+}
+
+.main-nav__add:active {
+  transform: scale(0.95);
+}
+
+.main-nav__tab:focus-visible,
+.main-nav__add:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.main-nav__logo,
+.main-nav__label {
+  display: none;
+}
+
+/* ---- Escritorio: barra lateral ---- */
+@media (min-width: 900px) {
+  .main-nav {
+    position: static;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-4);
+    border-right: var(--line);
+    overflow-y: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+
+  .main-nav > * {
+    flex-shrink: 0;
+    box-shadow: none;
+  }
+
+  .main-nav__logo {
+    display: block;
+    border-radius: var(--radius-control);
+  }
+
+  .main-nav__logo-full,
+  .main-nav__logo-mark {
+    display: block;
+    width: 44px;
+  }
+
+  .main-nav__bar {
+    flex: none;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .main-nav__tab,
+  .main-nav__add {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Pestaña abierta: tono claro, porque el nombre escrito necesita más contraste que el icono */
+  .main-nav__tab.active {
+    background: var(--fondo-secundario);
+    color: var(--primario);
+  }
+}
+
+/* Estrecha: solo iconos y el símbolo del logo */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .main-nav__logo-full {
+    display: none;
+  }
+}
+
+/* Ancha: con nombres y el logo entero */
+@media (min-width: 1200px) {
+  .main-nav {
+    align-items: stretch;
+  }
+
+  .main-nav__logo {
+    align-self: flex-start;
+    margin-left: var(--space-4);
+  }
+
+  .main-nav__logo-full {
+    width: 134px;
+  }
+
+  .main-nav__logo-mark {
+    display: none;
+  }
+
+  .main-nav__label {
+    display: block;
+  }
+
+  .main-nav__tab,
+  .main-nav__add {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-control);
+    text-decoration: none;
+  }
+
+  .main-nav__tab.active .main-nav__label {
+    font-weight: 700;
+  }
+}
+
+/* Contraste alto: sin fondos ni sombras, la barra y la pestaña abierta necesitan borde */
+@media (forced-colors: active) {
+  .main-nav__bar,
+  .main-nav__add,
+  .main-nav__tab.active {
+    border: 1px solid;
+  }
+}

@@ -1,0 +1,35 @@
+.tabs {
+  position: relative;
+  height: 100%;
+}
+
+.tabs__screen {
+  height: 100%;
+}
+
+/* Que el final del contenido no quede debajo de la barra */
+.tabs [data-tab-scroll] {
+  padding-bottom: calc(var(--nav-height) + var(--space-6));
+  scroll-padding-bottom: var(--nav-height);
+}
+
+/* Publicación, formularios y ajustes: en móvil ocupan toda la pantalla */
+@media (max-width: 899.98px) {
+  .tabs--inner .main-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* Referencia para lo que se coloca en absoluto (comentarios, filtros, avisos) */
+  .tabs__screen {
+    position: relative;
+    min-width: 0;
+  }
+}
