@@ -1,31 +1,35 @@
 .auth__title {
   width: 296px;
+  max-width: 100%;
   margin: 0;
   text-align: center;
-  color: var(--negro);
+  color: var(--titulo);
 }
 
 .auth__form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
   width: 269px;
+  max-width: 100%;
   margin-top: 38px; /* título en top 263, formulario en top 339 */
 }
 
 .auth__switch {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 5px;
+  max-width: 100%;
   margin-bottom: 0;
-  white-space: nowrap;
 }
 
 .auth__switch-text {
-  color: var(--morado-oscuro);
+  color: var(--primario);
 }
 
 .auth__switch-link {
-  color: var(--negro);
+  color: var(--texto);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

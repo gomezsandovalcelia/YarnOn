@@ -32,7 +32,7 @@ export function Register() {
   }
 
   return (
-    <LogoScreen contentTop={210}>
+    <LogoScreen contentTop={180}>
       <h1 className="auth__title text-h1">Regístrate</h1>
       <form className="auth__form" onSubmit={onSubmit}>
         <TextField label="Nombre" required maxLength={60} autoComplete="name" value={name} onChange={e => setName(e.target.value)} />
@@ -40,7 +40,7 @@ export function Register() {
         <TextField label="Correo" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <TextField label="Contraseña" type="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         <TextField label="Repetir contraseña" type="password" required minLength={8} autoComplete="new-password" value={repeatPassword} onChange={(e) => setRepeatPassword(e.target.value)} />
-        {error && <p role="alert">{error}</p>}
+        {error && <p className="form-error text-body" role="alert">{error}</p>}
         <Button type="submit" size="block" disabled={!isComplete || busy}>
           {busy ? 'Creando cuenta…' : 'Crear cuenta'}
         </Button>

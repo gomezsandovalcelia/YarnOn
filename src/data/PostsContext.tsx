@@ -7,7 +7,7 @@ export type PostEdit = Partial<Pick<Post, 'title' | 'name' | 'description' | 'im
 export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'youtubeUrl' | 'attachments' | 'level' | 'material' | 'thickness' | 'needle'>
 type State = { posts: Post[]; liked: string[]; saved: string[]; recents: string[] }
 type Value = {
-  profile: User; updateProfile: (profile: User) => Promise<void>
+  profile: User; updateProfile: (profile: Partial<User>) => Promise<User>
   feedPosts: Post[]; myPosts: Post[]; communityPosts: Post[]; savedPosts: Post[]; recentPosts: Post[]
   getPost: (id: string) => Post | undefined; isMine: (post: Post) => boolean
   isLiked: (id: string) => boolean; isSaved: (id: string) => boolean

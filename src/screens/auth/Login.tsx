@@ -4,7 +4,7 @@ import { Button } from '../../components/Button'
 import { LogoScreen } from '../../components/LogoScreen'
 import { TextField } from '../../components/TextField'
 import './AuthForm.css'
-import { useAuth } from '../../data/AuthContext'
+import { useAuth, useDestination } from '../../data/AuthContext'
 
 export function Login() {
   const navigate = useNavigate()
@@ -13,14 +13,15 @@ export function Login() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const { login } = useAuth()
+  const destination = useDestination()
 
-  const isComplete = [email, password].every((v) => v.trim() !== '')
+  const isComplete = email.trim() !== '' && password !== ''
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!isComplete || busy) return
     setBusy(true); setError('')
-    try { await login(email, password); navigate('/app/inicio', { replace: true }) }
+    try { await login(email, password); navigate(destination, { replace: true }) }
     catch (e) { setError((e as Error).message) }
     finally { setBusy(false) }
   }
@@ -29,9 +30,9 @@ export function Login() {
     <LogoScreen contentTop={263}>
       <h1 className="auth__title text-h1">Inicia Sesión</h1>
       <form className="auth__form" onSubmit={onSubmit}>
-        <TextField label="Correo" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <TextField label="Contraseña" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        {error && <p role="alert">{error}</p>}
+        <TextField label="Correo" type="email" required aria-invalid={!!error} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField label="Contraseña" type="password" required aria-invalid={!!error} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        {error && <p className="form-error text-body" role="alert">{error}</p>}
         <Button type="submit" size="block" disabled={!isComplete || busy}>
           {busy ? 'Entrando…' : 'Iniciar sesión'}
         </Button>

@@ -1,10 +1,10 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { useDragScroll } from '../hooks/useDragScroll'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.svg'
 import './LogoScreen.css'
 
 type LogoScreenProps = {
-  /** Distancia desde arriba del frame (px de Figma) a la que empieza el contenido */
+  /** Móvil: distancia desde arriba (px de Figma) a la que empieza el contenido. En escritorio va centrado */
   contentTop: number
   children: ReactNode
 }
@@ -15,8 +15,8 @@ export function LogoScreen({ contentTop, children }: LogoScreenProps) {
   useDragScroll(ref)
   return (
     <div className="logo-screen" ref={ref}>
-      <img className="logo-screen__logo" src={logo} alt="YarnOn" width={263} height={175} />
-      <div className="logo-screen__content" style={{ paddingTop: contentTop }}>
+      <img className="logo-screen__logo" src={logo} alt="YarnOn" width={220} height={53} />
+      <div className="logo-screen__content" style={{ '--content-top': `${contentTop}px` } as CSSProperties}>
         {children}
       </div>
     </div>
