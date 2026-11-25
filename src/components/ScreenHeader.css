@@ -1,0 +1,29 @@
+/* Se queda fija al hacer scroll. La columna vacía de la derecha centra el título. */
+.screen-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: start;
+  gap: var(--space-2);
+  padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) 0 var(--space-3);
+  background: var(--fondo);
+}
+
+/* Zona de pulsación de 44 px; la flecha queda alineada con el margen de la pantalla */
+.screen-header__back {
+  padding: var(--space-1);
+}
+
+/* Los títulos largos ocupan varias líneas y la cabecera crece */
+.screen-header .screen-header__title {
+  margin: 0;
+  padding: 10px 0;
+  color: var(--titulo);
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

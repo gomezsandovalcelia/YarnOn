@@ -1,0 +1,17 @@
+/* :where: cualquier clase propia del enlace manda sobre estos estilos */
+:where(.user-link) {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.user-link:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .user-link:hover {
+    text-decoration: underline;
+  }
+}
