@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge, type BadgeKind } from '../../components/Badge'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo.svg'
 import underline from '../../assets/landing/underline.svg'
 import arrowRight from '../../assets/landing/arrow-right.svg'
-import heartBadge from '../../assets/landing/heart-badge.svg'
 import bookmarkBadge from '../../assets/landing/bookmark-badge.svg'
 import heroYarnBall1 from '../../assets/landing/hero-yarnball-1.svg'
 import heroYarnBall2 from '../../assets/landing/hero-yarnball-2.svg'
@@ -21,7 +20,6 @@ import community4 from '../../assets/landing/community-4.jpg'
 import community5 from '../../assets/landing/community-5.jpg'
 import community6 from '../../assets/landing/community-6.jpg'
 import cardBookmark from '../../assets/landing/card-bookmark.svg'
-import cardHeart from '../../assets/landing/card-heart.svg'
 import cardComment from '../../assets/landing/card-comment.svg'
 import stepArrow from '../../assets/landing/step-sparkle.svg'
 import star from '../../assets/landing/star.svg'
@@ -44,10 +42,10 @@ const nav = [
 ]
 
 const avatars = [
-  { initial: 'M', color: 'var(--rosa)' },
-  { initial: 'C', color: 'var(--azul-claro)' },
-  { initial: 'L', color: 'var(--amarillo)' },
-  { initial: 'A', color: 'var(--lila)' },
+  { initial: 'M', color: 'var(--piedra)' },
+  { initial: 'C', color: 'var(--oliva)' },
+  { initial: 'L', color: 'var(--superficie)' },
+  { initial: 'A', color: 'color-mix(in srgb, var(--salvia) 70%, var(--fondo))' },
 ]
 
 const values = [
@@ -64,23 +62,22 @@ type CommunityPost = {
   tag: string
   tagKind: BadgeKind
   title: string
-  likes: number
   comments: number
 }
 
 const communityPosts: CommunityPost[] = [
-  { image: community1, initials: 'LC', color: 'var(--azul-claro)', user: '@lana_crochet', tag: 'Principiante', tagKind: 'nivel', title: 'Bolso de rayas ¡¡superfeliz con el resultado!! 🧡', likes: 142, comments: 18 },
-  { image: community2, initials: 'AW', color: 'var(--rosa)', user: '@amigurumi_world', tag: 'Algodón', tagKind: 'material', title: 'Mi conejita de primavera 🐰 patrón en mi perfil', likes: 289, comments: 34 },
-  { image: community3, initials: 'FL', color: 'var(--amarillo)', user: '@fibra_libre', tag: 'Intermedio', tagKind: 'nivel', title: 'Punto fantasía en azul y amarillo, lo que me encanta 💙', likes: 97, comments: 11 },
-  { image: community4, initials: 'TM', color: 'var(--lila)', user: '@tejedora_mayor', tag: 'Avanzado', tagKind: 'nivel', title: 'Ranita con mono ¡¡terminada después de 3 semanas!! 🐸', likes: 203, comments: 27 },
-  { image: community5, initials: 'CM', color: 'var(--azul-claro)', user: '@crochet_market', tag: '3.00 - 3.50mm', tagKind: 'aguja', title: 'Mercado de artesanía, todo a mano con amor 🛍️', likes: 78, comments: 9 },
-  { image: community6, initials: 'YS', color: 'var(--rosa)', user: '@yarn_studio', tag: 'Lana', tagKind: 'material', title: 'Nueva colección de lanas de otoño en el estudio 🍂', likes: 156, comments: 22 },
+  { image: community1, initials: 'LC', color: 'var(--oliva)', user: '@lana_crochet', tag: 'Principiante', tagKind: 'nivel', title: 'Bolso de rayas ¡¡superfeliz con el resultado!! 🧡', comments: 18 },
+  { image: community2, initials: 'AW', color: 'var(--piedra)', user: '@amigurumi_world', tag: 'Algodón', tagKind: 'material', title: 'Mi conejita de primavera 🐰 patrón en mi perfil', comments: 34 },
+  { image: community3, initials: 'FL', color: 'var(--superficie)', user: '@fibra_libre', tag: 'Intermedio', tagKind: 'nivel', title: 'Punto fantasía en azul y amarillo, lo que me encanta 💙', comments: 11 },
+  { image: community4, initials: 'TM', color: 'color-mix(in srgb, var(--salvia) 70%, var(--fondo))', user: '@tejedora_mayor', tag: 'Avanzado', tagKind: 'nivel', title: 'Ranita con mono ¡¡terminada después de 3 semanas!! 🐸', comments: 27 },
+  { image: community5, initials: 'CM', color: 'var(--oliva)', user: '@crochet_market', tag: '3.00 - 3.50mm', tagKind: 'aguja', title: 'Mercado de artesanía, todo a mano con amor 🛍️', comments: 9 },
+  { image: community6, initials: 'YS', color: 'var(--piedra)', user: '@yarn_studio', tag: 'Lana', tagKind: 'material', title: 'Nueva colección de lanas de otoño en el estudio 🍂', comments: 22 },
 ]
 
 const steps = [
-  { image: shotFeed, color: 'var(--amarillo)', width: 300, title: 'Descubre', text: 'Busca proyectos según tu nivel, estilo o técnica.' },
-  { image: shotPost, color: 'var(--azul-claro)', width: 300, title: 'Guarda y aprende', text: 'Consulta materiales, patrones y tutoriales cuando los necesites.' },
-  { image: shotOnboarding, color: 'var(--rosa)', width: 420, title: 'Crea y comparte', text: 'Publica el resultado, recibe feedback y ayuda a inspirar a la comunidad.' },
+  { image: shotFeed, color: 'var(--superficie)', width: 300, title: 'Descubre', text: 'Busca proyectos según tu nivel, estilo o técnica.' },
+  { image: shotPost, color: 'var(--oliva)', width: 300, title: 'Guarda y aprende', text: 'Consulta materiales, patrones y tutoriales cuando los necesites.' },
+  { image: shotOnboarding, color: 'var(--piedra)', width: 420, title: 'Crea y comparte', text: 'Publica el resultado, recibe feedback y ayuda a inspirar a la comunidad.' },
 ]
 
 const features = [
@@ -91,9 +88,9 @@ const features = [
 ]
 
 const testimonials = [
-  { quote: 'Antes guardaba vídeos y patrones en sitios diferentes. Ahora puedo encontrar todo desde el mismo proyecto.', initials: 'MT', color: 'var(--amarillo)', name: 'Marta', level: 'Nivel Principiante' },
-  { quote: 'Me encanta poder compartir los cambios que hago en cada patrón y ver cómo lo adaptan otras personas.', initials: 'CL', color: 'var(--rosa)', name: 'Clara', level: 'Nivel Avanzada' },
-  { quote: 'Cuando me atasco, siempre encuentro a alguien que puede ayudarme.', initials: 'LU', color: 'var(--azul-claro)', name: 'Lucía', level: 'Nivel Intermedia' },
+  { quote: 'Antes guardaba vídeos y patrones en sitios diferentes. Ahora puedo encontrar todo desde el mismo proyecto.', initials: 'MT', color: 'var(--fondo)', name: 'Marta', level: 'Nivel Principiante' },
+  { quote: 'Me encanta poder compartir los cambios que hago en cada patrón y ver cómo lo adaptan otras personas.', initials: 'CL', color: 'var(--piedra)', name: 'Clara', level: 'Nivel Avanzada' },
+  { quote: 'Cuando me atasco, siempre encuentro a alguien que puede ayudarme.', initials: 'LU', color: 'var(--oliva)', name: 'Lucía', level: 'Nivel Intermedia' },
 ]
 
 const footerLinks = [
@@ -224,10 +221,6 @@ function Hero() {
             <figure className="landing-shot landing-hero__shot-3">
               <img src={shotOnboarding} alt="Pantallas de bienvenida de YarnOn" />
             </figure>
-            <span className="landing-hero__chip landing-hero__chip--likes">
-              <img src={heartBadge} alt="" />
-              142 me gustas
-            </span>
             <span className="landing-hero__chip landing-hero__chip--saved">
               <img src={bookmarkBadge} alt="" />
               Guardado!
@@ -296,7 +289,6 @@ function Community() {
 }
 
 function CommunityCard({ post }: { post: CommunityPost }) {
-  const [liked, setLiked] = useState(false)
   const [saved, setSaved] = useState(false)
 
   return (
@@ -325,16 +317,6 @@ function CommunityCard({ post }: { post: CommunityPost }) {
         </div>
         <p className="landing-card__title">{post.title}</p>
         <div className="landing-card__actions">
-          <button
-            type="button"
-            className={`landing-card__action landing-card__action--like${liked ? ' is-active' : ''}`}
-            aria-pressed={liked}
-            aria-label="Me gusta"
-            onClick={() => setLiked(!liked)}
-          >
-            <img src={cardHeart} alt="" />
-            {post.likes + (liked ? 1 : 0)}
-          </button>
           <span className="landing-card__action" aria-label={`${post.comments} comentarios`}>
             <img src={cardComment} alt="" />
             {post.comments}

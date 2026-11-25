@@ -1,10 +1,10 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="YarnBall">
-<path id="Vector" opacity="0.85" d="M30 53.5714C43.0181 53.5714 53.5714 43.0181 53.5714 30C53.5714 16.9819 43.0181 6.42857 30 6.42857C16.9819 6.42857 6.42857 16.9819 6.42857 30C6.42857 43.0181 16.9819 53.5714 30 53.5714Z" fill="#708DB5"/>
-<path id="Vector_2" opacity="0.4" d="M10.7143 23.5714C23.5714 15 36.4286 15 49.2857 23.5714" stroke-width="1.60714" stroke-linecap="round" stroke="#663F4F"/>
-<path id="Vector_3" opacity="0.4" d="M8.57143 32.1429C22.8571 23.5714 37.1429 23.5714 51.4286 32.1429" stroke-width="1.60714" stroke-linecap="round" stroke="#663F4F"/>
-<path id="Vector_4" opacity="0.4" d="M10.7143 40.7143C23.5714 32.1429 36.4286 32.1429 49.2857 40.7143" stroke-width="1.60714" stroke-linecap="round" stroke="#663F4F"/>
-<path id="Vector_5" opacity="0.5" d="M49.2857 17.1429C53.5714 11.4286 55 7.14286 53.5714 4.28572" stroke-width="2.14286" stroke-linecap="round" stroke="#663F4F"/>
-<path id="Vector_6" opacity="0.5" d="M53.5714 6.96429C55.0508 6.96429 56.25 5.76505 56.25 4.28571C56.25 2.80638 55.0508 1.60714 53.5714 1.60714C52.0921 1.60714 50.8929 2.80638 50.8929 4.28571C50.8929 5.76505 52.0921 6.96429 53.5714 6.96429Z" fill="#663F4F"/>
+<path id="Vector" opacity="0.85" d="M30 53.5714C43.0181 53.5714 53.5714 43.0181 53.5714 30C53.5714 16.9819 43.0181 6.42857 30 6.42857C16.9819 6.42857 6.42857 16.9819 6.42857 30C6.42857 43.0181 16.9819 53.5714 30 53.5714Z" fill="#78947A"/>
+<path id="Vector_2" opacity="0.4" d="M10.7143 23.5714C23.5714 15 36.4286 15 49.2857 23.5714" stroke-width="1.60714" stroke-linecap="round" stroke="#354E41"/>
+<path id="Vector_3" opacity="0.4" d="M8.57143 32.1429C22.8571 23.5714 37.1429 23.5714 51.4286 32.1429" stroke-width="1.60714" stroke-linecap="round" stroke="#354E41"/>
+<path id="Vector_4" opacity="0.4" d="M10.7143 40.7143C23.5714 32.1429 36.4286 32.1429 49.2857 40.7143" stroke-width="1.60714" stroke-linecap="round" stroke="#354E41"/>
+<path id="Vector_5" opacity="0.5" d="M49.2857 17.1429C53.5714 11.4286 55 7.14286 53.5714 4.28572" stroke-width="2.14286" stroke-linecap="round" stroke="#354E41"/>
+<path id="Vector_6" opacity="0.5" d="M53.5714 6.96429C55.0508 6.96429 56.25 5.76505 56.25 4.28571C56.25 2.80638 55.0508 1.60714 53.5714 1.60714C52.0921 1.60714 50.8929 2.80638 50.8929 4.28571C50.8929 5.76505 52.0921 6.96429 53.5714 6.96429Z" fill="#354E41"/>
 </g>
 </svg>
