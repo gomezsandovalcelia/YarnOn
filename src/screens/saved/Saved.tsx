@@ -1,23 +1,24 @@
 import { useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { IconButton } from '../../components/IconButton'
+import { useLocation } from 'react-router-dom'
 import { usePosts } from '../../data/PostsContext'
 import { PostGrid } from '../../features/posts/PostGrid'
 import { useDragScroll } from '../../hooks/useDragScroll'
-import chevronLeft from '../../assets/icons/chevron-left.svg'
+import { useReveal } from '../../hooks/useReveal'
+import { useScrollMemory } from '../../hooks/useScrollMemory'
 import './Saved.css'
 
 export function Saved() {
-  const navigate = useNavigate()
   const { savedPosts } = usePosts()
   const scrollRef = useRef<HTMLDivElement>(null)
   useDragScroll(scrollRef)
+  const restored = useScrollMemory(scrollRef, useLocation().key)
+  useReveal(scrollRef, { skipInitial: restored })
 
   return (
-    <div className="saved" ref={scrollRef}>
+    <div className="saved" data-tab-scroll ref={scrollRef}>
       <header className="saved__header">
-        <IconButton className="saved__back" icon={chevronLeft} size={72} label="Volver" onClick={() => navigate(-1)} />
         <h1 className="saved__title text-h2">Guardados</h1>
+        <p className="saved__count text-body">{savedPosts.length} {savedPosts.length === 1 ? 'proyecto guardado' : 'proyectos guardados'}</p>
       </header>
 
       {savedPosts.length > 0 ? (

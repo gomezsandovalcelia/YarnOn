@@ -1,49 +1,77 @@
-import { useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { AppHeader } from '../../components/AppHeader'
-import { BadgeButton } from '../../components/Badge'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
+import { SearchBox } from '../../components/SearchBox'
 import { usePosts } from '../../data/PostsContext'
-import { FilterBlock, emptyTags, tagKinds, type Tags } from '../../features/posts/FilterBlock'
+import { ActiveTags } from '../../features/posts/ActiveTags'
+import { FilterBlock, emptyTags, type Tags } from '../../features/posts/FilterBlock'
+import { ProjectGrid } from '../../features/posts/ProjectGrid'
+import { paramsWithTags, tagKeys, tagsFromParams } from '../../features/posts/tagParams'
 import { useDragScroll } from '../../hooks/useDragScroll'
+import { DESKTOP, WALL, useMediaQuery } from '../../hooks/useMediaQuery'
 import { searchPosts } from '../../utils/search'
-import searchIcon from '../../assets/icons/search.svg'
-import closeCircle from '../../assets/icons/close-circle.svg'
+import { useReveal } from '../../hooks/useReveal'
+import { useScrollMemory } from '../../hooks/useScrollMemory'
 import './Search.css'
 
-// Los filtros viajan en la URL para que al volver de una publicación sigan puestos
-const paramNames: Record<keyof Tags, string> = { level: 'nivel', material: 'material', thickness: 'grosor', needle: 'aguja' }
+// Espera antes de llevar a la URL lo que se escribe
+const URL_DELAY = 200
 
 export function Search() {
   const navigate = useNavigate()
   const { communityPosts, recentPosts, addRecent } = usePosts()
   const [params, setParams] = useSearchParams()
-  const [showFilters, setShowFilters] = useState(false)
+  // Escritorio: los filtros están siempre a la vista y se aplican al momento
+  const wall = useMediaQuery(WALL)
+  const desktop = useMediaQuery(DESKTOP)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const showFilters = filtersOpen && !desktop
   const [draft, setDraft] = useState<Tags>(emptyTags)
   const bodyRef = useRef<HTMLDivElement>(null)
   useDragScroll(bodyRef)
+  const { key } = useLocation()
+  const restored = useScrollMemory(bodyRef, key)
+  useReveal(bodyRef, { skipInitial: restored })
 
-  const query = params.get('q') ?? ''
-  const tags: Tags = {
-    level: params.get(paramNames.level) ?? '',
-    material: params.get(paramNames.material) ?? '',
-    thickness: params.get(paramNames.thickness) ?? '',
-    needle: params.get(paramNames.needle) ?? '',
-  }
-  const activeTags = (Object.keys(tags) as (keyof Tags)[]).filter((k) => tags[k])
+  // Lo escrito va en el estado: la URL se actualiza después y, si mandara ella, movería el cursor y perdería letras
+  const urlQuery = params.get('q') ?? ''
+  const [query, setQuery] = useState(urlQuery)
+  const timer = useRef(0)
+  const navigationType = useNavigationType()
+  useEffect(() => {
+    if (navigationType === 'POP') setQuery(urlQuery)
+  }, [key])
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // Al pasar a escritorio el panel se sustituye por la barra de filtros: su borrador dejaría de valer
+  useEffect(() => {
+    if (desktop) setFiltersOpen(false)
+  }, [desktop])
+
+  const tags = tagsFromParams(params)
+  const activeTags = tagKeys.filter((k) => tags[k])
   const searching = query.trim() !== '' || activeTags.length > 0
   const results = searching ? searchPosts(communityPosts, query, tags) : recentPosts
 
   const update = (q: string, t: Tags) => {
-    const next = new URLSearchParams()
-    if (q) next.set('q', q)
-    for (const k of Object.keys(t) as (keyof Tags)[]) if (t[k]) next.set(paramNames[k], t[k])
-    setParams(next, { replace: true })
+    clearTimeout(timer.current)
+    setParams(paramsWithTags(new URLSearchParams(q ? { q } : {}), t), { replace: true })
+  }
+
+  const type = (q: string) => {
+    setQuery(q)
+    clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => update(q, tags), URL_DELAY)
+  }
+
+  // Al salir del campo (p. ej. para abrir un proyecto), para que Atrás recupere la búsqueda
+  const flush = () => {
+    if (query !== urlQuery) update(query, tags)
   }
 
   const toggleFilters = () => {
     if (!showFilters) setDraft(tags)
-    setShowFilters(!showFilters)
+    setFiltersOpen(!showFilters)
   }
 
   const open = (id: string) => {
@@ -52,39 +80,23 @@ export function Search() {
   }
 
   return (
-    <div className="search">
-      <AppHeader />
-
-      <label className="search__box">
-        <input
-          className="search__input text-body"
-          type="search"
-          placeholder="Buscar..."
-          autoFocus
-          value={query}
-          onChange={(e) => update(e.target.value, tags)}
-        />
-        {query ? (
-          <button className="search__clear" aria-label="Borrar búsqueda" onClick={() => update('', tags)}>
-            <img src={closeCircle} alt="" width={24} height={24} />
-          </button>
-        ) : (
-          <img src={searchIcon} alt="" width={24} height={24} />
-        )}
-      </label>
+    <div className="search" onBlur={flush}>
+      <h1 className="visually-hidden">Buscar</h1>
+      <p className="visually-hidden" role="status">{searching ? `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'}` : ''}</p>
+      <SearchBox className="search__box" value={query} onChange={type} />
 
       <div className="search__bar">
         <h2 className="search__label text-title">{searching ? 'Resultados' : 'Recientes'}</h2>
-        <button
+        {!desktop && <button
           className={`search__filters-btn text-boton${showFilters ? ' is-open' : ''}`}
           aria-expanded={showFilters}
           onClick={toggleFilters}
         >
           Filtros{activeTags.length > 0 && !showFilters ? ` (${activeTags.length})` : ''}
-        </button>
+        </button>}
       </div>
 
-      <div className="search__body" ref={bodyRef}>
+      <div className="search__body" data-tab-scroll ref={bodyRef}>
         {showFilters ? (
           <div className="search__filters">
             <FilterBlock value={draft} onChange={setDraft} />
@@ -92,7 +104,7 @@ export function Search() {
               size="block"
               onClick={() => {
                 update(query, draft)
-                setShowFilters(false)
+                setFiltersOpen(false)
               }}
             >
               Aceptar
@@ -100,23 +112,16 @@ export function Search() {
           </div>
         ) : (
           <>
-            {activeTags.length > 0 && (
-              <div className="search__active-tags">
-                {activeTags.map((k) => (
-                  <BadgeButton key={k} kind={tagKinds[k]} selected title="Quitar filtro" onClick={() => update(query, { ...tags, [k]: '' })}>
-                    {`${tags[k]}  ×`}
-                  </BadgeButton>
-                ))}
-              </div>
-            )}
+            <ActiveTags tags={tags} onChange={(t) => update(query, t)} />
 
-            {results.length > 0 ? (
+            {results.length > 0 && wall && <div className="search__wall"><ProjectGrid posts={results} onOpen={addRecent} /></div>}
+            {results.length > 0 && !wall && (
               <ul className="search__list">
                 {results.map((post) => (
-                  <li key={post.id} className="search__item">
+                  <li key={post.id} className="search__item" data-reveal>
                     <button className="search__result" onClick={() => open(post.id)}>
                       <img
-                        className="search__thumb"
+                        className="search__thumb project-photo"
                         src={post.image}
                         alt=""
                         style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined}
@@ -126,7 +131,8 @@ export function Search() {
                   </li>
                 ))}
               </ul>
-            ) : (
+            )}
+            {results.length === 0 && (
               <p className="search__empty text-body">
                 {searching ? 'No hemos encontrado proyectos. Prueba con otras palabras o quita algún filtro.' : 'Aquí verás lo último que hayas consultado.'}
               </p>
@@ -134,6 +140,16 @@ export function Search() {
           </>
         )}
       </div>
+
+      {desktop && (
+        <aside className="search__aside" aria-label="Filtros">
+          <div className="search__aside-head">
+            <h2 className="search__label text-title">Filtros</h2>
+            {activeTags.length > 0 && <button className="search__reset text-boton" onClick={() => update(query, emptyTags)}>Quitar todos</button>}
+          </div>
+          <FilterBlock value={tags} onChange={(t) => update(query, t)} />
+        </aside>
+      )}
     </div>
   )
 }

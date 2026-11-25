@@ -1,5 +1,5 @@
 /* Bloque de filtros: cuatro secciones con la misma estructura
-   (título + cuadrícula de 3 columnas), separadas por una línea fina. */
+   (título + cuadrícula de 3 columnas), separadas por una puntada (crochet.css). */
 .filter-block {
   display: flex;
   flex-direction: column;
@@ -9,12 +9,8 @@
 .filter-block__section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px 0;
-}
-
-.filter-block__section + .filter-block__section {
-  border-top: 1px solid var(--morado-claro);
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
 }
 
 .filter-block__section:first-child {
@@ -29,35 +25,36 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .filter-block__title {
   margin: 0;
-  color: #000;
+  color: var(--texto);
 }
 
 .filter-block__hint {
-  color: var(--negro-2);
+  color: var(--texto-suave);
 }
 
 .filter-block__options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 /* Chips dentro del bloque: todos iguales y ocupando su celda */
 .filter-block__options .badge {
   width: 100%;
-  height: 30px;
-  padding: 0 6px;
+  min-height: 30px;
+  padding: 2px 4px;
+  white-space: normal;
 }
 
 /* Sin seleccionar: tono suave de la categoría. Seleccionado: color pleno + borde + ✓ */
 .filter-block__options .badge--button:not(.is-selected) {
-  background: color-mix(in srgb, var(--badge-color) 35%, var(--blanco));
-  color: var(--negro-2);
+  background: color-mix(in srgb, var(--badge-color) 35%, var(--fondo));
+  color: var(--texto-suave);
 }
 
 .filter-block__options .badge--button:not(.is-selected):hover {
@@ -70,5 +67,5 @@
 
 .filter-block__options .badge--button.is-selected::before {
   content: '✓';
-  font-size: 11px;
+  font-size: var(--text-xs);
 }

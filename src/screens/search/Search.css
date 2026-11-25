@@ -1,64 +1,21 @@
 .search {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: var(--blanco-2);
+  background: var(--fondo);
 }
 
-/* Buscador en top 121 */
 .search__box {
-  position: absolute;
-  top: 121px;
-  left: 30px;
-  right: 30px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  border-radius: var(--radius-button);
-  background: var(--blanco);
-  border: var(--line);
-  box-shadow: var(--shadow-soft);
-  cursor: text;
+  flex-shrink: 0;
+  margin: var(--screen-top) var(--space-gutter) 0;
 }
 
-.search__box:focus-within {
-  box-shadow: var(--shadow-focus);
-}
-
-.search__input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--negro);
-  font-family: inherit;
-  outline: none;
-}
-
-.search__input::placeholder {
-  color: var(--negro);
-  opacity: 1;
-}
-
-.search__input::-webkit-search-cancel-button {
-  display: none;
-}
-
-.search__clear {
-  display: block;
-  line-height: 0;
-}
-
-/* "Recientes" + botón Filtros en top 189 */
+/* "Recientes" + botón Filtros */
 .search__bar {
-  position: absolute;
-  top: 189px;
-  left: 30px;
-  right: 29px;
-  height: 40px;
+  flex-shrink: 0;
+  margin: var(--space-3) var(--space-gutter) 0;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -66,46 +23,42 @@
 
 .search__label {
   margin: 0;
-  color: #000;
+  color: var(--titulo);
 }
 
 .search__filters-btn {
-  width: 109px;
-  height: 40px;
-  border-radius: var(--radius-button);
-  background: var(--blanco);
-  color: #000;
-  border: var(--line);
-  box-shadow: var(--shadow-soft);
+  height: 44px;
+  /* El texto queda alineado con el margen; el relleno solo amplía la zona de pulsación */
+  margin-right: calc(-1 * var(--space-3));
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--texto);
   transition: background-color 0.15s ease;
 }
 
-/* Botón 2 "onclick": fondo lila y texto subrayado */
+/* Panel abierto: texto en color primario y subrayado */
 .search__filters-btn.is-open {
-  background: var(--morado-claro);
-  color: var(--negro);
+  color: var(--primario);
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .search__body {
-  position: absolute;
-  top: 229px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: none;
+  scrollbar-width: var(--scrollbar);
+  scrollbar-gutter: stable;
 }
 
-/* Panel de filtros: bloque en top 265 y Aceptar 57 px por debajo */
 .search__filters {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
-  margin: 28px 30px 0;
-  padding-bottom: 40px;
+  gap: var(--space-7);
+  margin: var(--space-4) var(--space-gutter) 0;
+  padding-bottom: var(--space-10);
   animation: search-fade 0.2s ease-out;
 }
 
@@ -116,50 +69,30 @@
   }
 }
 
-.search__active-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 20px 30px 0;
-}
-
-/* Lista: primera fila en top 270, filas cada 144 px con una línea entre medias */
 .search__list {
   margin: 0;
-  padding: 41px 30px 40px;
+  padding: var(--space-3) var(--space-gutter) 0;
   list-style: none;
 }
 
 .search__item + .search__item {
-  margin-top: 20px;
-  padding-top: 20px;
-  position: relative;
-}
-
-.search__item + .search__item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 276px;
-  translate: -50% 0;
-  border-top: 1px solid var(--morado-claro);
+  margin-top: var(--space-4);
 }
 
 .search__result {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   width: 100%;
   text-align: left;
 }
 
 .search__thumb {
   flex-shrink: 0;
-  width: 136px;
-  height: 103px;
+  width: 88px;
+  height: 88px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
   transition: transform 0.15s ease;
 }
@@ -170,14 +103,76 @@
 
 .search__name {
   min-width: 0;
-  color: #000;
+  color: var(--titulo);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .search__empty {
-  margin: 60px 40px 0;
+  margin: 60px var(--space-10) 0;
   text-align: center;
-  color: var(--negro-2);
+  color: var(--texto-suave);
+}
+
+.search__wall {
+  padding: var(--space-3) var(--space-gutter) 0;
+}
+
+@media (min-width: 600px) {
+  .search__filters {
+    width: calc(100% - 2 * var(--space-gutter));
+    max-width: var(--column);
+    margin-inline: auto;
+  }
+}
+
+/* Escritorio: filtros fijos a la derecha de los resultados */
+@media (min-width: 900px) {
+  .search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .search__box {
+    grid-column: 1 / -1;
+    max-width: 640px;
+    width: calc(100% - 2 * var(--space-gutter));
+  }
+
+  .search__bar,
+  .search__body {
+    grid-column: 1;
+  }
+
+  .search__aside {
+    grid-column: 2;
+    grid-row: 2 / -1;
+    padding: var(--space-3) var(--space-gutter) var(--space-6) var(--space-2);
+    overflow-y: auto;
+    scrollbar-width: var(--scrollbar);
+  }
+
+  .search__aside-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: var(--space-3);
+  }
+
+  .search__reset {
+    min-height: 44px;
+    color: var(--primario);
+  }
+
+  .search__reset:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .search__aside .filter-block__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

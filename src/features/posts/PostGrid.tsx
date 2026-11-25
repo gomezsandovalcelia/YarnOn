@@ -1,33 +1,30 @@
 import { useNavigate } from 'react-router-dom'
 import type { Post } from '../../data/demo'
-import divider from '../../assets/icons/profile-divider.svg'
+import { WALL, useMediaQuery } from '../../hooks/useMediaQuery'
+import { ProjectGrid } from './ProjectGrid'
 import './PostGrid.css'
 
-/** Cuadrícula de publicaciones en filas de dos, con una línea debajo de cada fila (perfil y guardados). */
-export function PostGrid({ posts }: { posts: Post[] }) {
+function PostCard({ post }: { post: Post }) {
   const navigate = useNavigate()
-  const rows = Array.from({ length: Math.ceil(posts.length / 2) }, (_, i) => posts.slice(i * 2, i * 2 + 2))
-
   return (
-    <div className="post-grid">
-      {rows.map((row, i) => (
-        <div key={i} className="post-grid__group">
-          <div className="post-grid__row">
-            {row.map((post) => (
-              <button key={post.id} className="post-grid__card" onClick={() => navigate(`/app/publicacion/${post.id}`)}>
-                <span className="post-grid__title text-title">{post.name}</span>
-                <img
-                  className="post-grid__img"
-                  src={post.image}
-                  alt=""
-                  style={post.cardPosition ? { objectPosition: post.cardPosition } : undefined}
-                />
-              </button>
-            ))}
-          </div>
-          <img className="post-grid__divider" src={divider} alt="" width={359.001} height={1} />
-        </div>
-      ))}
-    </div>
+    <button className="post-grid__card" data-reveal onClick={() => navigate(`/app/publicacion/${post.id}`)}>
+      <img
+        className="post-grid__img project-photo"
+        src={post.image}
+        alt=""
+        loading="lazy"
+        style={post.cardPosition ? { objectPosition: post.cardPosition } : undefined}
+      />
+      <span className="post-grid__title text-title">{post.name}</span>
+    </button>
   )
+}
+
+/** Proyectos guardados: cuadrícula sencilla en móvil, con autoría y guardar en pantallas anchas. */
+export function PostGrid({ posts }: { posts: Post[] }) {
+  const wall = useMediaQuery(WALL)
+
+  if (wall) return <div className="post-grid__wall"><ProjectGrid posts={posts} /></div>
+
+  return <div className="post-grid">{posts.map(post => <PostCard key={post.id} post={post} />)}</div>
 }

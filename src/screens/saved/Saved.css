@@ -1,35 +1,31 @@
 .saved {
   position: relative;
   height: 100%;
+  overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: none;
-  background: var(--blanco-2);
+  scrollbar-width: var(--scrollbar);
+  scrollbar-gutter: stable;
+  background: var(--fondo);
 }
 
-/* Cabecera: chevron de 72 px en (11, 38), título en top 59; la cuadrícula empieza en top 126 */
 .saved__header {
-  position: relative;
-  height: 126px;
-}
-
-.saved__back {
-  position: absolute;
-  top: 38px;
-  left: 11px;
+  padding: var(--screen-top) var(--space-gutter) var(--space-5);
+  animation: reveal-rise 0.4s var(--ease-out) backwards;
 }
 
 .saved__title {
-  position: absolute;
-  top: 59px;
-  left: 50%;
-  translate: -50% 0;
   margin: 0;
-  color: #000;
-  white-space: nowrap;
+  color: var(--titulo);
+}
+
+.saved__count {
+  margin: 6px 0 0;
+  color: var(--texto-suave);
 }
 
 .saved__empty {
-  margin: 80px 40px 0;
+  animation: reveal-rise 0.4s var(--ease-out) 0.1s backwards;
+  margin: 80px var(--space-10) 0;
   text-align: center;
-  color: var(--negro-2);
+  color: var(--texto-suave);
 }

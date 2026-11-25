@@ -1,0 +1,17 @@
+.active-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: var(--space-3) var(--space-gutter) 0;
+}
+
+/* Etiqueta pequeña con una zona de pulsación más alta */
+.active-tags .badge--button {
+  position: relative;
+}
+
+.active-tags .badge--button::after {
+  content: '';
+  position: absolute;
+  inset: -10px -4px;
+}

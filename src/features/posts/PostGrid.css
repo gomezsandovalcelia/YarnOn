@@ -1,37 +1,26 @@
-.post-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-  width: 359px;
-  max-width: calc(100% - 32px);
-  margin: 0 auto;
-  padding-bottom: 40px;
-}
-
-.post-grid__group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 17px;
-}
-
-.post-grid__row {
-  display: flex;
-  gap: 16px;
-  width: 342px;
+﻿.post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-3);
+  margin: 0 var(--space-gutter);
+  padding-bottom: var(--space-6);
 }
 
 .post-grid__card {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  width: 163px;
+  gap: 10px;
+  min-width: 0;
   text-align: left;
+  border-radius: var(--radius-card);
 }
 
-.post-grid__title {
+/* Dos clases: si no, gana el tamaño de .text-title */
+.post-grid .post-grid__title {
   width: 100%;
-  color: #000;
+  color: var(--titulo);
+  font-size: var(--text-md);
+  line-height: 1.4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -39,19 +28,23 @@
 
 .post-grid__img {
   display: block;
-  width: 163px;
-  height: 121px;
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 10px;
-  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-card);
+  background: var(--superficie);
   transition: transform 0.15s ease;
 }
 
-.post-grid__card:hover .post-grid__img {
-  transform: scale(1.02);
+.post-grid__card:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 5px;
 }
 
-.post-grid__divider {
-  display: block;
-  max-width: 100%;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .post-grid__card:hover .post-grid__img { transform: scale(1.02); }
+}
+
+.post-grid__wall {
+  padding: 0 var(--space-gutter) var(--space-6);
 }
