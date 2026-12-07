@@ -1,0 +1,29 @@
+.check-field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.check-field__input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--primario);
+  cursor: inherit;
+}
+
+.check-field__input:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.check-field__hint {
+  margin: 0;
+  /* Alineada con el texto: casilla de 24 y separación de 12 */
+  padding-left: calc(24px + var(--space-3));
+  color: var(--texto-suave);
+  line-height: 1.5;
+}

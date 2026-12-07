@@ -106,6 +106,20 @@
   color: var(--texto);
 }
 
+/* Con nombres largos, la fecha pasa a la línea siguiente */
+.comment__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  max-width: 100%;
+}
+
+.comment__username {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .comment__text {
   margin: 0;
   overflow-wrap: anywhere;

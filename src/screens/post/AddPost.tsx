@@ -3,7 +3,7 @@ import { usePosts } from '../../data/PostsContext'
 import { useGoBack } from '../../hooks/useGoBack'
 import { ProjectForm } from '../../features/posts/ProjectForm'
 
-const empty = { name: '', description: '', image: '', files: [], youtubeUrl: '', attachments: [], level: '', material: '', thickness: '', needle: '' }
+const empty = { name: '', description: '', image: '', files: [], youtubeUrl: '', attachments: [], pattern: null, video: null, level: '', material: '', thickness: '', needle: '' }
 
 export function AddPost() {
   const navigate = useNavigate()
@@ -15,8 +15,8 @@ export function AddPost() {
       title="Añade un proyecto"
       initial={empty}
       onBack={goBack}
-      onSubmit={async (v, _imageChanged, markSaved) => {
-        const id = await createPost({ ...v, name: v.name.trim(), description: v.description.trim() })
+      onSubmit={async ({ video: _video, ...v }, _imageChanged, markSaved, videoId) => {
+        const id = await createPost({ ...v, name: v.name.trim(), description: v.description.trim(), ...(videoId ? { videoId } : {}) })
         markSaved()
         // Al publicar se abre la publicación nueva
         navigate(`/app/publicacion/${id}`, { replace: true })

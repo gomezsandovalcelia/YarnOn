@@ -1,0 +1,77 @@
+/* Pegado a la barra lateral y a la altura del botón; si no cabe, sube */
+.notifications-panel {
+  --gap: var(--space-4);
+  --height: min(640px, 100dvh - 2 * var(--gap));
+  position: fixed;
+  inset: max(var(--gap), min(var(--panel-top), 100dvh - var(--gap) - var(--height))) auto auto calc(var(--sidebar, 0px) + var(--space-2));
+  width: min(440px, 100vw - var(--sidebar, 0px) - 2 * var(--gap));
+  max-width: none;
+  height: var(--height);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: var(--line);
+  border-radius: var(--radius-card);
+  background: var(--fondo);
+  color: var(--texto);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+.notifications-panel[open] {
+  animation: screen-fade 0.2s var(--ease-out) backwards;
+}
+
+.notifications-panel::backdrop {
+  background: none;
+}
+
+.notifications-panel__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.notifications-panel__head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  padding: var(--space-2) var(--space-5) 0;
+  border-bottom: var(--line);
+}
+
+.notifications-panel__all {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primario);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.notifications-panel__all:hover {
+  text-decoration: underline;
+}
+
+.notifications-panel__all:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.notifications-panel__list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-5) var(--space-4);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.notifications-panel__list .notification-list > .btn,
+.notifications-panel__list .notification-list > .form-error {
+  margin-top: var(--space-4);
+}

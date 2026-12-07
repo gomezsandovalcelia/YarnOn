@@ -41,7 +41,7 @@
 
 .btn--secondary {
   background: var(--fondo-secundario);
-  color: var(--primario);
+  color: var(--texto);
 }
 
 .btn--secondary:hover {
@@ -50,4 +50,22 @@
 
 .btn--ghost {
   color: var(--texto);
+}
+
+.btn--danger {
+  background: var(--peligro);
+  color: var(--sobre-primario);
+}
+
+.btn--danger:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.btn--danger:disabled {
+  background: color-mix(in srgb, var(--peligro) 35%, var(--fondo));
+  color: var(--texto);
+}
+
+.btn--danger-ghost {
+  color: var(--peligro);
 }

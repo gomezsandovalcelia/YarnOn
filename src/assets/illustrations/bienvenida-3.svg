@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#302c26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Bienvenida 3: dos ovillos unidos por el mismo hilo y un bocadillo. Dibujo propio a trazo -->
+  <defs>
+    <clipPath id="izq"><circle cx="102" cy="262" r="58"/></clipPath>
+    <clipPath id="der"><circle cx="298" cy="262" r="58"/></clipPath>
+  </defs>
+
+  <!-- Hilo que va de un ovillo a otro con un lazo en medio -->
+  <path d="M130 212C160 150 190 190 200 200C228 226 250 196 230 176" stroke="#a995d8" stroke-width="5"/>
+  <path d="M230 176C210 156 180 186 200 200C214 212 244 150 270 212" stroke="#eca877" stroke-width="5"/>
+
+  <!-- Ovillo izquierdo -->
+  <circle cx="102" cy="262" r="58" fill="#d9cdf2"/>
+  <g clip-path="url(#izq)" stroke="#a995d8" stroke-width="5">
+    <path d="M60 214C96 240 104 284 82 326M86 206C120 236 130 284 112 326M114 206C146 236 154 280 140 320"/>
+    <path d="M40 272C80 258 120 260 166 244"/>
+  </g>
+  <circle cx="102" cy="262" r="58"/>
+
+  <!-- Ovillo derecho -->
+  <circle cx="298" cy="262" r="58" fill="#fcd5b5"/>
+  <g clip-path="url(#der)" stroke="#eca877" stroke-width="5">
+    <path d="M340 214C304 240 296 284 318 326M314 206C280 236 270 284 288 326M286 206C254 236 246 280 260 320"/>
+    <path d="M360 272C320 258 280 260 234 244"/>
+  </g>
+  <circle cx="298" cy="262" r="58"/>
+
+  <!-- Bocadillo -->
+  <path d="M162 70C162 56 172 48 186 48L246 48C260 48 270 56 270 70L270 104C270 118 260 126 246 126L212 126L192 144L194 126L186 126C172 126 162 118 162 104Z" fill="#ffffff"/>
+  <circle cx="194" cy="87" r="5" fill="#302c26" stroke="none"/>
+  <circle cx="216" cy="87" r="5" fill="#302c26" stroke="none"/>
+  <circle cx="238" cy="87" r="5" fill="#302c26" stroke="none"/>
+
+  <!-- Brillos -->
+  <path d="M70 110L80 98L84 82L90 98L102 106L90 114L84 132L78 114Z" fill="#ffe08a" stroke-width="5"/>
+  <path d="M326 120L334 110L338 98L342 110L352 116L342 122L338 136L332 122Z" fill="#ffe08a" stroke-width="5"/>
+  <circle cx="130" cy="160" r="4" fill="#302c26" stroke="none"/>
+  <circle cx="300" cy="170" r="6" stroke-width="4"/>
+  <circle cx="200" cy="320" r="4" fill="#302c26" stroke="none"/>
+  <circle cx="36" cy="200" r="4" fill="#302c26" stroke="none"/>
+</svg>

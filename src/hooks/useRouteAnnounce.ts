@@ -7,7 +7,7 @@ const APP = 'YarnOn'
 const titles: [RegExp, string][] = [
   [/\/inicio$/, 'Inicio'], [/\/buscar$/, 'Buscar'], [/\/guardados$/, 'Guardados'], [/\/perfil$/, 'Perfil'],
   [/\/onboarding$/, 'Te damos la bienvenida'], [/\/login$/, 'Iniciar sesión'], [/\/registro$/, 'Crear cuenta'], [/\/publicar$/, 'Publicar'],
-  [/\/editar$/, 'Editar proyecto'], [/\/publicacion\//, 'Proyecto'], [/\/usuario\//, 'Perfil'],
+  [/\/editar$/, 'Editar proyecto'], [/\/preguntar$/, 'Preguntar una duda'], [/\/duda\//, 'Duda'], [/\/dudas$/, 'Mis dudas'], [/\/notificaciones$/, 'Notificaciones'], [/\/publicacion\//, 'Proyecto'], [/\/usuario\//, 'Perfil'],
   [/\/ajustes$/, 'Ajustes'], [/\/patrones$/, 'Cómo leer patrones'],
 ]
 

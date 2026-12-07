@@ -13,6 +13,10 @@ import { EditPost } from './screens/post/EditPost'
 import { AddPost } from './screens/post/AddPost'
 import { AddResult } from './screens/post/AddResult'
 import { EditResult } from './screens/post/EditResult'
+import { AskQuestion } from './screens/questions/AskQuestion'
+import { MyQuestions } from './screens/questions/MyQuestions'
+import { QuestionDetail } from './screens/questions/QuestionDetail'
+import { Notifications } from './screens/notifications/Notifications'
 import { Search } from './screens/search/Search'
 import { Saved } from './screens/saved/Saved'
 import { Settings } from './screens/profile/Settings'
@@ -45,13 +49,17 @@ const router = createBrowserRouter(createRoutesFromElements(
               <Route path="buscar" element={<Search />} />
               <Route path="guardados" element={<Saved />} />
               <Route path="perfil" element={<Profile />} />
+              <Route path="notificaciones" element={<Notifications />} />
               <Route path="publicacion/:id" element={<PostDetail />} />
               <Route path="publicacion/:id/editar" element={<EditPost />} />
               <Route path="publicacion/:id/resultado" element={<AddResult />} />
+              <Route path="publicacion/:id/preguntar" element={<AskQuestion />} />
               <Route path="resultado/:id" element={<EditResult />} />
+              <Route path="duda/:id" element={<QuestionDetail />} />
               <Route path="usuario/:id" element={<UserProfile />} />
               <Route path="publicar" element={<AddPost />} />
               <Route path="perfil/ajustes" element={<Settings />} />
+              <Route path="perfil/dudas" element={<MyQuestions />} />
               <Route path="perfil/guia" element={<BeginnerGuide fromProfile />} />
               <Route path="patrones" element={<PatternGuide />} />
               <Route path="proximamente" element={<ComingSoon />} />

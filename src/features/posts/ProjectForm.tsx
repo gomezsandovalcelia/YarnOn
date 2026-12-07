@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Button } from '../../components/Button'
+import { DeletePostDialog } from './DeletePostDialog'
 import { ScreenHeader } from '../../components/ScreenHeader'
 import { TextField } from '../../components/TextField'
 import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
+import { UnsavedChangesDialog } from '../../components/UnsavedChangesDialog'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { loadImageFile } from '../../utils/image'
 import { FiltersScreen, type Tags } from './FiltersScreen'
 import { PostBadges } from './PostContent'
 import addPlus from '../../assets/icons/add-plus.svg'
 import './ProjectForm.css'
-import type { Attachment } from '../../data/demo'
-import { youtubeId } from '../../../shared/youtube.mjs'
+import type { Attachment, Pattern } from '../../data/demo'
+import { PatternFields } from '../patterns/PatternFields'
+import { fromDraft, toDraft } from '../patterns/patternDraft'
+import { validYouTube, YouTubeField, youtubeError } from '../../components/YouTubeField'
+import { readVideo, videoChange, type VideoValue } from '../../data/videos'
 
 export type ProjectValues = Tags & {
   name: string
@@ -19,6 +24,8 @@ export type ProjectValues = Tags & {
   files: string[]
   youtubeUrl: string
   attachments: Attachment[]
+  pattern: Pattern | null
+  video: VideoValue
 }
 
 type ProjectFormProps = {
@@ -27,25 +34,37 @@ type ProjectFormProps = {
   initial: ProjectValues
   /** Encuadre de la imagen original (se ignora si se cambia la imagen) */
   imagePosition?: string
-  onSubmit: (values: ProjectValues, imageChanged: boolean, markSaved: () => void) => Promise<void>
+  /** `videoId`: el vídeo ya subido, `null` si se ha quitado o `undefined` si no cambia */
+  onSubmit: (values: ProjectValues, imageChanged: boolean, markSaved: () => void, videoId: string | null | undefined) => Promise<void>
+  /** Solo al editar: borra la publicación y sale de la pantalla */
+  onDelete?: () => Promise<void>
   onBack: () => void
 }
 
 /** Formulario de proyecto, compartido por "Añade un proyecto" y "Edita un proyecto". */
-export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }: ProjectFormProps) {
+export function ProjectForm({ title, initial, imagePosition, onSubmit, onDelete, onBack }: ProjectFormProps) {
   const [values, setValues] = useState(initial)
   const [imageChanged, setImageChanged] = useState(false)
+  const [pattern, setPattern] = useState(() => toDraft(initial.pattern))
+  const [initialPattern] = useState(pattern)
   // Etiquetas que se están eligiendo, con la pantalla de filtros abierta
   const [tagsDraft, setTagsDraft] = useState<Tags | null>(null)
   const tagsOpened = useRef(false)
   const [imageLoading, setImageLoading] = useState(false)
+  const [videoLoading, setVideoLoading] = useState(false)
+  /** «Subiendo vídeo…» mientras se sube, antes de guardar el resto */
+  const [uploading, setUploading] = useState(false)
+  // Si falla lo demás después de subirlo, al reintentar no se vuelve a subir
+  const uploaded = useRef<{ file: File; id: string } | null>(null)
+  const videoInput = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [confirming, setConfirming] = useState(false)
   const [filesLoading, setFilesLoading] = useState(false)
   const [dragOver, setDragOver] = useState(false)
   const filesInput = useRef<HTMLInputElement>(null)
   const readingFiles = useRef(false)
-  const markSaved = useUnsavedChanges(JSON.stringify({ ...values, ...tagsDraft }) !== JSON.stringify(initial) || imageLoading || filesLoading, submitting)
+  const { markSaved, leaving } = useUnsavedChanges(JSON.stringify({ ...values, ...tagsDraft }) !== JSON.stringify(initial) || JSON.stringify(pattern) !== JSON.stringify(initialPattern) || imageLoading || videoLoading || filesLoading, submitting)
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const imageInput = useRef<HTMLInputElement>(null)
@@ -53,7 +72,7 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
   useDragScroll(scrollRef)
 
   const set = (patch: Partial<ProjectValues>) => setValues((v) => ({ ...v, ...patch }))
-  const canSubmit = !imageLoading && !filesLoading && !submitting && values.image !== '' && values.name.trim() !== ''
+  const canSubmit = !imageLoading && !videoLoading && !filesLoading && !submitting && values.image !== '' && values.name.trim() !== ''
   const addFiles = async (files: FileList | null) => {
     if (!files || readingFiles.current || submitting) return
     readingFiles.current = true
@@ -92,6 +111,30 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
     finally { setImageLoading(false) }
   }
 
+  // Los vídeos elegidos se leen desde la memoria del navegador hasta que se suben
+  const blobs = useRef(new Set<string>())
+  useEffect(() => () => blobs.current.forEach(url => URL.revokeObjectURL(url)), [])
+  const setVideo = (video: VideoValue) => {
+    if (values.video?.file) { URL.revokeObjectURL(values.video.url); blobs.current.delete(values.video.url) }
+    if (video?.file) blobs.current.add(video.url)
+    set({ video })
+  }
+
+  const onVideo = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setError('')
+    setVideoLoading(true)
+    try {
+      const { url, poster } = await readVideo(file)
+      setVideo({ url, file })
+      // Sin foto, un fotograma del vídeo hace de portada
+      if (!values.image) { set({ image: poster }); setImageChanged(true) }
+    } catch (e) { setError((e as Error).message) }
+    finally { setVideoLoading(false) }
+  }
+
   // Al cerrar los filtros, el foco vuelve al botón que los abrió
   useEffect(() => {
     if (tagsDraft) tagsOpened.current = true
@@ -107,6 +150,7 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
 
   return (
     <div className="project">
+      <p className="visually-hidden" role="status">{uploading ? 'Subiendo vídeo…' : submitting ? 'Guardando…' : ''}</p>
       {/* inert: no se edita ni se sale mientras se guarda, ni se llega por detrás de los filtros */}
       <div className="project__main" inert={submitting || !!tagsDraft}>
       <ScreenHeader title={title} backLabel="Volver sin guardar" onBack={onBack} />
@@ -115,9 +159,9 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
         <div className="project__form">
           <div className="project__photo">
             {values.image ? (
-              <button className="project__image" onClick={() => imageInput.current?.click()} aria-label="Cambiar imagen">
+              <button className="project__image" onClick={() => imageInput.current?.click()} aria-label={values.video ? 'Cambiar portada del vídeo' : 'Cambiar imagen'}>
                 <img src={values.image} alt="" style={!imageChanged && imagePosition ? { objectPosition: imagePosition } : undefined} />
-                <span className="project__image-hint text-caption">Cambiar imagen</span>
+                <span className="project__image-hint text-caption">{values.video ? 'Cambiar portada' : 'Cambiar imagen'}</span>
               </button>
             ) : (
               <button className="project__image-empty" onClick={() => imageInput.current?.click()}>
@@ -127,6 +171,24 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
               </button>
             )}
             <input ref={imageInput} type="file" accept="image/*" disabled={imageLoading} hidden onChange={onImage} />
+
+            <div className="project__video">
+              {values.video ? (
+                <>
+                  <p className="project__label text-body">Vídeo</p>
+                  <video className="project__video-preview" src={values.video.url} poster={values.image || undefined} aria-label="Vídeo del proyecto" controls muted playsInline preload="metadata" />
+                  <div className="project__video-actions">
+                    <Button size="block" variant="secondary" disabled={videoLoading} onClick={() => videoInput.current?.click()}>Cambiar vídeo</Button>
+                    <Button size="block" variant="ghost" disabled={videoLoading} onClick={() => setVideo(null)}>Quitar vídeo</Button>
+                  </div>
+                </>
+              ) : (
+                <Button size="block" variant="secondary" disabled={videoLoading} onClick={() => videoInput.current?.click()}>Añadir vídeo (opcional)</Button>
+              )}
+              <p className="project__hint text-caption">MP4, MOV o WebM, hasta 3 minutos y 30 MB. En Inicio se reproduce en bucle y sin sonido, y la foto es su portada.</p>
+              {videoLoading && <p className="project__hint text-caption" role="status">Preparando vídeo…</p>}
+              <input ref={videoInput} type="file" accept="video/mp4,video/quicktime,video/webm" aria-label="Elegir vídeo" disabled={videoLoading} hidden onChange={onVideo} />
+            </div>
           </div>
 
           <div className="project__fields">
@@ -148,7 +210,9 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
               />
             </label>
 
-            <TextField label="Enlace de YouTube (opcional)" type="url" placeholder="https://www.youtube.com/watch?v=..." maxLength={2048} value={values.youtubeUrl} onChange={e => { set({ youtubeUrl: e.target.value }); setError('') }} />
+            <PatternFields value={pattern} onChange={(p) => { setPattern(p); setError('') }} startOpen={!!initial.pattern} autoGrow={autoGrow} />
+
+            <YouTubeField label="Vídeo de YouTube (opcional)" readOnly={submitting} value={values.youtubeUrl} onChange={e => { set({ youtubeUrl: e.target.value }); setError('') }} />
             <div className="project__field">
               <p className="project__label text-body">Patrones adjuntos (opcional)</p>
               <p className="project__hint text-caption">Hasta 3 archivos PDF, PNG, JPG o WebP. Máximo 3 MB por archivo.</p>
@@ -181,23 +245,55 @@ export function ProjectForm({ title, initial, imagePosition, onSubmit, onBack }:
             )}
 
             {error && <p className="form-error text-body" role="alert">{error}</p>}
-            {submitting && <p className="visually-hidden" role="status">Guardando…</p>}
             {imageLoading && <p role="status">Preparando imagen…</p>}
             <Button size="block" disabled={!canSubmit} onClick={async () => {
               if (!canSubmit) return
-              if (values.youtubeUrl.trim() && !youtubeId(values.youtubeUrl)) { setError('Introduce un enlace válido a un vídeo de YouTube.'); return }
+              if (!validYouTube(values.youtubeUrl)) { setError(youtubeError); return }
+              let written: Pattern | null
+              try { written = fromDraft(pattern) }
+              catch (e) { setError((e as Error).message); return }
               setSubmitting(true); setError('')
-              try { await onSubmit(values, imageChanged, markSaved) }
-              catch (e) { setError((e as Error).message) }
+              try {
+                const file = values.video?.file
+                let videoId: string | null | undefined
+                if (file && uploaded.current?.file === file) videoId = uploaded.current.id
+                else {
+                  setUploading(!!file)
+                  videoId = await videoChange(values.video, !!initial.video)
+                  if (file && videoId) uploaded.current = { file, id: videoId }
+                  setUploading(false)
+                }
+                await onSubmit({ ...values, pattern: written }, imageChanged, markSaved, videoId)
+              }
+              catch (e) { setError((e as Error).message); setUploading(false) }
               finally { setSubmitting(false) }
             }}>
-              {submitting ? 'Guardando…' : 'Aceptar'}
+              {uploading ? 'Subiendo vídeo…' : submitting ? 'Guardando…' : 'Aceptar'}
             </Button>
+            {onDelete && (
+              <Button size="block" variant="danger-ghost" disabled={submitting} onClick={() => setConfirming(true)}>
+                Eliminar publicación
+              </Button>
+            )}
             <div className="project__spacer" />
           </div>
         </div>
       </div>
       </div>
+
+      <UnsavedChangesDialog leaving={leaving} />
+      {confirming && onDelete && (
+        <DeletePostDialog
+          name={initial.name}
+          onConfirm={async () => {
+            // Antes de borrar: al desaparecer la publicación se sale sin preguntar por los cambios
+            markSaved()
+            try { await onDelete() }
+            catch (e) { markSaved(false); throw e }
+          }}
+          onClose={() => setConfirming(false)}
+        />
+      )}
 
       {tagsDraft && (
         <FiltersScreen

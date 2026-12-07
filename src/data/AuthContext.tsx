@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import type { User } from './demo'
 import { api, setActiveUser } from './api'
+import { NotificationsProvider } from './NotificationsContext'
 import { PostsProvider } from './PostsContext'
 import { SessionDialog } from '../components/SessionDialog'
 import { YarnLoader } from '../components/YarnLoader'
@@ -19,6 +20,8 @@ type AuthValue = {
   leave: () => void
   /** Ha salido a propósito: al volver a entrar no se le lleva a la pantalla que dejó */
   signedOut: boolean
+  /** Cambia cada vez que se entra: sirve para repetir lo que falló con la sesión caducada */
+  entries: number
   updateProfile: (profile: Partial<User>) => Promise<Account>
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>
 }
@@ -27,6 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUserState] = useState<Account | null>(null)
   const [interrupted, setInterrupted] = useState<'expired' | 'changed' | null>(null)
   const [signedOut, setSignedOut] = useState(false)
+  const [entries, setEntries] = useState(0)
   const setUser = (next: Account | null) => {
     setActiveUser(next?.id ?? null)
     setInterrupted(null)
@@ -54,13 +58,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
   const authenticate = async (path: string, body: unknown) => {
     const data = await api<{ user: Account }>(path, { method: 'POST', body })
-    setError(''); setSignedOut(false); setUser(data.user)
+    setError(''); setSignedOut(false); setUser(data.user); setEntries(n => n + 1)
   }
   return <Context.Provider value={{ user, loading, error, retry: () => { void refresh() },
     login: (email, password) => authenticate('/auth/login', { email, password }),
     register: data => authenticate('/auth/register', data),
     logout: async () => { await api('/auth/logout', { method: 'POST', body: {} }); setSignedOut(true); setUser(null) },
-    interrupted, signedOut, leave: () => { setSignedOut(true); setUser(null) },
+    interrupted, signedOut, entries, leave: () => { setSignedOut(true); setUser(null) },
     updateProfile: async profile => { const { user } = await api<{ user: Account }>('/account/profile', { method: 'PATCH', body: profile }); setUser(user); return user },
     changePassword: async (currentPassword, newPassword) => { await api('/account/password', { method: 'POST', body: { currentPassword, newPassword } }) },
   }}>{children}</Context.Provider>
@@ -78,7 +82,7 @@ export function RequireAuth() {
   if (!user) return <Navigate to="/app/login" replace state={signedOut ? undefined : { from: pathname + search }} />
   return (
     <>
-      <PostsProvider key={user.id}><Outlet /></PostsProvider>
+      <PostsProvider key={user.id}><NotificationsProvider><Outlet /></NotificationsProvider></PostsProvider>
       {interrupted && <SessionDialog key={interrupted} />}
     </>
   )

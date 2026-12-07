@@ -1,6 +1,6 @@
-import slide1 from '../../assets/onboarding/slide-1-piedra.webp'
-import slide2 from '../../assets/onboarding/slide-2-piedra.webp'
-import slide3 from '../../assets/onboarding/slide-3-piedra.webp'
+import slide1 from '../../assets/illustrations/bienvenida-1.svg'
+import slide2 from '../../assets/illustrations/bienvenida-2.svg'
+import slide3 from '../../assets/illustrations/bienvenida-3.svg'
 
 export type Slide = {
   title: string
@@ -21,12 +21,12 @@ export const slides: Slide[] = [
     title: 'Comparte lo que creas',
     description: 'Publica tus proyectos, añade fotos, patrones o vídeos y enseña tu proceso a otras personas.',
     image: slide2,
-    scale: 1.25,
+    scale: 1,
   },
   {
     title: 'Conecta con la comunidad',
     description: 'Guarda ideas, comenta, resuelve dudas y conoce a personas que comparten tu pasión por el crochet.',
     image: slide3,
-    scale: 1.25,
+    scale: 1,
   },
 ]

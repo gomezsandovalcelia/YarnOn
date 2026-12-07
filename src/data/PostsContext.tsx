@@ -4,8 +4,8 @@ import { useAuth } from './AuthContext'
 import { api } from './api'
 import { YarnLoader } from '../components/YarnLoader'
 
-export type PostEdit = Partial<Pick<Post, 'title' | 'name' | 'description' | 'image' | 'imagePosition' | 'cardPosition' | 'files' | 'youtubeUrl' | 'attachments' | 'level' | 'material' | 'thickness' | 'needle'>>
-export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'youtubeUrl' | 'attachments' | 'level' | 'material' | 'thickness' | 'needle'>
+export type PostEdit = Partial<Pick<Post, 'title' | 'name' | 'description' | 'image' | 'imagePosition' | 'cardPosition' | 'files' | 'youtubeUrl' | 'attachments' | 'pattern' | 'level' | 'material' | 'thickness' | 'needle'>> & { videoId?: string | null }
+export type NewPost = Pick<Post, 'name' | 'description' | 'image' | 'files' | 'youtubeUrl' | 'attachments' | 'pattern' | 'level' | 'material' | 'thickness' | 'needle'> & { videoId?: string }
 type State = { posts: Post[]; saved: string[]; recents: string[] }
 type Value = {
   profile: User; updateProfile: (profile: Partial<User>) => Promise<User>
@@ -14,15 +14,20 @@ type Value = {
   isSaved: (id: string) => boolean
   toggleSave: (id: string) => void; addRecent: (id: string) => void
   addComment: (id: string, text: string) => Promise<void>
+  /** Vuelve a pedir una publicación, con sus comentarios. Si falla, se queda como estaba */
+  refreshPost: (id: string) => Promise<void>
   /** Comentarios a medias, por publicación. Solo en memoria: se pierden al salir o cambiar de cuenta */
   commentDrafts: Map<string, string>
+  /** Envío en curso o último resultado, por publicación: sobrevive a cerrar el panel */
+  commentStatus: Record<string, CommentStatus>
   createPost: (data: NewPost) => Promise<string>; updatePost: (id: string, edit: PostEdit) => Promise<void>
   deletePost: (id: string) => Promise<void>; restorePost: (id: string) => void; lastDeleted: string | null
 }
+export type CommentStatus = { busy: boolean; sent: boolean; error: string }
 const Context = createContext<Value | null>(null)
 const empty: State = { posts: [], saved: [], recents: [] }
 export function PostsProvider({ children }: { children: ReactNode }) {
-  const { user, updateProfile } = useAuth()
+  const { user, updateProfile, entries } = useAuth()
   const [state, setState] = useState<State>(empty)
   const [loading, setLoading] = useState(true)
   const [ready, setReady] = useState(false)
@@ -31,13 +36,15 @@ export function PostsProvider({ children }: { children: ReactNode }) {
   const pending = useRef(new Set<string>())
   const wantedSaves = useRef(new Map<string, boolean>()).current
   const commentDrafts = useRef(new Map<string, string>()).current
+  const [commentStatus, setCommentStatus] = useState<Record<string, CommentStatus>>({})
   const load = async () => {
     setError(''); setLoading(true)
     try { setState(await api<State>('/state')); setReady(true) }
     catch (e) { setError((e as Error).message) }
     finally { setLoading(false) }
   }
-  useEffect(() => { void load() }, [])
+  // También si la sesión caducó antes de cargar y se ha vuelto a entrar
+  useEffect(() => { if (!ready) void load() }, [entries])
   // El aviso de un error puntual se retira solo; el de la carga inicial no
   useEffect(() => {
     if (!error || !ready) return
@@ -59,13 +66,14 @@ export function PostsProvider({ children }: { children: ReactNode }) {
   // Guardar se ve al momento y se confirma después; si falla, vuelve a como estaba
   const showSaved = (id: string, on: boolean) => setState(s => ({ ...s, saved: on ? [id, ...s.saved.filter(x => x !== id)] : s.saved.filter(x => x !== id) }))
   const toggleSave = (id: string) => {
+    const before = state.saved
     const running = wantedSaves.has(id)
     const next = !(wantedSaves.get(id) ?? state.saved.includes(id))
     wantedSaves.set(id, next)
     showSaved(id, next)
-    if (!running) void syncSave(id, !next)
+    if (!running) void syncSave(id, !next, before)
   }
-  const syncSave = async (id: string, confirmed: boolean) => {
+  const syncSave = async (id: string, confirmed: boolean, before: string[]) => {
     setError('')
     try {
       // Si se vuelve a pulsar mientras tanto, se envía el último estado
@@ -74,12 +82,17 @@ export function PostsProvider({ children }: { children: ReactNode }) {
         await api(`/posts/${id}/interaction`, { method: 'PUT', body: { saved: target } })
         confirmed = target
       }
-    } catch (e) { showSaved(id, confirmed); setError((e as Error).message) }
-    finally { wantedSaves.delete(id) }
+    } catch (e) {
+      const position = before.indexOf(id)
+      if (confirmed && position >= 0) setState(s => { const rest = s.saved.filter(x => x !== id); return { ...s, saved: [...rest.slice(0, position), id, ...rest.slice(position)] } })
+      else showSaved(id, confirmed)
+      setError((e as Error).message)
+    } finally { wantedSaves.delete(id) }
   }
+  // Los propios no se pueden guardar: los que se guardaron antes no se enseñan, porque no habría cómo quitarlos
   const value: Value = {
     profile: user, updateProfile, feedPosts: all, communityPosts: all,
-    myPosts: all.filter(p => p.author.id === user.id), savedPosts: byIds(state.saved), recentPosts: byIds(state.recents),
+    myPosts: all.filter(p => p.author.id === user.id), savedPosts: byIds(state.saved).filter(p => p.author.id !== user.id), recentPosts: byIds(state.recents),
     getPost, isMine: p => p.author.id === user.id,
     isSaved: id => state.saved.includes(id),
     toggleSave,
@@ -95,10 +108,24 @@ export function PostsProvider({ children }: { children: ReactNode }) {
       setState(s => ({ ...s, posts: s.posts.filter(p => p.id !== id) }))
     },
     restorePost: id => { void act(`restore:${id}`, async () => { put((await api<{ post: Post }>(`/posts/${id}/restore`, { method: 'POST', body: {} })).post); setLastDeleted(null) }) },
-    lastDeleted, commentDrafts,
+    lastDeleted, commentDrafts, commentStatus,
+    refreshPost: async id => {
+      const key = `refresh:${id}`
+      if (pending.current.has(key)) return
+      pending.current.add(key)
+      try { put((await api<{ post: Post }>(`/posts/${id}`, { quiet: true })).post) } catch { /* sigue lo que había */ }
+      finally { pending.current.delete(key) }
+    },
     addComment: async (id, text) => {
-      const { comment } = await api<{ comment: Comment }>(`/posts/${id}/comments`, { method: 'POST', body: { text } })
-      setState(s => ({ ...s, posts: s.posts.map(p => p.id === id ? { ...p, comments: [...p.comments, comment] } : p) }))
+      if (commentStatus[id]?.busy) return
+      const status = (value: CommentStatus) => setCommentStatus(s => ({ ...s, [id]: value }))
+      status({ busy: true, sent: false, error: '' })
+      try {
+        const { comment } = await api<{ comment: Comment }>(`/posts/${id}/comments`, { method: 'POST', body: { text } })
+        setState(s => ({ ...s, posts: s.posts.map(p => p.id === id && !p.comments.some(c => c.id === comment.id) ? { ...p, comments: [...p.comments, comment] } : p) }))
+        commentDrafts.delete(id)
+        status({ busy: false, sent: true, error: '' })
+      } catch (e) { status({ busy: false, sent: false, error: (e as Error).message }) }
     },
   }
   if (loading) return <YarnLoader label="Cargando tus proyectos…" />

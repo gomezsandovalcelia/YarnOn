@@ -11,6 +11,7 @@
 }
 
 .project-card__media {
+  position: relative;
   border-radius: var(--radius-card);
   overflow: hidden; /* recorta el zoom de la foto al aparecer */
   background: var(--superficie);
@@ -93,6 +94,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.project-card .project-card__date {
+  display: block;
+  margin-top: var(--space-1);
 }
 
 /* Icono de 24 px con una zona de pulsación de 44, alineado con el borde de la foto */

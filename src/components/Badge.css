@@ -13,12 +13,13 @@
   white-space: nowrap;
 }
 
+/* Tonos neutros (arena y topo): las etiquetas informan, no resaltan */
 .badge--nivel {
-  --badge-color: var(--oliva);
+  --badge-color: color-mix(in srgb, var(--piedra) 90%, var(--fondo));
 }
 
 .badge--material {
-  --badge-color: color-mix(in srgb, var(--piedra) 75%, var(--fondo));
+  --badge-color: color-mix(in srgb, var(--piedra) 60%, var(--fondo));
 }
 
 .badge--grosor {
@@ -26,7 +27,7 @@
 }
 
 .badge--aguja {
-  --badge-color: color-mix(in srgb, var(--salvia) 70%, var(--fondo));
+  --badge-color: color-mix(in srgb, var(--topo) 30%, var(--fondo));
 }
 
 /* Chip seleccionable: sin sombras, el estado se marca con relleno y borde */
@@ -36,7 +37,8 @@
 }
 
 .badge--button.is-selected {
-  border-color: var(--primario);
+  border-color: var(--destacado);
+  --badge-color: var(--resaltado);
 }
 
 .badge--button:focus-visible {

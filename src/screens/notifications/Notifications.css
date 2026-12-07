@@ -1,0 +1,33 @@
+.notifications {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: var(--scrollbar);
+  padding: 0 var(--space-gutter) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  background: var(--fondo);
+}
+
+/* De lado a lado, por encima del margen de la pantalla */
+.notifications .screen-header {
+  margin: 0 calc(-1 * var(--space-gutter));
+}
+
+.notifications__tabs {
+  border-bottom: var(--line);
+}
+
+.notifications__tabs + .notification-list > .btn,
+.notifications__tabs + .notification-list > .form-error {
+  margin-top: var(--space-4);
+}
+
+/* Tableta y escritorio: columna centrada */
+@media (min-width: 600px) {
+  .notifications {
+    padding-inline: max(var(--space-gutter), calc((100% - var(--column)) / 2));
+  }
+
+  .notifications .screen-header {
+    margin: 0;
+  }
+}

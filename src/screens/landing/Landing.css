@@ -158,7 +158,7 @@ html:has(.landing) {
   --hero-title: 60px;
   position: relative;
   padding: 96px 0 128px;
-  background: linear-gradient(155.7deg, color-mix(in srgb, var(--oliva) 55%, var(--fondo)) 0%, var(--fondo) 40%, color-mix(in srgb, var(--superficie) 75%, var(--fondo)) 100%);
+  background: linear-gradient(155.7deg, color-mix(in srgb, var(--piedra) 45%, var(--fondo)) 0%, var(--fondo) 40%, color-mix(in srgb, var(--superficie) 75%, var(--fondo)) 100%);
 }
 
 .landing-hero__ball-1 {
@@ -225,15 +225,10 @@ html:has(.landing) {
 
 .landing-hero__title-accent {
   display: block;
-  color: var(--primario);
-}
-
-/* "en un mismo lugar" mide 8,92 veces el tamaño del titular en Quicksand */
-.landing-hero__underline {
-  display: block;
-  width: calc(8.92 * var(--hero-title));
-  max-width: 100%;
-  margin-top: -2px;
+  width: fit-content;
+  color: var(--texto);
+  /* Subrayado de rotulador salvia, detrás de la parte baja del texto */
+  background: linear-gradient(transparent 58%, var(--activo) 58% 90%, transparent 90%);
 }
 
 .landing-hero__lead {
@@ -364,7 +359,7 @@ html:has(.landing) {
 .landing-hero__chip--saved {
   top: 240px;
   left: 271px;
-  border: 1px solid var(--salvia);
+  border: 1px solid var(--piedra);
   animation-delay: -2s;
 }
 
@@ -399,7 +394,7 @@ html:has(.landing) {
 }
 
 .landing-section--features {
-  background: linear-gradient(160.2deg, color-mix(in srgb, var(--oliva) 60%, var(--fondo)) 0%, color-mix(in srgb, var(--superficie) 60%, var(--fondo)) 100%);
+  background: linear-gradient(160.2deg, color-mix(in srgb, var(--piedra) 50%, var(--fondo)) 0%, color-mix(in srgb, var(--superficie) 60%, var(--fondo)) 100%);
 }
 
 .landing-heading {

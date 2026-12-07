@@ -6,7 +6,8 @@ import { usePosts } from '../../data/PostsContext'
 import { ActiveTags } from '../../features/posts/ActiveTags'
 import { FilterBlock, emptyTags, type Tags } from '../../features/posts/FilterBlock'
 import { ProjectGrid } from '../../features/posts/ProjectGrid'
-import { paramsWithTags, tagKeys, tagsFromParams } from '../../features/posts/tagParams'
+import { paramsWithTags, tagKeys } from '../../features/posts/tagParams'
+import { useUrlTags } from '../../features/posts/useUrlTags'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { DESKTOP, WALL, useMediaQuery } from '../../hooks/useMediaQuery'
 import { searchPosts } from '../../utils/search'
@@ -48,12 +49,13 @@ export function Search() {
     if (desktop) setFiltersOpen(false)
   }, [desktop])
 
-  const tags = tagsFromParams(params)
+  const [tags, setLocalTags] = useUrlTags()
   const activeTags = tagKeys.filter((k) => tags[k])
   const searching = query.trim() !== '' || activeTags.length > 0
   const results = searching ? searchPosts(communityPosts, query, tags) : recentPosts
 
   const update = (q: string, t: Tags) => {
+    setLocalTags(t)
     clearTimeout(timer.current)
     setParams(paramsWithTags(new URLSearchParams(q ? { q } : {}), t), { replace: true })
   }

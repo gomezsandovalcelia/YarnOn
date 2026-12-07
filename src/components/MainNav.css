@@ -45,6 +45,16 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+.main-nav__icon {
+  position: relative;
+  display: grid;
+}
+
+/* En móvil y tableta las notificaciones están en la cabecera de Inicio: en la cápsula no caben cinco */
+.main-nav__tab--desktop {
+  display: none;
+}
+
 .main-nav__tab svg {
   stroke-width: 1.75;
 }
@@ -143,16 +153,25 @@
     backdrop-filter: none;
   }
 
+  .main-nav__tab--desktop {
+    display: grid;
+  }
+
+  /* Su panel está abierto */
+  .main-nav__tab[aria-expanded='true'] {
+    background: var(--superficie);
+  }
+
   .main-nav__tab,
   .main-nav__add {
     width: 52px;
     height: 52px;
   }
 
-  /* Pestaña abierta: tono claro, porque el nombre escrito necesita más contraste que el icono */
+  /* Pestaña abierta: la misma píldora salvia que en móvil, con nombre e icono negros */
   .main-nav__tab.active {
-    background: var(--fondo-secundario);
-    color: var(--primario);
+    background: var(--activo);
+    color: var(--sobre-activo);
   }
 }
 

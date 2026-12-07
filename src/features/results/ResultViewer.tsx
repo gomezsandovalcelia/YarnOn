@@ -47,7 +47,7 @@ export function ResultViewer({ result, onClose, onToggleHidden }: ResultViewerPr
         {error && <p role="alert">{error}</p>}
         {onToggleHidden && <>
           {result.hidden && <p className="result-viewer__note text-body">Oculta: en esta galería solo la ves tú.</p>}
-          <Button size="block" variant="secondary" disabled={busy} onClick={() => void toggle()}>{result.hidden ? 'Volver a mostrar' : 'Quitar de la galería'}</Button>
+          <Button size="block" variant="secondary" aria-disabled={busy} onClick={() => void toggle()}>{result.hidden ? 'Volver a mostrar' : 'Quitar de la galería'}</Button>
         </>}
       </div>
     </dialog>,

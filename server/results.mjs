@@ -24,7 +24,7 @@ export function registerResults(app, { results, posts, users, auth, publicUser, 
         hidden: r.hidden && [r.authorId, project?.authorId].includes(viewer._id),
         project: available
           ? { id: project._id, name: project.name, description: project.description, author: people.get(project.authorId), available }
-          : { id: r.postId, name: r.projectName, description: '', available },
+          : { id: r.postId, name: project?.name ?? r.projectName, description: '', available },
       }
     })
   }

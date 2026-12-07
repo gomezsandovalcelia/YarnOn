@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge, type BadgeKind } from '../../components/Badge'
 import logo from '../../assets/logo.svg'
-import underline from '../../assets/landing/underline.svg'
 import arrowRight from '../../assets/landing/arrow-right.svg'
 import bookmarkBadge from '../../assets/landing/bookmark-badge.svg'
 import heroYarnBall1 from '../../assets/landing/hero-yarnball-1.svg'
@@ -43,9 +42,9 @@ const nav = [
 
 const avatars = [
   { initial: 'M', color: 'var(--piedra)' },
-  { initial: 'C', color: 'var(--oliva)' },
+  { initial: 'C', color: 'color-mix(in srgb, var(--piedra) 60%, var(--fondo))' },
   { initial: 'L', color: 'var(--superficie)' },
-  { initial: 'A', color: 'color-mix(in srgb, var(--salvia) 70%, var(--fondo))' },
+  { initial: 'A', color: 'color-mix(in srgb, var(--topo) 30%, var(--fondo))' },
 ]
 
 const values = [
@@ -66,17 +65,17 @@ type CommunityPost = {
 }
 
 const communityPosts: CommunityPost[] = [
-  { image: community1, initials: 'LC', color: 'var(--oliva)', user: '@lana_crochet', tag: 'Principiante', tagKind: 'nivel', title: 'Bolso de rayas ¡¡superfeliz con el resultado!! 🧡', comments: 18 },
+  { image: community1, initials: 'LC', color: 'color-mix(in srgb, var(--piedra) 60%, var(--fondo))', user: '@lana_crochet', tag: 'Principiante', tagKind: 'nivel', title: 'Bolso de rayas ¡¡superfeliz con el resultado!! 🧡', comments: 18 },
   { image: community2, initials: 'AW', color: 'var(--piedra)', user: '@amigurumi_world', tag: 'Algodón', tagKind: 'material', title: 'Mi conejita de primavera 🐰 patrón en mi perfil', comments: 34 },
   { image: community3, initials: 'FL', color: 'var(--superficie)', user: '@fibra_libre', tag: 'Intermedio', tagKind: 'nivel', title: 'Punto fantasía en azul y amarillo, lo que me encanta 💙', comments: 11 },
-  { image: community4, initials: 'TM', color: 'color-mix(in srgb, var(--salvia) 70%, var(--fondo))', user: '@tejedora_mayor', tag: 'Avanzado', tagKind: 'nivel', title: 'Ranita con mono ¡¡terminada después de 3 semanas!! 🐸', comments: 27 },
-  { image: community5, initials: 'CM', color: 'var(--oliva)', user: '@crochet_market', tag: '3.00 - 3.50mm', tagKind: 'aguja', title: 'Mercado de artesanía, todo a mano con amor 🛍️', comments: 9 },
+  { image: community4, initials: 'TM', color: 'color-mix(in srgb, var(--topo) 30%, var(--fondo))', user: '@tejedora_mayor', tag: 'Avanzado', tagKind: 'nivel', title: 'Ranita con mono ¡¡terminada después de 3 semanas!! 🐸', comments: 27 },
+  { image: community5, initials: 'CM', color: 'color-mix(in srgb, var(--piedra) 60%, var(--fondo))', user: '@crochet_market', tag: '3.00 - 3.50mm', tagKind: 'aguja', title: 'Mercado de artesanía, todo a mano con amor 🛍️', comments: 9 },
   { image: community6, initials: 'YS', color: 'var(--piedra)', user: '@yarn_studio', tag: 'Lana', tagKind: 'material', title: 'Nueva colección de lanas de otoño en el estudio 🍂', comments: 22 },
 ]
 
 const steps = [
   { image: shotFeed, color: 'var(--superficie)', width: 300, title: 'Descubre', text: 'Busca proyectos según tu nivel, estilo o técnica.' },
-  { image: shotPost, color: 'var(--oliva)', width: 300, title: 'Guarda y aprende', text: 'Consulta materiales, patrones y tutoriales cuando los necesites.' },
+  { image: shotPost, color: 'color-mix(in srgb, var(--piedra) 60%, var(--fondo))', width: 300, title: 'Guarda y aprende', text: 'Consulta materiales, patrones y tutoriales cuando los necesites.' },
   { image: shotOnboarding, color: 'var(--piedra)', width: 420, title: 'Crea y comparte', text: 'Publica el resultado, recibe feedback y ayuda a inspirar a la comunidad.' },
 ]
 
@@ -90,7 +89,7 @@ const features = [
 const testimonials = [
   { quote: 'Antes guardaba vídeos y patrones en sitios diferentes. Ahora puedo encontrar todo desde el mismo proyecto.', initials: 'MT', color: 'var(--fondo)', name: 'Marta', level: 'Nivel Principiante' },
   { quote: 'Me encanta poder compartir los cambios que hago en cada patrón y ver cómo lo adaptan otras personas.', initials: 'CL', color: 'var(--piedra)', name: 'Clara', level: 'Nivel Avanzada' },
-  { quote: 'Cuando me atasco, siempre encuentro a alguien que puede ayudarme.', initials: 'LU', color: 'var(--oliva)', name: 'Lucía', level: 'Nivel Intermedia' },
+  { quote: 'Cuando me atasco, siempre encuentro a alguien que puede ayudarme.', initials: 'LU', color: 'color-mix(in srgb, var(--piedra) 60%, var(--fondo))', name: 'Lucía', level: 'Nivel Intermedia' },
 ]
 
 const footerLinks = [
@@ -185,7 +184,6 @@ function Hero() {
           <h1 className="landing-hero__title">
             Todo tu mundo de crochet, <span className="landing-hero__title-accent">en un mismo lugar</span>
           </h1>
-          <img className="landing-hero__underline" src={underline} alt="" />
           <p className="landing-hero__lead">
             Descubre proyectos, comparte tus creaciones y aprende junto a una comunidad que entiende tu pasión por tejer.
           </p>

@@ -5,11 +5,13 @@ import { Button } from '../../components/Button'
 import './Settings.css'
 import { usePosts } from '../../data/PostsContext'
 import { useAuth } from '../../data/AuthContext'
+import { useQuestionNews } from '../../data/questions'
 import { useResults } from '../../data/results'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { useReveal } from '../../hooks/useReveal'
 import { useScrollMemory } from '../../hooks/useScrollMemory'
 import mapIcon from '../../assets/icons/map.svg'
+import settingsIcon from '../../assets/icons/settings.svg'
 import { ProfileHero } from './ProfileHero'
 import { ProfileProjects } from './ProfileProjects'
 import './Profile.css'
@@ -21,6 +23,8 @@ export function Profile() {
   const [logoutError, setLogoutError] = useState('')
   const { myPosts, savedPosts, profile: currentUser, lastDeleted, restorePost } = usePosts()
   const made = useResults(`/users/${currentUser.id}/results`)
+  const { received, asked } = useQuestionNews()
+  const news = received + asked
   const scrollRef = useRef<HTMLDivElement>(null)
   useDragScroll(scrollRef)
   const restored = useScrollMemory(scrollRef, useLocation().key)
@@ -29,12 +33,16 @@ export function Profile() {
   return (
     <div className="profile" data-tab-scroll ref={scrollRef}>
       <ProfileHero user={currentUser} label="Tu perfil" stats={[['Publicaciones', myPosts.length], ['Hechos', made.total], ['Guardados', savedPosts.length]]}>
-        <IconButton icon={mapIcon} size={24} label="Guía para principiantes" className="profile__guide" onClick={() => navigate('/app/perfil/guia')} />
+        <div className="profile__tools">
+          <IconButton icon={mapIcon} size={24} label="Guía para principiantes" className="profile__tool" onClick={() => navigate('/app/perfil/guia')} />
+          <IconButton icon={settingsIcon} size={24} label="Editar perfil y ajustes" className="profile__tool" onClick={() => navigate('/app/perfil/ajustes')} />
+        </div>
       </ProfileHero>
 
       <div className="profile__actions">
-        <Button size="block" variant="secondary" onClick={() => navigate('/app/perfil/ajustes')}>Editar perfil y ajustes</Button>
-        <Button size="block" variant="ghost" onClick={() => navigate('/app/patrones')}>Cómo leer patrones</Button>
+        {/* Si solo hay novedades en las hechas, se abre por ahí */}
+        <Button size="block" variant="secondary" onClick={() => navigate(`/app/perfil/dudas${asked && !received ? '?ver=hechas' : ''}`)}>Mis dudas{news > 0 && ` (${news === 1 ? '1 novedad' : `${news} novedades`})`}</Button>
+        <Button size="block" variant="secondary" onClick={() => navigate('/app/patrones')}>Cómo leer patrones</Button>
       </div>
       {lastDeleted && <div className="profile__notice" role="status">Publicación eliminada.<button onClick={() => restorePost(lastDeleted)}>Deshacer</button></div>}
       <ProfileProjects posts={myPosts} made={made} own />

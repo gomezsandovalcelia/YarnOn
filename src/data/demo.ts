@@ -10,7 +10,6 @@ import bolsoTricolor from '../assets/posts/bolso-tricolor.jpg'
 import miniBolsa from '../assets/posts/mini-bolsa.jpg'
 import topMariposa from '../assets/posts/top-mariposa.jpg'
 import grannySquares from '../assets/videos/granny-squares.png'
-import toteBag from '../assets/videos/tote-bag.png'
 import crochetForLiving from '../assets/avatars/crochet-for-living.png'
 import bolsoGranny from '../assets/posts/mine/bolso-granny.jpg'
 import grannyFresas from '../assets/posts/mine/granny-fresas.jpg'
@@ -30,10 +29,12 @@ export const tagOptions = {
   needle: ['2.00 - 2.50mm', '3.00 - 3.50mm', '4.00 - 5.00mm', '5.50 - 6.50mm', '7.00mm - más'],
 } as const
 
-export type User = { id?: string; username: string; avatar: string; name?: string; bio?: string; level?: string }
+/** `acceptsQuestions` solo llega en la cuenta propia */
+export type User = { id?: string; username: string; avatar: string; name?: string; bio?: string; level?: string; acceptsQuestions?: boolean }
 
 export type Comment = {
   id: string
+  createdAt?: string
   author: User
   text: string
   /** Si es una respuesta, se muestra con sangría */
@@ -43,10 +44,11 @@ export type Comment = {
 export type Attachment = { id?: string; name: string; size: number; mime: string; data?: string }
 
 /** Patrón escrito de los proyectos básicos de YarnOn (scripts/base-projects.mjs) */
+/** Patrón escrito. Todo es opcional: puede tener solo materiales, o solo pasos */
 export type Pattern = { size: string; materials: string[]; sections: { title: string; steps: string[] }[] }
 
 export type Post = {
-  pattern?: Pattern
+  pattern?: Pattern | null
   youtubeUrl?: string
   attachments?: Attachment[]
   id: string
@@ -67,8 +69,8 @@ export type Post = {
   needle: string
   /** Grosor del hilo (opcional) */
   thickness?: string
-  /** Vídeo relacionado (las publicaciones nuevas no tienen) */
-  video?: { thumbnail: string; url?: string }
+  /** Vídeo del proyecto: se ve en lugar de la foto, que hace de portada */
+  video?: { url: string } | null
   files: string[]
   comments: Comment[]
 }
@@ -106,7 +108,6 @@ export const myPosts: Post[] = [
     level: 'Principiante',
     material: 'Algodón',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: grannySquares },
     files: ['patron_granny_fresas.pdf'],
     comments: [{ id: 'c1', author: users.loveCrochet, text: '¡Qué fresitas tan monas!' }],
   },
@@ -120,7 +121,6 @@ export const myPosts: Post[] = [
     level: 'Intermedio',
     material: 'Algodón',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: grannySquares },
     files: ['patron_lazos.pdf'],
     comments: [],
   },
@@ -135,7 +135,6 @@ export const myPosts: Post[] = [
     level: 'Principiante',
     material: 'Lana',
     needle: '4.00 - 5.00mm',
-    video: { thumbnail: toteBag },
     files: ['patron_bolso.pdf', 'patron_guiado.pdf'],
     comments: designComments,
   },
@@ -149,7 +148,6 @@ export const myPosts: Post[] = [
     level: 'Intermedio',
     material: 'Acrílico',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: toteBag },
     files: ['patron_funda.pdf'],
     comments: [],
   },
@@ -163,7 +161,6 @@ export const myPosts: Post[] = [
     level: 'Principiante',
     material: 'Lana',
     needle: '4.00 - 5.00mm',
-    video: { thumbnail: grannySquares },
     files: ['patron_cuadrado.pdf'],
     comments: [],
   },
@@ -178,7 +175,6 @@ export const myPosts: Post[] = [
     level: 'Avanzado',
     material: 'Algodón',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: toteBag },
     files: ['patron_top.pdf'],
     comments: [],
   },
@@ -195,7 +191,6 @@ export const posts: Post[] = [
     level: 'Principiante',
     material: 'Algodón',
     needle: '2.00 - 2.50mm',
-    video: { thumbnail: grannySquares },
     files: ['patron_bolso.pdf', 'patron_guiado.pdf'],
     comments: [
       { id: 'c1', author: users.flowers, text: 'Hola! Cómo has hecho el borde?' },
@@ -215,7 +210,6 @@ export const posts: Post[] = [
     level: 'Intermedio',
     material: 'Acrílico',
     needle: '2.00 - 2.50mm',
-    video: { thumbnail: toteBag },
     files: ['patron_mini_bolsa.pdf'],
     comments: [
       { id: 'c1', author: users.loveCrochet, text: '¡Qué colores tan bonitos!' },
@@ -233,7 +227,6 @@ export const posts: Post[] = [
     level: 'Avanzado',
     material: 'Algodón',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: toteBag },
     files: ['patron_top_mariposa.pdf'],
     comments: [{ id: 'c1', author: users.flowers, text: 'Perfecto para este verano 🦋' }],
   },
@@ -253,7 +246,6 @@ export const explorePosts: Post[] = [
     level: 'Principiante',
     material: 'Lana',
     needle: '4.00 - 5.00mm',
-    video: { thumbnail: toteBag },
     files: ['patron_bolso.pdf', 'patron_guiado.pdf'],
     comments: designComments,
   },
@@ -267,7 +259,6 @@ export const explorePosts: Post[] = [
     level: 'Intermedio',
     material: 'Acrílico',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: toteBag },
     files: ['patron_bolsitos.pdf'],
     comments: [],
   },
@@ -281,7 +272,6 @@ export const explorePosts: Post[] = [
     level: 'Intermedio',
     material: 'Algodón',
     needle: '3.00 - 3.50mm',
-    video: { thumbnail: toteBag },
     files: ['patron_funda_bolso.pdf'],
     comments: [],
   },
@@ -296,7 +286,6 @@ export const explorePosts: Post[] = [
     material: 'Lana',
     thickness: 'Grueso',
     needle: '5.50 - 6.50mm',
-    video: { thumbnail: grannySquares },
     files: ['patron_manta.pdf'],
     comments: [],
   },
@@ -310,7 +299,6 @@ export const explorePosts: Post[] = [
     level: 'Principiante',
     material: 'Algodón',
     needle: '4.00 - 5.00mm',
-    video: { thumbnail: toteBag },
     files: [],
     comments: [],
   },
@@ -325,7 +313,6 @@ export const explorePosts: Post[] = [
     material: 'Algodón',
     thickness: 'Fino',
     needle: '2.00 - 2.50mm',
-    video: { thumbnail: grannySquares },
     files: ['patron_top_rosas.pdf'],
     comments: [],
   },

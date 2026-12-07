@@ -4,6 +4,7 @@ import { ScreenHeader } from '../../components/ScreenHeader'
 import { YarnLoader } from '../../components/YarnLoader'
 import { api } from '../../data/api'
 import type { User } from '../../data/demo'
+import { useAuth } from '../../data/AuthContext'
 import { usePosts } from '../../data/PostsContext'
 import { useResults } from '../../data/results'
 import { useDragScroll } from '../../hooks/useDragScroll'
@@ -23,6 +24,7 @@ export function UserProfile() {
 
 function PublicProfile({ id }: { id: string }) {
   const { communityPosts } = usePosts()
+  const { entries } = useAuth()
   const made = useResults(`/users/${id}/results`)
   const [user, setUser] = useState<User | null>(null)
   const [error, setError] = useState('')
@@ -33,9 +35,10 @@ function PublicProfile({ id }: { id: string }) {
 
   useEffect(() => {
     let active = true
+    setError('')
     api<{ user: User }>(`/users/${id}`).then(data => { if (active) setUser(data.user) }, e => { if (active) setError((e as Error).message) })
     return () => { active = false }
-  }, [id])
+  }, [id, entries])
 
   const goBack = useGoBack()
 

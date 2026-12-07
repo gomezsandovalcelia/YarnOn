@@ -1,0 +1,8 @@
+.status-tag {
+  padding: 1px var(--space-2);
+  border: 1px solid transparent; /* visible con contraste alto */
+  border-radius: var(--radius-pill);
+  background: var(--resaltado);
+  color: var(--texto);
+  white-space: nowrap;
+}

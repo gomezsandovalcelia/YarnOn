@@ -1,6 +1,8 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { Button } from '../../components/Button'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { ScreenHeader } from '../../components/ScreenHeader'
+import { UnsavedChangesDialog } from '../../components/UnsavedChangesDialog'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { useGoBack } from '../../hooks/useGoBack'
 import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
@@ -27,12 +29,13 @@ export function ResultForm({ title, projectName, projectAuthor, initial, onSubmi
   const [imageLoading, setImageLoading] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [confirming, setConfirming] = useState(false)
   const imageInput = useRef<HTMLInputElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   useDragScroll(scrollRef)
   const imageChanged = image !== initial.image
   const dirty = imageChanged || note !== initial.note || imageLoading
-  const markSaved = useUnsavedChanges(dirty, busy)
+  const { markSaved, leaving } = useUnsavedChanges(dirty, busy)
 
   const goBack = useGoBack(fallback)
 
@@ -41,6 +44,14 @@ export function ResultForm({ title, projectName, projectAuthor, initial, onSubmi
     setBusy(true); setError('')
     try { await action(); markSaved(); goBack() }
     catch (e) { setError((e as Error).message); setBusy(false) }
+  }
+
+  // El error se muestra en la propia pregunta
+  const remove = async () => {
+    if (busy || !onDelete) return
+    setBusy(true)
+    try { await onDelete(); markSaved(); goBack() }
+    catch (e) { setBusy(false); throw e }
   }
 
   const onImage = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -107,9 +118,7 @@ export function ResultForm({ title, projectName, projectAuthor, initial, onSubmi
               {busy ? 'Guardando…' : onDelete ? 'Guardar cambios' : 'Compartir'}
             </Button>
             {onDelete && (
-              <Button size="block" variant="ghost" disabled={busy} onClick={() => {
-                if (window.confirm('¿Eliminar esta foto? Se quitará de tu perfil y del proyecto. No se puede deshacer.')) void run(onDelete)
-              }}>
+              <Button size="block" variant="danger-ghost" disabled={busy} onClick={() => setConfirming(true)}>
                 Eliminar foto
               </Button>
             )}
@@ -117,6 +126,18 @@ export function ResultForm({ title, projectName, projectAuthor, initial, onSubmi
           </div>
         </div>
       </div>
+
+      <UnsavedChangesDialog leaving={leaving} />
+      {confirming && (
+        <ConfirmDialog
+          title="¿Seguro que quieres borrar esta foto?"
+          text="Se quitará de tu perfil y del proyecto. No se puede deshacer."
+          confirmLabel="Sí, borrar"
+          busyLabel="Borrando…"
+          onConfirm={remove}
+          onClose={() => setConfirming(false)}
+        />
+      )}
     </div>
   )
 }

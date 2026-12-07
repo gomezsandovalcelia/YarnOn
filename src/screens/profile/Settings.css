@@ -36,59 +36,9 @@
   color: var(--primario);
 }
 
-.settings__label {
-  color: var(--texto-suave);
-  font-size: var(--text-sm);
-}
-
 .settings__hint {
   color: var(--texto-suave);
   text-align: center;
-}
-
-/* Biografía y nivel: mismo aspecto que TextField */
-.settings__field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.settings__input {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: var(--superficie);
-  color: var(--texto);
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.settings__input::placeholder {
-  color: var(--texto-suave);
-  opacity: 1;
-}
-
-.settings__input:focus-visible {
-  border-color: var(--focus-border);
-  box-shadow: var(--shadow-focus);
-}
-
-/* Crece con el texto en vez de mostrar el tirador del navegador */
-textarea.settings__input {
-  min-height: 88px;
-  resize: none;
-  field-sizing: content;
-}
-
-/* Flecha propia, en el gris de los iconos (--texto-suave) */
-select.settings__input {
-  appearance: none;
-  padding-right: var(--space-10);
-  background: var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2358554E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center;
-  cursor: pointer;
 }
 
 .settings__notice {

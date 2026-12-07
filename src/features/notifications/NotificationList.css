@@ -1,0 +1,203 @@
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.notification-list:focus {
+  outline: none;
+}
+
+.notification-list__note {
+  margin: var(--space-4) 0;
+  color: var(--texto-suave);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.notification-list__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Plana: se separan con una línea */
+.notification-list__items li + li {
+  border-top: var(--line);
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+}
+
+/* El perfil y archivar, por encima del enlace de la tarjeta */
+.notification__avatar,
+.notification__move {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
+.notification__avatar {
+  flex-shrink: 0;
+  line-height: 0;
+  border-radius: 50%;
+}
+
+/* Icono de 24 con zona de 44, alineado con el margen y con el título */
+.notification__move {
+  margin: -10px -10px 0 0;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.notification__move:focus-visible {
+  outline: 2px solid var(--primario);
+}
+
+.notification__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.notification__title,
+.notification__text,
+.notification__excerpt {
+  margin: 0;
+}
+
+.notification .notification__title {
+  color: var(--titulo);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.notification__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notification__link::after {
+  content: '';
+  position: absolute;
+  inset: var(--space-2) 0;
+  border-radius: var(--radius-control);
+}
+
+.notification__link:focus-visible {
+  outline: none;
+}
+
+.notification__link:focus-visible::after {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.notification__text {
+  line-height: 1.5;
+}
+
+.notification__text strong {
+  font-weight: 700;
+}
+
+.notification__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--texto-suave);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.notification__photo {
+  width: 96px;
+  aspect-ratio: 1;
+  margin-top: var(--space-1);
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  background: var(--superficie);
+}
+
+.notification__button {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-4);
+}
+
+.notification__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-1);
+}
+
+@media (hover: hover) {
+  .notification__link:hover {
+    text-decoration: underline;
+  }
+
+  .notification__move:hover {
+    background: var(--superficie);
+  }
+}
+
+@media (forced-colors: active) {
+  .notification__button {
+    border: 1px solid;
+  }
+}
+
+.notification-list__more {
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--primario);
+  text-decoration: underline;
+}
+
+.notification-list__more:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Bandeja / Archivadas: subrayado, como en una carpeta con pestañas */
+.notification-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.notification-tabs__item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.notification-tabs__item:is([aria-current], [aria-pressed='true']) {
+  border-color: var(--primario);
+  color: var(--primario);
+  font-weight: 700;
+}
+
+.notification-tabs__item:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .notification-tabs__item:not([aria-current], [aria-pressed='true']) {
+    border-color: Canvas;
+  }
+}

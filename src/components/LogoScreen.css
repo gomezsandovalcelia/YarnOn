@@ -41,7 +41,7 @@
     top: 0;
     width: 100%;
     height: 100dvh;
-    background: var(--fondo-secundario) url('../assets/onboarding/slide-2-piedra.webp') center / min(80%, 560px) no-repeat;
+    background: var(--fondo-secundario) url('../assets/illustrations/gata-ovillo.svg') center / min(80%, 560px) no-repeat;
   }
 
   .logo-screen__logo {

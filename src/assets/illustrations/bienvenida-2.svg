@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#302c26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Bienvenida 2: la foto de un granny square recién hecho, con su ovillo y su ganchillo. Dibujo propio a trazo -->
+  <defs>
+    <clipPath id="ovillo"><circle cx="96" cy="292" r="56"/></clipPath>
+    <symbol id="ganchillo" overflow="visible">
+      <path d="M6 200L6 26C6 10-2 2-7 6C-11 9-9 17-4 17L-2 15C-4 20-6 23-6 30L-6 200Q0 208 6 200Z" fill="#ffffff" stroke-width="5"/>
+      <rect x="-10" y="86" width="20" height="44" rx="7" fill="#a995d8" stroke-width="5"/>
+    </symbol>
+    <!-- Puntos de un lado del granny; los otros tres son el mismo girado -->
+    <!-- Grupos de tres varetas en abanico, que salen del mismo punto -->
+    <path id="fuera" stroke="#ffffff" stroke-width="3" d="M185 103L189 113M191 102V113M197 103L193 113M209 103L213 113M215 102V113M221 103L217 113M233 103L237 113M239 102V113M245 103L241 113"/>
+    <path id="dentro" stroke="#302c26" stroke-width="3" d="M198 120L201 128M203 119V128M208 120L205 128M222 120L225 128M227 119V128M232 120L229 128"/>
+  </defs>
+
+  <!-- Foto tipo polaroid -->
+  <g transform="rotate(-6 215 170)">
+    <rect x="130" y="64" width="170" height="206" rx="8" fill="#ffffff"/>
+    <rect x="146" y="80" width="138" height="146" rx="4" fill="#e3f1f9" stroke-width="4"/>
+    <!-- Granny square -->
+    <rect x="161" y="99" width="108" height="108" rx="10" fill="#f4b6c2" stroke-width="4"/>
+    <rect x="177" y="115" width="76" height="76" rx="8" fill="#ffffff" stroke-width="4"/>
+    <rect x="193" y="131" width="44" height="44" rx="8" fill="#c3d9c5" stroke-width="4"/>
+    <circle cx="215" cy="153" r="7" fill="#ffe08a" stroke-width="3"/>
+    <g id="puntos">
+      <use href="#fuera"/>
+      <use href="#dentro"/>
+    </g>
+    <use href="#puntos" transform="rotate(90 215 153)"/>
+    <use href="#puntos" transform="rotate(180 215 153)"/>
+    <use href="#puntos" transform="rotate(270 215 153)"/>
+    <path d="M196 246H234" stroke="#d6d6d6" stroke-width="4"/>
+  </g>
+
+  <!-- Hilo del ovillo al ganchillo -->
+  <path d="M136 256C176 298 240 310 290 280C318 262 334 250 352 240" stroke="#e597a6" stroke-width="4"/>
+
+  <!-- Ovillo -->
+  <circle cx="96" cy="292" r="56" fill="#f7c6cf"/>
+  <g clip-path="url(#ovillo)" stroke="#e597a6" stroke-width="5">
+    <path d="M56 242C90 266 100 306 80 350M80 236C114 262 126 306 108 352M108 236C140 264 150 304 136 346"/>
+    <path d="M36 300C76 286 116 288 156 272"/>
+  </g>
+  <circle cx="96" cy="292" r="56"/>
+
+  <use href="#ganchillo" transform="translate(356 232) rotate(52)"/>
+
+  <!-- Brillos -->
+  <path d="M330 70L338 60L342 46L346 60L356 66L346 72L342 88L336 72Z" fill="#ffe08a" stroke-width="5"/>
+  <path d="M76 140L82 132L85 122L88 132L96 136L88 140L85 152L80 140Z" fill="#ffe08a" stroke-width="5"/>
+  <circle cx="358" cy="130" r="4" fill="#302c26" stroke="none"/>
+  <circle cx="96" cy="92" r="6" stroke-width="4"/>
+  <circle cx="200" cy="350" r="4" fill="#302c26" stroke="none"/>
+</svg>

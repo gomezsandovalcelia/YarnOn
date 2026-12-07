@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { User } from './demo'
 import { api } from './api'
+import { useAuth } from './AuthContext'
 
 /** Foto de cómo le ha quedado a alguien el proyecto de otra persona */
 export type Result = {
@@ -23,6 +24,7 @@ export function useResults(path: string) {
   const [page, setPage] = useState<Page>(empty)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const { entries } = useAuth()
 
   const load = useCallback(async (offset: number, active: () => boolean = () => true) => {
     setLoading(true); setError('')
@@ -42,10 +44,15 @@ export function useResults(path: string) {
     return () => { active = false }
   }, [load])
 
+  // Si falló con la sesión caducada, se repite al volver a entrar
+  useEffect(() => { if (error) void load(page.results.length) }, [entries])
+
   return {
     ...page, mine: page.mine ?? null, loading, error,
     /** La página siguiente, o la primera si no llegó a cargarse */
     loadMore: () => load(page.results.length),
+    /** Desde el principio, sin vaciar la galería mientras llega */
+    reload: () => load(0),
     setHidden: async (id: string, hidden: boolean) => {
       await api(`/results/${id}/hidden`, { method: 'PUT', body: { hidden } })
       setPage(p => ({ ...p, total: p.total + (hidden ? -1 : 1), results: p.results.map(r => r.id === id ? { ...r, hidden } : r) }))

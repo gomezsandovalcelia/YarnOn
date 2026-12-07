@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useAuth } from '../data/AuthContext'
 import { Button } from './Button'
 import { TextField } from './TextField'
@@ -28,6 +29,16 @@ export function SessionDialog() {
     show()
     return () => dialog?.close()
   }, [])
+
+  // Con Atrás y Adelante puede abrirse otro panel: este debe quedar encima
+  const { key } = useLocation()
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      ref.current?.close()
+      show()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [key])
 
   if (!user) return null
 

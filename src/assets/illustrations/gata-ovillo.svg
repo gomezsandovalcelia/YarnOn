@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" fill="none" stroke="#302c26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Gata de YarnOn asomando detrás de un ovillo grande. Dibujo propio a trazo -->
+  <defs>
+    <clipPath id="ovillo"><circle cx="240" cy="282" r="104"/></clipPath>
+  </defs>
+
+  <!-- Cola: sale por detrás del ovillo -->
+  <path fill="#ffffff" d="M326 334C366 336 396 308 394 274C393 254 372 250 368 268C364 292 352 306 330 310"/>
+
+  <!-- Cabeza y cara, reducidas para que no compitan con el ovillo. Los trazos van más gruesos
+       para que, una vez reducidos, midan lo mismo que en el resto del dibujo -->
+  <g transform="translate(240 196) scale(.8) translate(-240 -200)" stroke-width="8.75">
+    <path stroke="none" fill="#ffffff" d="M166 200C132 170 132 130 154 108L158 50L204 78C228 70 252 70 276 78L322 50L326 108C348 130 348 170 314 200Z"/>
+    <path d="M166 198C134 168 134 130 154 108L158 50L204 78"/>
+    <path d="M222 73C240 70 258 72 276 78L322 50L326 108C346 130 346 168 314 198"/>
+    <path d="M168 72L170 86M312 72L310 86" stroke-width="6.25"/>
+
+    <ellipse cx="212" cy="132" rx="7" ry="9.5" fill="#302c26" stroke="none"/>
+    <ellipse cx="268" cy="132" rx="7" ry="9.5" fill="#302c26" stroke="none"/>
+    <ellipse cx="192" cy="156" rx="13" ry="7" fill="#f7c6cf" stroke="none"/>
+    <ellipse cx="288" cy="156" rx="13" ry="7" fill="#f7c6cf" stroke="none"/>
+    <path d="M228 154Q234 162 240 154Q246 162 252 154" stroke-width="6.25"/>
+    <path d="M128 134L180 137M134 166L180 150M300 137L352 134M300 150L346 166" stroke-width="6.25"/>
+  </g>
+
+  <!-- Ovillo grande en primer plano -->
+  <circle cx="240" cy="282" r="104" fill="#f7c6cf"/>
+  <g clip-path="url(#ovillo)" stroke="#e597a6" stroke-width="5">
+    <!-- Una tanda de vueltas en diagonal y otra cruzada, como en un ovillo de verdad -->
+    <path d="M150 212C200 236 230 290 226 390M174 190C226 216 260 276 256 392M204 178C256 206 288 262 290 384M240 176C286 206 316 252 324 350"/>
+    <path d="M136 300C190 272 262 262 344 268M140 330C196 304 266 296 340 304M152 358C206 334 270 330 330 338"/>
+  </g>
+  <circle cx="240" cy="282" r="104"/>
+
+  <!-- Manitas agarrando el ovillo por arriba, con dos deditos -->
+  <ellipse cx="176" cy="200" rx="19" ry="15" transform="rotate(-35 176 200)" fill="#ffffff"/>
+  <ellipse cx="304" cy="200" rx="19" ry="15" transform="rotate(35 304 200)" fill="#ffffff"/>
+  <path d="M172 210L176 202M181 207L184 199M308 210L304 202M299 207L296 199" stroke-width="3.5"/>
+
+  <!-- Hilo: sale del ovillo y se enrosca en el suelo, por delante -->
+  <path d="M170 360C146 384 112 376 98 390C86 402 102 414 116 404C128 394 110 380 90 386C72 392 62 404 50 402" stroke="#e597a6" stroke-width="5"/>
+
+  <!-- Brillos y puntos -->
+  <path d="M78 104L96 92L104 72L114 92L132 102L114 112L104 132L94 112Z" fill="#ffe08a" stroke-width="6"/>
+  <path d="M74 252L84 238L88 224L94 238L104 248L94 256L88 270L82 256Z" fill="#ffe08a" stroke-width="6"/>
+  <path d="M376 76L386 64L390 50L396 64L406 74L396 82L390 96L384 82Z" fill="#ffe08a" stroke-width="6"/>
+  <path d="M408 178L418 168L424 150L432 168L444 178L432 186L424 206L416 186Z" fill="#ffe08a" stroke-width="6"/>
+  <circle cx="240" cy="52" r="4" fill="#302c26" stroke="none"/>
+  <circle cx="60" cy="180" r="7" stroke-width="5"/>
+  <circle cx="372" cy="112" r="4" fill="#302c26" stroke="none"/>
+  <circle cx="424" cy="330" r="4" fill="#302c26" stroke="none"/>
+  <circle cx="110" cy="320" r="6" stroke-width="5"/>
+</svg>

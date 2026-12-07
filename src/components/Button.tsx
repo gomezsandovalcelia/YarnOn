@@ -2,7 +2,8 @@ import type { ButtonHTMLAttributes } from 'react'
 import './Button.css'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost'
+  /** "danger" borra; "danger-ghost" es el botón que abre la pregunta */
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-ghost'
   /** "lg": botones del onboarding · "block": botones de 44 px a todo el ancho (formularios) */
   size?: 'lg' | 'block'
 }

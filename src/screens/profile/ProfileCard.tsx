@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { Avatar } from '../../components/Avatar'
+import { DateLabel } from '../../components/DateLabel'
 import { IconButton } from '../../components/IconButton'
 import { UserLink } from '../../components/UserLink'
 import type { User } from '../../data/demo'
@@ -50,6 +51,8 @@ export function ProfileCard({ item, own }: ProfileCardProps) {
             ? <Link className="profile-card__link" to={`/app/publicacion/${project.id}`} draggable={false}>{project.name}</Link>
             : project.name}
         </h2>
+        {/* Aquí y no al final: en una versión parecería la fecha del proyecto original */}
+        <DateLabel value={item.date} className="profile-card__date" />
         {project.description && <p className="profile-card__description">{project.description}</p>}
         {project.author
           ? <UserLink user={project.author} className="profile-card__author">

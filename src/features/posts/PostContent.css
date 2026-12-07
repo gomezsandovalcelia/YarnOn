@@ -19,6 +19,27 @@
   gap: var(--space-3);
 }
 
+/* La fecha va bajo el nombre sin formar parte del enlace: ocupa el hueco que este le deja */
+.post__byline {
+  display: grid;
+  grid-template-columns: minmax(0, auto);
+  min-width: 0;
+}
+
+.post__byline > * {
+  grid-area: 1 / 1;
+}
+
+.post__byline:has(.post__date) .post__username {
+  padding-bottom: 1em; /* la línea de la fecha: crece con el tamaño del texto */
+}
+
+.post__byline .post__date {
+  place-self: end start;
+  margin-left: calc(36px + var(--space-3)); /* avatar */
+  line-height: calc(4 / 3);
+}
+
 .post__author {
   display: flex;
   align-items: center;
@@ -65,6 +86,24 @@
   object-fit: cover;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
+}
+
+/* Feed: pausar el vídeo, sobre la esquina izquierda de la foto. Va antes de Guardar y ocupa lo mismo,
+   así que los dos quedan en la misma fila sin mover lo de debajo */
+.post__playback {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin: calc(-52px - var(--space-3)) 0 8px 8px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--fondo);
+  box-shadow: var(--shadow-soft);
+}
+
+.post__playback:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
 }
 
 /* Feed: sobre la esquina de la foto, que queda justo encima */

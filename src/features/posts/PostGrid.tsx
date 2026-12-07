@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import type { Post } from '../../data/demo'
 import { WALL, useMediaQuery } from '../../hooks/useMediaQuery'
 import { ProjectGrid } from './ProjectGrid'
+import { VideoMark } from './VideoMark'
 import './PostGrid.css'
 
 function PostCard({ post }: { post: Post }) {
@@ -15,6 +16,7 @@ function PostCard({ post }: { post: Post }) {
         loading="lazy"
         style={post.cardPosition ? { objectPosition: post.cardPosition } : undefined}
       />
+      {post.video && <VideoMark />}
       <span className="post-grid__title text-title">{post.name}</span>
     </button>
   )

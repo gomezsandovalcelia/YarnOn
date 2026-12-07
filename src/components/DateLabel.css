@@ -1,0 +1,4 @@
+.date-label {
+  color: var(--texto-suave);
+  white-space: nowrap;
+}

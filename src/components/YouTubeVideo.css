@@ -1,0 +1,5 @@
+.youtube-video { display: grid; gap: 10px; min-width: 0; }
+.youtube-video iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-card); background: var(--superficie); }
+/* Fila de 44 px como mínimo */
+.youtube-video__link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--primario); overflow-wrap: anywhere; }
+.youtube-video__link:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }

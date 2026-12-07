@@ -18,7 +18,7 @@
   animation: reveal-bloom 0.7s cubic-bezier(0.4, 0, 0.2, 1) var(--d) backwards;
 }
 
-[data-revealed='in'] :is(.post__username, .post__level, .post__body, .post-grid__title, .search__name, .project-card__text, .profile-card__text) {
+[data-revealed='in'] :is(.post__username, .post__date, .post__level, .post__body, .post-grid__title, .search__name, .project-card__text, .profile-card__text) {
   animation: reveal-rise 0.4s var(--ease-out) calc(var(--d) + 0.25s) backwards;
 }
 

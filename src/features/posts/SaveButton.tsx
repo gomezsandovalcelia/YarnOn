@@ -10,12 +10,15 @@ type SaveButtonProps = {
   className?: string
 }
 
-/** Marcador para guardar un proyecto. La animación está en PostContent.css. */
+/** Marcador para guardar un proyecto de otra persona; en los propios no aparece. La animación está en PostContent.css. */
 export function SaveButton({ postId, size, className = '' }: SaveButtonProps) {
-  const { isSaved, toggleSave } = usePosts()
+  const { getPost, isMine, isSaved, toggleSave } = usePosts()
   const saved = isSaved(postId)
   // Solo se anima al pulsarlo, no al cargar proyectos ya guardados
   const [pressed, setPressed] = useState(false)
+
+  const post = getPost(postId)
+  if (post && isMine(post)) return null
 
   return (
     <IconButton
@@ -25,6 +28,8 @@ export function SaveButton({ postId, size, className = '' }: SaveButtonProps) {
       aria-pressed={saved}
       className={`${className}${saved && pressed ? ' post__pop' : ''}`}
       onClick={() => { setPressed(true); toggleSave(postId) }}
+      // Al terminar se quita: si no, se repetiría cada vez que se despliega la tarjeta
+      onAnimationEnd={(e) => { if (e.animationName === 'save-burst') setPressed(false) }}
     />
   )
 }

@@ -1,0 +1,14 @@
+/* En la esquina del icono: su contenedor lleva position: relative */
+.count-badge {
+  position: absolute;
+  top: -8px;
+  left: calc(100% - 11px);
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 1px solid var(--fondo); /* lo separa del icono, y se ve con contraste alto */
+  border-radius: var(--radius-pill);
+  background: var(--activo);
+  color: var(--sobre-activo);
+  text-align: center;
+  white-space: nowrap;
+}

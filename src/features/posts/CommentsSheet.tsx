@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { Avatar } from '../../components/Avatar'
+import { DateLabel } from '../../components/DateLabel'
 import { IconButton } from '../../components/IconButton'
 import { UserLink } from '../../components/UserLink'
 import { usePosts } from '../../data/PostsContext'
@@ -16,16 +17,18 @@ type CommentsProps = {
 
 /** Lista de comentarios y campo para escribir. */
 export function Comments({ postId, inputRef }: CommentsProps) {
-  const { getPost, addComment, commentDrafts } = usePosts()
+  const { getPost, addComment, commentDrafts, commentStatus } = usePosts()
   // El borrador sobrevive al cerrar el panel y al cambiar entre panel y columna
   const [text, setTextState] = useState(() => commentDrafts.get(postId) ?? '')
   const setText = (value: string) => {
     commentDrafts.set(postId, value)
     setTextState(value)
   }
-  const [sent, setSent] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const { busy, sent, error } = commentStatus[postId] ?? { busy: false, sent: false, error: '' }
+  // Mientras se envía no se puede escribir; al terminar, el borrador ya está vacío (o intacto si ha fallado)
+  useEffect(() => {
+    if (!busy) setTextState(commentDrafts.get(postId) ?? '')
+  }, [busy])
   const listRef = useRef<HTMLDivElement>(null)
   useDragScroll(listRef)
   const post = getPost(postId)
@@ -38,17 +41,14 @@ export function Comments({ postId, inputRef }: CommentsProps) {
 
   if (!post) return null
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (!text.trim() || busy) return
-    setBusy(true); setError(''); setSent(false)
-    try { await addComment(post.id, text.trim()); setText(''); setSent(true) }
-    catch (e) { setError((e as Error).message) }
-    finally { setBusy(false) }
+    void addComment(post.id, text.trim())
   }
 
   const reply = (username: string) => {
-    if (!text.startsWith(`${username} `)) setText(`${username} ${text}`)
+    if (!busy && !text.startsWith(`${username} `)) setText(`${username} ${text}`)
     inputRef.current?.focus()
   }
 
@@ -60,7 +60,10 @@ export function Comments({ postId, inputRef }: CommentsProps) {
           <div key={c.id} className={`comment${c.isReply ? ' comment--reply' : ''}`}>
             <UserLink user={c.author} className="comment__avatar"><Avatar user={c.author} size={45} /></UserLink>
             <div className="comment__body">
-              <UserLink user={c.author} className="text-caption">{c.author.username}</UserLink>
+              <div className="comment__meta">
+                <UserLink user={c.author} className="comment__username text-caption">{c.author.username}</UserLink>
+                <DateLabel value={c.createdAt} />
+              </div>
               <p className="comment__text text-boton">{c.text}</p>
               <button className="comment__reply text-caption" onClick={() => reply(c.author.username)}>
                 Responder

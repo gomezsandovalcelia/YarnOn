@@ -1,0 +1,213 @@
+/* Preguntar, ver una duda y Mis dudas: una columna de lectura */
+.question-screen {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: var(--scrollbar);
+  padding: 0 var(--space-gutter) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  background: var(--fondo);
+}
+
+/* De lado a lado, por encima del margen de la pantalla */
+.question-screen .screen-header {
+  margin: 0 calc(-1 * var(--space-gutter));
+}
+
+.question-screen__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.question-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.question-form__project,
+.question-form__help {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.question-form__project {
+  color: var(--titulo);
+}
+
+.question-form__help {
+  margin-top: var(--space-1);
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+/* Duda y respuestas */
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.question__project {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primario);
+  overflow-wrap: anywhere;
+}
+
+.question__project:focus-visible,
+.question__note a:focus-visible,
+.question__remove:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.question-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.question-entry__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.question-entry__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.question__text {
+  max-width: 68ch;
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.question__step {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--superficie);
+  overflow-wrap: anywhere;
+}
+
+.question__step p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.question__step .text-caption {
+  color: var(--texto-suave);
+}
+
+.question__state {
+  margin: 0;
+}
+
+.question__note {
+  margin: 0;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+.question__note--empty {
+  text-align: center;
+}
+
+.question__note a {
+  color: var(--primario);
+}
+
+.question__remove {
+  align-self: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--peligro);
+  text-align: left;
+}
+
+.question-answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: var(--line);
+}
+
+.question-answers__title {
+  margin: 0;
+  color: var(--titulo);
+}
+
+.question-answers__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Recibidas / Hechas */
+.question-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--superficie);
+}
+
+.question-tabs__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--texto);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Relleno y borde: con contraste alto el relleno se pierde */
+.question-tabs__item[aria-current] {
+  border-color: var(--primario);
+  background: var(--fondo);
+  color: var(--primario);
+}
+
+.question-tabs__item:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .question-tabs__item:not([aria-current]) {
+    border-color: Canvas;
+  }
+}
+
+/* Tableta y escritorio: columna centrada */
+@media (min-width: 600px) {
+  .question-screen {
+    padding-inline: max(var(--space-gutter), calc((100% - var(--column)) / 2));
+  }
+
+  .question-screen .screen-header {
+    margin: 0;
+  }
+}

@@ -25,6 +25,11 @@
   line-height: 1.35;
 }
 
+.profile-card .profile-card__date {
+  display: block;
+  margin-top: var(--space-1);
+}
+
 .profile-card__title,
 .profile-card__description {
   display: -webkit-box;

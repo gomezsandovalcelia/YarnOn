@@ -7,7 +7,11 @@ import { z } from 'zod'
 import { hashPassword, verifyPassword, tokenHash } from './security.mjs'
 import { attachmentSchema, prepareAttachments } from './attachments.mjs'
 import { decodeImage, image, sendImage } from './images.mjs'
+import { patternSchema } from './pattern.mjs'
+import { registerNotifications } from './notifications.mjs'
+import { registerQuestions } from './questions.mjs'
 import { registerResults } from './results.mjs'
+import { registerVideos, videoId } from './videos.mjs'
 import { youtubeId } from '../shared/youtube.mjs'
 
 z.config(z.locales.es())
@@ -22,10 +26,14 @@ const name = z.string().trim().min(1, 'Escribe tu nombre.').max(60)
 const profileFields = z.object({
   name, username, bio: z.string().trim().max(240), level: z.enum(['', 'Principiante', 'Intermedio', 'Avanzado']),
   avatar: z.union([image, z.literal('/default-avatar.svg')], 'Selecciona una imagen válida.'),
+  acceptsQuestions: z.boolean(),
 }).partial()
 const postFields = z.object({
   youtubeUrl: z.string().trim().max(2048).refine(value => !value || !!youtubeId(value), 'Introduce un enlace válido a un vídeo de YouTube.').transform(value => value ? `https://www.youtube.com/watch?v=${youtubeId(value)}` : '').optional(),
   attachments: attachmentSchema.optional(),
+  // Vídeo ya subido (`/api/videos`); `null` lo quita
+  videoId: videoId.nullable().optional(),
+  pattern: patternSchema.optional(),
   name: z.string().trim().min(1, 'Escribe el nombre del proyecto.').max(120),
   description: z.string().trim().max(5000), image,
   files: z.array(z.string().max(255)).max(10),
@@ -45,7 +53,8 @@ const publicFields = {
 }
 const avatarUrl = u => u.avatar?.startsWith('data:') ? `/api/users/${u._id}/avatar?v=${u.avatarAt?.getTime() ?? 0}` : u.avatar
 const publicUser = u => ({ id: u._id, username: `@${u.username}`, name: u.name, avatar: avatarUrl(u), bio: u.bio, level: u.level })
-const privateUser = u => ({ ...publicUser(u), email: u.email })
+// Sin la preferencia (cuentas anteriores a las dudas), se aceptan
+const privateUser = u => ({ ...publicUser(u), email: u.email, acceptsQuestions: u.acceptsQuestions !== false })
 // `expose`: el mensaje es nuestro y se puede mostrar
 const fail = (status, message) => Object.assign(new Error(message), { status, expose: 'yarnon' })
 const noChanges = data => { if (!Object.keys(data).length) throw fail(400, 'No hay cambios que guardar.') }
@@ -55,37 +64,46 @@ const sessionToken = req => {
   return typeof token === 'string' && /^[a-f0-9]{64}$/.test(token) ? token : null
 }
 
-export async function createApp(db, { production = false, origins = ['http://localhost:5173', 'http://127.0.0.1:5173'], authLimit = 20, trustProxy = 0 } = {}) {
+export async function createApp(db, { production = false, origins = ['http://localhost:5173', 'http://127.0.0.1:5173'], authLimit = 20, questionLimit = 20, answerLimit = 60, trustProxy = 0 } = {}) {
   const users = db.collection('users')
   const sessions = db.collection('sessions')
   const posts = db.collection('posts')
   const comments = db.collection('comments')
   const interactions = db.collection('interactions')
   const results = db.collection('results')
+  const questions = db.collection('questions')
+  const answers = db.collection('answers')
+  const archived = db.collection('archived')
+  const videos = db.collection('videos')
+  const videoChunks = db.collection('videoChunks')
   await Promise.all([
     users.createIndex({ email: 1 }, { unique: true }), users.createIndex({ username: 1 }, { unique: true }),
     sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }), sessions.createIndex({ userId: 1 }),
     posts.createIndex({ authorId: 1, createdAt: -1 }), comments.createIndex({ postId: 1, createdAt: 1 }),
     interactions.createIndex({ userId: 1, postId: 1 }, { unique: true }),
     results.createIndex({ postId: 1, authorId: 1 }, { unique: true }), results.createIndex({ postId: 1, createdAt: -1 }), results.createIndex({ authorId: 1, createdAt: -1 }),
+    questions.createIndex({ postId: 1, createdAt: -1, _id: -1 }), questions.createIndex({ ownerId: 1, activityAt: -1, _id: -1 }), questions.createIndex({ authorId: 1, activityAt: -1, _id: -1 }), questions.createIndex({ news: 1 }),
+    answers.createIndex({ questionId: 1, createdAt: 1 }), archived.createIndex({ userId: 1 }),
+    videos.createIndex({ authorId: 1, postId: 1, createdAt: 1 }), videoChunks.createIndex({ videoId: 1, n: 1 }),
   ])
   const dummyHash = await hashPassword(randomBytes(32).toString('hex'))
   const app = express()
   app.disable('x-powered-by')
   // Detrás de un proxy, los límites deben contar la IP de cada cliente y no la del proxy
   if (trustProxy) app.set('trust proxy', trustProxy)
-  app.use(helmet({ contentSecurityPolicy: { directives: { frameSrc: ["https://www.youtube-nocookie.com"], imgSrc: ["'self'", 'data:', 'blob:'], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], upgradeInsecureRequests: production ? [] : null } }, strictTransportSecurity: production ? undefined : false }))
+  app.use(helmet({ contentSecurityPolicy: { directives: { frameSrc: ["https://www.youtube-nocookie.com"], mediaSrc: ["'self'", 'blob:'], imgSrc: ["'self'", 'data:', 'blob:'], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], upgradeInsecureRequests: production ? [] : null } }, strictTransportSecurity: production ? undefined : false }))
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store')
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
       if (req.get('X-Yarnon-Request') !== '1' || (req.get('Origin') && !origins.includes(req.get('Origin')))) return next(fail(403, 'Origen de solicitud no permitido.'))
-      if (!req.is('application/json')) return next(fail(415, 'Se requiere una solicitud JSON.'))
+      // El vídeo se sube tal cual; su tipo lo comprueba su ruta
+      if (!req.is('application/json') && !(req.method === 'POST' && req.path === '/videos')) return next(fail(415, 'Se requiere una solicitud JSON.'))
     }
     next()
   })
-  // Las fotos de resultados y perfiles se piden una a una: límite propio para no agotar el general al ver una galería
-  app.use(['/api/results/:id/image', '/api/users/:id/avatar'], rateLimit({ windowMs: 60000, limit: 900, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiadas solicitudes. Espera un minuto.' } }))
-  app.use('/api', rateLimit({ windowMs: 60000, limit: 180, skip: req => req.method === 'GET' && /^\/(results\/[^/]+\/image|users\/[^/]+\/avatar)$/.test(req.path), standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiadas solicitudes. Espera un minuto.' } }))
+  // Las fotos de resultados y perfiles se piden una a una, y los vídeos por trozos: límite propio para no agotar el general al ver una galería
+  app.use(['/api/results/:id/image', '/api/users/:id/avatar', '/api/posts/:id/video'], rateLimit({ windowMs: 60000, limit: 900, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiadas solicitudes. Espera un minuto.' } }))
+  app.use('/api', rateLimit({ windowMs: 60000, limit: 180, skip: req => ['GET', 'HEAD'].includes(req.method) && /^\/(results\/[^/]+\/image|users\/[^/]+\/avatar|posts\/[^/]+\/video)$/.test(req.path), standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiadas solicitudes. Espera un minuto.' } }))
   app.use(express.json({ limit: '16mb' }))
   app.use(cookieParser())
   const authLimiter = rateLimit({ windowMs: 15 * 60000, limit: authLimit, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Demasiados intentos. Vuelve a probar en 15 minutos.' } })
@@ -160,8 +178,9 @@ export async function createApp(db, { production = false, origins = ['http://loc
     const { mime, data } = decodeImage(user.avatar)
     sendImage(res, mime, Buffer.from(data.buffer))
   })
-  async function visiblePost(id) {
-    const post = await posts.findOne({ _id: id, deleted: false })
+  const media = registerVideos(app, { videos, videoChunks, posts, auth, fail })
+  async function visiblePost(id, projection = {}) {
+    const post = await posts.findOne({ _id: id, deleted: false }, { projection })
     if (!post) throw fail(404, 'La publicación no está disponible.')
     return post
   }
@@ -169,7 +188,7 @@ export async function createApp(db, { production = false, origins = ['http://loc
     const notes = await comments.find({ postId: { $in: list.map(p => p._id) } }).sort({ createdAt: 1 }).toArray()
     const ids = [...new Set([...list.map(p => p.authorId), ...notes.map(c => c.authorId)])]
     const authors = new Map((await users.find({ _id: { $in: ids } }, { projection: publicFields }).toArray()).map(u => [u._id, publicUser(u)]))
-    return list.map(p => ({ id: p._id, createdAt: p.createdAt, name: p.name, title: p.name, description: p.description, image: p.image, files: p.files, youtubeUrl: p.youtubeUrl ?? '', attachments: (p.attachments ?? []).map(({ data, ...file }) => file), level: p.level, material: p.material, thickness: p.thickness, needle: p.needle, pattern: p.pattern, author: authors.get(p.authorId), comments: notes.filter(c => c.postId === p._id).map(c => ({ id: c._id, text: c.text, author: authors.get(c.authorId) })) }))
+    return list.map(p => ({ id: p._id, createdAt: p.createdAt, name: p.name, title: p.name, description: p.description, image: p.image, video: p.video ? { url: `/api/posts/${p._id}/video?v=${p.video.id}` } : null, files: p.files, youtubeUrl: p.youtubeUrl ?? '', attachments: (p.attachments ?? []).map(({ data, ...file }) => file), level: p.level, material: p.material, thickness: p.thickness, needle: p.needle, pattern: p.pattern, author: authors.get(p.authorId), comments: notes.filter(c => c.postId === p._id).map(c => ({ id: c._id, createdAt: c.createdAt, text: c.text, author: authors.get(c.authorId) })) }))
   }
   app.get('/api/state', auth, async (req, res) => {
     const list = await posts.find({ deleted: false }, { projection: { 'attachments.data': 0 } }).sort({ createdAt: -1 }).toArray()
@@ -181,21 +200,25 @@ export async function createApp(db, { production = false, origins = ['http://loc
     res.json({ posts: await serialize(list), saved, recents })
   })
   app.post('/api/posts', auth, async (req, res) => {
-    const data = newPost.parse(req.body)
-    const post = { ...data, attachments: prepareAttachments(data.attachments ?? []), _id: randomUUID(), authorId: req.user._id, deleted: false, createdAt: new Date() }
+    const { videoId: video, ...data } = newPost.parse(req.body)
+    const id = randomUUID()
+    const post = { ...data, ...(video && { video: await media.claim(video, req.user._id, id) }), attachments: prepareAttachments(data.attachments ?? []), _id: id, authorId: req.user._id, deleted: false, createdAt: new Date() }
     await posts.insertOne(post)
     res.status(201).json({ post: (await serialize([post]))[0] })
   })
+  app.get('/api/posts/:id', auth, async (req, res) => {
+    res.json({ post: (await serialize([await visiblePost(req.params.id, { 'attachments.data': 0 })]))[0] })
+  })
   app.patch('/api/posts/:id', auth, async (req, res) => {
-    const data = postEdit.parse(req.body)
-    noChanges(data)
-    if (data.attachments !== undefined) {
-      const current = await posts.findOne({ _id: req.params.id, authorId: req.user._id, deleted: false })
-      if (!current) throw fail(404, 'No puedes editar esta publicación.')
-      data.attachments = prepareAttachments(data.attachments, current.attachments ?? [])
-    }
+    const { videoId: video, ...data } = postEdit.parse(req.body)
+    noChanges({ ...data, ...(video !== undefined && { video }) })
+    const current = data.attachments !== undefined || video !== undefined ? await posts.findOne({ _id: req.params.id, authorId: req.user._id, deleted: false }, { projection: { attachments: 1, video: 1 } }) : null
+    if ((data.attachments !== undefined || video !== undefined) && !current) throw fail(404, 'No puedes editar esta publicación.')
+    if (data.attachments !== undefined) data.attachments = prepareAttachments(data.attachments, current.attachments ?? [])
+    if (video !== undefined) data.video = !video ? null : video === current.video?.id ? current.video : await media.claim(video, req.user._id, current._id)
     const post = await posts.findOneAndUpdate({ _id: req.params.id, authorId: req.user._id, deleted: false }, { $set: data }, { returnDocument: 'after' })
     if (!post) throw fail(404, 'No puedes editar esta publicación.')
+    if (video !== undefined) await media.release(current.video, data.video)
     res.json({ post: (await serialize([post]))[0] })
   })
   app.delete('/api/posts/:id', auth, async (req, res) => {
@@ -221,7 +244,7 @@ export async function createApp(db, { production = false, origins = ['http://loc
     const data = z.object({ saved: z.boolean().optional(), viewed: z.boolean().optional() }).parse(req.body)
     await visiblePost(req.params.id)
     const { viewed, ...flags } = data
-    await interactions.updateOne({ userId: req.user._id, postId: req.params.id }, { $set: { ...flags, updatedAt: new Date(), ...(flags.saved ? { savedAt: new Date() } : {}), ...(viewed ? { viewedAt: new Date() } : {}) } }, { upsert: true })
+    await interactions.updateOne({ userId: req.user._id, postId: req.params.id }, { $set: { ...flags, ...(flags.saved !== undefined ? { updatedAt: new Date() } : {}), ...(flags.saved ? { savedAt: new Date() } : {}), ...(viewed ? { viewedAt: new Date() } : {}) } }, { upsert: true })
     res.json({ ok: true })
   })
   app.post('/api/posts/:id/comments', auth, async (req, res) => {
@@ -229,14 +252,16 @@ export async function createApp(db, { production = false, origins = ['http://loc
     await visiblePost(req.params.id)
     const comment = { _id: randomUUID(), postId: req.params.id, authorId: req.user._id, text, createdAt: new Date() }
     await comments.insertOne(comment)
-    res.status(201).json({ comment: { id: comment._id, text, author: publicUser(req.user) } })
+    res.status(201).json({ comment: { id: comment._id, createdAt: comment.createdAt, text, author: publicUser(req.user) } })
   })
   registerResults(app, { results, posts, users, auth, publicUser, publicFields, fail })
+  registerQuestions(app, { questions, answers, posts, users, auth, publicUser, publicFields, fail, questionLimit, answerLimit })
+  registerNotifications(app, { comments, results, questions, answers, archived, posts, users, auth, publicUser, publicFields, fail })
   app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }))
   app.use((error, req, res, next) => {
     if (error instanceof z.ZodError) return res.status(400).json({ error: error.issues[0]?.message ?? 'Datos no válidos.' })
     if (error.code === 11000) return res.status(409).json({ error: 'Ese correo o nombre de usuario ya está registrado.' })
-    if (error.type === 'entity.too.large') return res.status(413).json({ error: 'Los datos son demasiado grandes. Reduce el tamaño de las imágenes o los archivos.' })
+    if (error.type === 'entity.too.large') return res.status(413).json({ error: req.path === '/api/videos' ? 'El vídeo es demasiado grande. Elige uno de hasta 30 MB.' : 'Los datos son demasiado grandes. Reduce el tamaño de las imágenes o los archivos.' })
     if (error instanceof SyntaxError) return res.status(400).json({ error: 'Solicitud no válida.' })
     if (error.status >= 400 && error.status < 500) return res.status(error.status).json({ error: error.expose === 'yarnon' ? error.message : 'Solicitud no válida.', ...(error.reason ? { reason: error.reason } : {}) })
     // Nunca registrar errores de conexión completos ni cuerpos con contraseñas.

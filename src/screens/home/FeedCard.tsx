@@ -37,7 +37,7 @@ export function FeedCard({ children }: { children: ReactNode }) {
 
   const expand = () => {
     const card = ref.current
-    const photo = card?.querySelector<HTMLImageElement>('.post__image')
+    const photo = card?.querySelector<HTMLImageElement | HTMLVideoElement>('.post__image')
     if (!card || !photo || !card.parentElement) return
     const box = card.getBoundingClientRect()
     const photoBox = photo.getBoundingClientRect()
@@ -47,7 +47,8 @@ export function FeedCard({ children }: { children: ReactNode }) {
     // Foto entera: lo más grande posible sin recortarla ni dejar sin sitio al texto
     const gap = parseFloat(getComputedStyle(card.parentElement).columnGap) || 0
     const width = box.width * 2 + gap
-    const ratio = photo.naturalWidth && photo.naturalHeight ? photo.naturalWidth / photo.naturalHeight : 1
+    const [w, h] = photo instanceof HTMLVideoElement ? [photo.videoWidth, photo.videoHeight] : [photo.naturalWidth, photo.naturalHeight]
+    const ratio = w && h ? w / h : 1
     const photoWidth = Math.min((box.height - FRAME * 2) * ratio, width * 0.56, width - FRAME - MIN_TEXT)
     const photoHeight = photoWidth / ratio
     const area = photoWidth + FRAME

@@ -101,6 +101,28 @@
   outline-offset: 2px;
 }
 
+/* Vídeo, bajo la foto que le hace de portada */
+.project__video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.project__video-preview {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  border-radius: var(--radius-card);
+  background: var(--superficie);
+}
+
+.project__video-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
 .project__field {
   display: flex;
   flex-direction: column;
@@ -240,6 +262,11 @@
   .project__photo {
     position: sticky;
     top: var(--space-1);
+  }
+
+  /* Con el vídeo, la columna no cabe en la ventana: se desplaza con el resto */
+  .project__photo:has(.project__video-preview) {
+    position: static;
   }
 
   .project__image,

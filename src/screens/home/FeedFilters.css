@@ -16,9 +16,9 @@
 }
 
 .feed-filters-btn.is-active {
-  border-color: var(--primario);
-  background: var(--fondo-secundario);
-  color: var(--primario);
+  border-color: var(--destacado);
+  background: var(--resaltado);
+  color: var(--texto);
 }
 
 .feed-filters-btn:focus-visible {
@@ -92,7 +92,7 @@
   padding-inline: var(--space-2);
 }
 
-.feed-filters__foot .btn--secondary:disabled {
+.feed-filters__foot .btn--secondary[aria-disabled="true"] {
   opacity: 0.5;
 }
 

@@ -24,7 +24,11 @@
 }
 
 .pattern__size {
-  margin: var(--space-2) 0 0;
+  margin: 0;
+}
+
+.pattern__materials + .pattern__size {
+  margin-top: var(--space-2);
 }
 
 /* Cada paso, separado: es fácil volver a encontrarlo al levantar la vista de la labor */

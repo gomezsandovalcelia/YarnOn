@@ -40,6 +40,25 @@ Quien hace el proyecto de otra persona puede compartir su foto, con una nota opc
 - Se guardan en la colección `results` y se cargan por páginas de 24 al abrir una publicación o un perfil. Cada foto se sirve por separado y exige sesión.
 - Los nombres y avatares llevan al perfil público (`/app/usuario/:id`), sin correo ni guardados.
 
+## Dudas
+
+Cualquier persona con cuenta puede preguntar en el proyecto de otra («Preguntar una duda») y, si hay patrón escrito, indicar el paso. Las dudas son públicas: todo el mundo puede leerlas y responderlas, y las respuestas de quien publicó el proyecto llevan «Autor/a». Los comentarios siguen igual.
+
+- **Preferencia:** en Ajustes, «Acepto dudas en mis proyectos», activada por defecto. Al desactivarla no se puede preguntar ni responder en sus proyectos; lo anterior se sigue leyendo. Se comprueba en el servidor.
+- **Mis dudas** (`/app/perfil/dudas`): las recibidas y las hechas. Perfil indica cuántas tienen novedades, calculado al abrirlo.
+- **Permisos:** quien preguntó la marca como resuelta. Cada persona borra lo suyo y quien publicó el proyecto puede borrar las dudas y respuestas que haya en él. Borrar es definitivo, y una duda se lleva sus respuestas. Si se borra el proyecto dejan de verse, y vuelven al restaurarlo.
+- **Límites:** 1000 caracteres por duda, 2000 por respuesta y 200 respuestas por duda (`shared/questions.mjs`); 20 dudas y 60 respuestas por hora y cuenta, contadas en memoria como los demás límites.
+- Del paso se guarda una copia, así que la duda se entiende aunque el patrón cambie. Se guardan en `questions` y `answers` y se piden por páginas, nunca en `/api/state`.
+- No hay conversaciones privadas: antes harían falta bloqueo, denuncias y moderación.
+
+## Notificaciones
+
+Avisan de lo que hacen otras personas: una duda, un comentario o una foto de «Así les ha quedado» en tus proyectos, y las respuestas en tus dudas o en las de tus proyectos. En escritorio se abren en un panel desde la barra lateral; en móvil y tableta, con la campana de Inicio (`/app/notificaciones`).
+
+- No se guardan aparte: se leen de los comentarios, resultados, dudas y respuestas, así que lo que se borra u oculta deja de salir. Incluyen lo anterior a esta función. De cada cuenta se guarda solo hasta cuándo las ha visto (`notificationsSeenAt`) y, en la colección `archived`, las que ha archivado.
+- El número se actualiza cada minuto con la app a la vista y al volver a ella. Al abrir la lista se dan por vistas.
+- No hay avisos por correo ni del sistema, ni se pueden elegir por tipos.
+
 ## Proyectos básicos de YarnOn
 
 30 proyectos sencillos con su patrón escrito, publicados por la cuenta oficial `@yarnon`, para que la app no empiece vacía. Los textos están en `scripts/base-projects.mjs` y las imágenes en `public/proyectos/<key>.webp`.
@@ -73,15 +92,17 @@ La carga usa identificadores estables y la marca `seedTag: "yarnon-feed-demo-v1"
 
 - No hay todavía verificación de correo ni recuperación de contraseña por correo: requieren configurar un proveedor de envío. El correo sirve para iniciar sesión, pero su propiedad no está verificada.
 - Las imágenes se reducen en el navegador y se guardan como datos de imagen limitados en Atlas. Para más volumen conviene migrarlas a un almacenamiento de objetos; la consulta inicial carga las publicaciones completas y aún no tiene paginación.
-- Las publicaciones admiten enlaces de YouTube (incluidos enlaces cortos y Shorts), con reproductor y enlace para abrir el vídeo en YouTube. La disponibilidad y la reproducción integrada dependen del vídeo y su autor.
+- Las publicaciones, las dudas y sus respuestas admiten enlaces de YouTube (incluidos enlaces cortos y Shorts), con reproductor y enlace para abrir el vídeo en YouTube. La disponibilidad y la reproducción integrada dependen del vídeo y su autor.
+- Cada publicación puede llevar un patrón escrito: materiales, medida y pasos, todo opcional. Va dentro de la publicación, con un máximo de 20.000 caracteres (límites en `shared/pattern.mjs`).
 - Se pueden adjuntar hasta 3 patrones PDF, PNG, JPG o WebP de 3 MB cada uno. Se guardan como binarios dentro de la publicación en Atlas; la consulta inicial devuelve solo sus metadatos. La descarga exige sesión y una publicación visible. Al editar se pueden conservar, sustituir o quitar; no se sube nada hasta guardar. Estos límites mantienen los documentos por debajo del máximo de MongoDB. Los nombres de adjuntos históricos de la demo no equivalen a archivos descargables.
-- No se suben vídeos directamente, no se envían correos ni se cobran pagos.
-- Las actualizaciones de otras personas aparecen al recargar; no hay sincronización en tiempo real.
+- Un proyecto puede llevar un vídeo propio (MP4, MOV o WebM, hasta 3 minutos y 30 MB), que en Inicio se reproduce en bucle y sin sonido. Se guarda en Atlas por trozos de 1 MB (colecciones `videos` y `videoChunks`) y se sirve por rangos. El plan gratuito de Atlas tiene 512 MB en total: para muchos vídeos habrá que ampliarlo o pasar a un almacenamiento aparte.
+- No se envían correos ni se cobran pagos.
+- Las actualizaciones de otras personas aparecen al recargar, salvo el número de notificaciones y lo que se abre desde ellas; no hay sincronización en tiempo real.
 
 ## Comprobaciones
 
 - `npm run build`: TypeScript y compilación del cliente.
-- `npm run test:server`: pruebas de integración sobre Atlas. Crean colecciones con un prefijo aleatorio `test_...` en la base configurada y eliminan únicamente esas colecciones al terminar. Cubren unicidad, validación, permisos entre dos cuentas, origen de solicitudes, persistencia, cambio de contraseña, caducidad, logout y límites de intentos. Necesitan permisos para crear y eliminar esas colecciones temporales.
+- `npm run test:server`: pruebas de integración sobre Atlas. Crean colecciones con un prefijo aleatorio `test_...` en la base configurada y eliminan únicamente esas colecciones al terminar. Cubren unicidad, validación, permisos entre dos cuentas, origen de solicitudes, persistencia, cambio de contraseña, caducidad, logout, dudas, notificaciones y límites de intentos. Necesitan permisos para crear y eliminar esas colecciones temporales.
 - `npm run db:check`: conexión y lectura de `users`, sin modificar datos.
 
 ## Producción

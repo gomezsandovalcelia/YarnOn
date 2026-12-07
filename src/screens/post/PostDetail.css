@@ -26,57 +26,6 @@
   color: var(--texto);
 }
 
-.detail__video {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  background: var(--texto);
-}
-
-.detail__video-thumb {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.detail__play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 70px;
-  height: 40px;
-  translate: -50% -50%;
-  border-radius: var(--radius-control);
-  background: var(--primario);
-  transition: transform 0.15s ease;
-}
-
-.detail__video:hover .detail__play {
-  transform: scale(1.08);
-}
-
-/* Triángulo de Figma: caja de 23 px rotada 90° */
-.detail__play-icon {
-  position: absolute;
-  top: 8px;
-  left: 23px;
-  width: 23px;
-  height: 23px;
-  rotate: 90deg;
-}
-
-.detail__play-icon img {
-  position: absolute;
-  top: 0;
-  left: 6.7%;
-  display: block;
-}
-
 .detail__files {
   display: flex;
   flex-direction: column;
@@ -99,8 +48,7 @@
 }
 
 .detail__youtube { display: grid; gap: 10px; min-width: 0; }
-.detail__youtube iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-card); }
-.detail__youtube a, .detail__files-list a { color: var(--primario); overflow-wrap: anywhere; }
+.detail__files-list a { color: var(--primario); overflow-wrap: anywhere; }
 /* Cada patrón, una fila de 44 px como mínimo */
 .detail__files-list li {
   display: flex;
@@ -125,26 +73,6 @@
 .detail__spacer {
   height: calc(var(--space-10) + env(safe-area-inset-bottom, 0px));
   flex-shrink: 0;
-}
-
-.detail__toast {
-  position: absolute;
-  left: 50%;
-  bottom: 32px;
-  translate: -50% 0;
-  padding: var(--space-2) 14px;
-  border-radius: var(--radius-pill);
-  background: var(--texto);
-  color: var(--fondo);
-  white-space: nowrap;
-  animation: toast-in 0.2s ease-out;
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 
 .detail__subtitle {
@@ -208,8 +136,22 @@
     gap: var(--space-4) var(--space-10);
   }
 
+  /* El hueco de la derecha es para los botones */
   .detail .post__head {
     grid-area: head;
+    padding-right: 140px;
+  }
+
+  /* En la línea del autor: sin el botón de comentarios se quedarían solos en su fila */
+  .detail .post {
+    position: relative;
+  }
+
+  .detail .post__actions {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    margin: 0 -9px;
   }
 
   .detail .post__main {

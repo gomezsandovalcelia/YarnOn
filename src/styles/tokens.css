@@ -1,29 +1,39 @@
 /* Design tokens de YarnOn */
 :root {
-  /* Paleta «Piedra y topo» */
-  --bosque: #354e41;
-  --salvia: #78947a;
-  --oliva: #cedac5;
-  --topo: #797269;
-  --piedra: #bdb7ad;
-  --niebla: #f6f5f1;
-  --cacao: #302c26; /* texto */
+  /* Paleta «Blanco y negro»: la base es blanca, negra y gris; el verde, solo para destacar.
+     Los nombres antiguos se conservan para no tocar cada archivo: niebla es el blanco,
+     cacao el negro, piedra y topo grises, y bosque, salvia y oliva los verdes. */
+  /* Verde salvia pastel: suave y acogedor. No sirve para texto; el texto encima va en negro */
+  --bosque: #7d8a7e; /* salvia oscura: bordes, iconos y puntos de lo destacado (3,6:1, válido para iconos y bordes) */
+  --salvia: #c3d9c5; /* salvia pastel: píldoras y rellenos */
+  --oliva: #e7f0e8; /* salvia muy clara: fondo de lo destacado */
+  --topo: #7a7a7a;
+  --piedra: #d6d6d6;
+  --niebla: #ffffff;
+  --cacao: #141414; /* texto */
 
   /* Función de cada color: la interfaz usa estos; los de la paleta, solo para decorar y etiquetar */
   --fondo: var(--niebla);
-  --fondo-secundario: var(--oliva);
-  /* Campos, paneles y barra de navegación. Piedra aclarada: pura no deja leer --texto-suave */
-  --superficie: color-mix(in srgb, var(--piedra) 45%, var(--niebla));
+  /* Avisos, botón secundario, etiquetas y paneles de apoyo: gris claro, sin verde */
+  --fondo-secundario: color-mix(in srgb, var(--piedra) 55%, var(--niebla));
+  /* Campos, paneles y barra de navegación: gris muy claro */
+  --superficie: color-mix(in srgb, var(--piedra) 35%, var(--niebla));
   --texto: var(--cacao);
-  --texto-suave: #58554e; /* cacao aclarado; los iconos SVG llevan este mismo tono */
-  --titulo: var(--bosque);
-  --primario: var(--bosque);
+  --texto-suave: #555555; /* los iconos SVG llevan este mismo tono */
+  --titulo: var(--cacao);
+  /* Botón principal y enlaces: negro */
+  --primario: var(--cacao);
   --sobre-primario: var(--niebla);
-  /* Salvia, topo y piedra: sin contraste suficiente para texto pequeño sobre fondos claros */
+  /* Verde: solo lo que hay que destacar (seleccionado, nuevo, activo). Bordes, iconos y puntos; nunca texto */
+  --destacado: var(--bosque);
+  /* Fondo verde claro de lo destacado: filtros activos, pestaña abierta en escritorio, «Nueva», halo del foco */
+  --resaltado: var(--oliva);
+  /* Píldora salvia pastel: pestaña abierta en móvil y número de notificaciones, con texto e icono negros */
   --activo: var(--salvia);
-  --sobre-activo: var(--niebla);
+  --sobre-activo: var(--cacao);
   --acento: var(--topo);
-  --borde: color-mix(in srgb, var(--piedra) 45%, var(--niebla));
+  --peligro: #a3352b; /* solo para borrar */
+  --borde: color-mix(in srgb, var(--piedra) 60%, var(--niebla));
 
   --font-base: 'Nunito Sans', system-ui, sans-serif;
   /* Títulos: redondeada como el logo */
@@ -63,7 +73,7 @@
   --shadow-float: 0 8px 28px rgba(48, 44, 38, 0.18);
   /* Campo que estás rellenando: borde primario (--focus-border) con halo suave */
   --focus-border: var(--primario);
-  --shadow-focus: 0 0 0 3px var(--fondo-secundario);
+  --shadow-focus: 0 0 0 3px var(--resaltado);
   /* Borde fino para que los recuadros se distingan del fondo */
   --line: 1px solid var(--borde);
 

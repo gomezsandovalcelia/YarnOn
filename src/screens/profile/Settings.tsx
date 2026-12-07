@@ -2,11 +2,16 @@ import { useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Avatar } from '../../components/Avatar'
 import { Button } from '../../components/Button'
+import { CheckField } from '../../components/CheckField'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { ScreenHeader } from '../../components/ScreenHeader'
+import { SelectField } from '../../components/SelectField'
+import { TextAreaField } from '../../components/TextAreaField'
 import { TextField } from '../../components/TextField'
 import { usePosts } from '../../data/PostsContext'
 import { tagOptions } from '../../data/demo'
 import { useAuth } from '../../data/AuthContext'
+import { UnsavedChangesDialog } from '../../components/UnsavedChangesDialog'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { useGoBack } from '../../hooks/useGoBack'
 import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
@@ -16,6 +21,8 @@ import './Settings.css'
 export function Settings() {
   const { profile, updateProfile } = usePosts()
   const [draft, setDraft] = useState(profile)
+  // Con qué se compara: no debe cambiar si el perfil se actualiza desde otro dispositivo
+  const [base, setBase] = useState(profile)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -23,6 +30,7 @@ export function Settings() {
   const [newPassword, setNewPassword] = useState('')
   const [repeatPassword, setRepeatPassword] = useState('')
   const [accountError, setAccountError] = useState('')
+  const [confirmingLogout, setConfirmingLogout] = useState(false)
   const [message, setMessage] = useState('')
   const { user, logout, changePassword } = useAuth()
   const navigate = useNavigate()
@@ -30,8 +38,8 @@ export function Settings() {
   const scroll = useRef<HTMLDivElement>(null)
   const photoInput = useRef<HTMLInputElement>(null)
   useDragScroll(scroll)
-  const dirty = JSON.stringify(draft) !== JSON.stringify(profile) || loading || !!currentPassword || !!newPassword || !!repeatPassword
-  const markSaved = useUnsavedChanges(dirty, busy)
+  const dirty = JSON.stringify(draft) !== JSON.stringify(base) || loading || !!currentPassword || !!newPassword || !!repeatPassword
+  const { markSaved, leaving } = useUnsavedChanges(dirty, busy)
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (busy || loading) return
@@ -43,12 +51,20 @@ export function Settings() {
     if (!draft.name?.trim()) { setError('Escribe tu nombre.'); return }
     setBusy(true); setError('')
     try {
-      const { avatar, ...fields } = draft
-      // La foto guardada llega como enlace: solo se envía si se ha elegido otra
-      setDraft(await updateProfile({ ...fields, ...(avatar !== profile.avatar ? { avatar } : {}), username, name: draft.name.trim(), bio: draft.bio?.trim() }))
+      const next = { username, name: draft.name.trim(), bio: draft.bio?.trim() ?? '', level: draft.level ?? '', avatar: draft.avatar, acceptsQuestions: draft.acceptsQuestions ?? true }
+      const changes = Object.fromEntries(Object.entries(next).filter(([key, value]) => value !== (base[key as keyof typeof next] ?? '')))
+      if (Object.keys(changes).length > 0) {
+        const saved = await updateProfile(changes)
+        setBase(saved); setDraft(saved)
+      }
       if (!currentPassword && !newPassword && !repeatPassword) { markSaved(); goBack() }
       else setMessage('Perfil guardado. Todavía tienes un cambio de contraseña pendiente.')
     } catch (e) { setError((e as Error).message) }
+    finally { setBusy(false) }
+  }
+  const closeSession = async () => {
+    setBusy(true); setAccountError('')
+    try { await logout(); markSaved(); navigate('/app/login', { replace: true }) }
     finally { setBusy(false) }
   }
   return (
@@ -77,15 +93,17 @@ export function Settings() {
         </div>
         <TextField label="Nombre" value={draft.name ?? ''} required maxLength={60} autoComplete="name" onChange={event => setDraft({ ...draft, name: event.target.value })} />
         <TextField label="Usuario" value={draft.username} required maxLength={31} autoCapitalize="none" autoComplete="username" onChange={event => setDraft({ ...draft, username: event.target.value })} />
-        <label className="settings__field text-body"><span className="settings__label">Biografía</span>
-          <textarea className="settings__input text-body" placeholder="Cuéntanos qué te gusta tejer..." maxLength={240} rows={3} value={draft.bio ?? ''} onChange={event => setDraft({ ...draft, bio: event.target.value })} />
-        </label>
-        <label className="settings__field text-body"><span className="settings__label">Nivel de crochet</span>
-          <select className="settings__input text-body" value={draft.level ?? ''} onChange={event => setDraft({ ...draft, level: event.target.value })}>
-            <option value="">Sin indicar</option>
-            {tagOptions.level.map(level => <option key={level}>{level}</option>)}
-          </select>
-        </label>
+        <TextAreaField label="Biografía" placeholder="Cuéntanos qué te gusta tejer…" maxLength={240} value={draft.bio ?? ''} onChange={event => setDraft({ ...draft, bio: event.target.value })} />
+        <SelectField label="Nivel de crochet" value={draft.level ?? ''} onChange={event => setDraft({ ...draft, level: event.target.value })}>
+          <option value="">Sin indicar</option>
+          {tagOptions.level.map(level => <option key={level}>{level}</option>)}
+        </SelectField>
+        <CheckField
+          label="Acepto dudas en mis proyectos"
+          hint="Si la desactivas, nadie podrá preguntar ni responder en ellos. Las dudas que ya haya se podrán leer."
+          checked={draft.acceptsQuestions ?? true}
+          onChange={event => setDraft({ ...draft, acceptsQuestions: event.target.checked })}
+        />
         {error && <p className="settings__notice" role="alert">{error}</p>}
         <Button type="submit" size="block" disabled={loading || busy}>{loading ? 'Preparando foto…' : busy ? 'Guardando…' : 'Guardar cambios'}</Button>
       </form>
@@ -112,14 +130,23 @@ export function Settings() {
         </form>
         {accountError && <p className="settings__notice" role="alert">{accountError}</p>}
         {message && <p className="settings__notice" role="status">{message}</p>}
-        <Button type="button" size="block" variant="ghost" className="settings__logout" disabled={busy || loading} onClick={async () => {
-          if (dirty && !window.confirm('Tienes cambios sin guardar. ¿Quieres cerrar sesión y descartarlos?')) return
-          setBusy(true); setAccountError('')
-          try { await logout(); markSaved(); navigate('/app/login', { replace: true }) }
-          catch (e) { setAccountError((e as Error).message) }
-          finally { setBusy(false) }
+        <Button type="button" size="block" variant="ghost" className="settings__logout" disabled={busy || loading} onClick={() => {
+          if (dirty) setConfirmingLogout(true)
+          else closeSession().catch(e => setAccountError((e as Error).message))
         }}>Cerrar sesión</Button>
       </section>
+      <UnsavedChangesDialog leaving={leaving} />
+      {confirmingLogout && (
+        <ConfirmDialog
+          title="¿Cerrar sesión sin guardar?"
+          text="Tienes cambios sin guardar. Si cierras sesión ahora, se perderán."
+          cancelLabel="Seguir editando"
+          confirmLabel="Cerrar sesión"
+          busyLabel="Cerrando…"
+          onConfirm={closeSession}
+          onClose={() => setConfirmingLogout(false)}
+        />
+      )}
     </div>
   )
 }

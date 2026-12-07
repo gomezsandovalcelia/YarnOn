@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#302c26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Bienvenida 1: tijeras, madeja y ganchillo. Dibujo propio a trazo -->
+  <defs>
+    <clipPath id="arriba"><path d="M152 172C140 130 150 104 200 104C250 104 260 130 248 172Z"/></clipPath>
+    <clipPath id="abajo"><path d="M152 226C140 268 150 296 200 296C250 296 260 268 248 226Z"/></clipPath>
+    <!-- Ganchillo en vertical, con la punta en (0, 0) -->
+    <symbol id="ganchillo" overflow="visible">
+      <path d="M6 200L6 26C6 10-2 2-7 6C-11 9-9 17-4 17L-2 15C-4 20-6 23-6 30L-6 200Q0 208 6 200Z" fill="#ffffff" stroke-width="5"/>
+      <rect x="-10" y="86" width="20" height="44" rx="7" fill="#a995d8" stroke-width="5"/>
+    </symbol>
+    <symbol id="ramita" overflow="visible">
+      <g stroke-width="3.5">
+        <path d="M0 0L0-56"/>
+        <path d="M0-14C-6-24-16-26-22-22C-18-14-8-12 0-14Z" fill="#c3d9c5"/>
+        <path d="M0-24C6-34 16-36 22-32C18-24 8-22 0-24Z" fill="#c3d9c5"/>
+        <path d="M0-38C-6-48-16-50-22-46C-18-38-8-36 0-38Z" fill="#c3d9c5"/>
+        <path d="M0-56C-6-64-2-74 0-76C2-74 6-64 0-56Z" fill="#c3d9c5"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- Tijeras: dos hojas finas algo abiertas, tornillo y anillas. Desplazadas para dejar aire hasta la madeja -->
+  <g transform="translate(-10 0)">
+    <path d="M100 194C102 150 104 118 112 86C116 118 112 160 106 196Z" fill="#ffffff" stroke-width="5"/>
+    <path d="M100 194C98 150 96 118 88 86C84 118 88 160 94 196Z" fill="#ffffff" stroke-width="5"/>
+    <path d="M96 202C92 216 86 224 78 234M104 202C108 216 114 224 122 234" stroke-width="5"/>
+    <ellipse cx="72" cy="262" rx="16" ry="24" transform="rotate(14 72 262)" fill="#c4e1f2" stroke-width="5"/>
+    <ellipse cx="128" cy="262" rx="16" ry="24" transform="rotate(-14 128 262)" fill="#c4e1f2" stroke-width="5"/>
+    <circle cx="100" cy="198" r="7" fill="#ffffff" stroke-width="4"/>
+    <circle cx="100" cy="198" r="1.5" fill="#302c26" stroke="none"/>
+  </g>
+
+  <!-- Madeja: hebras en diagonal, como al retorcerla -->
+  <path d="M152 172C140 130 150 104 200 104C250 104 260 130 248 172Z" fill="#f7c6cf"/>
+  <path d="M152 226C140 268 150 296 200 296C250 296 260 268 248 226Z" fill="#f7c6cf"/>
+  <g stroke="#e597a6" stroke-width="4">
+    <g clip-path="url(#arriba)">
+      <path d="M140 150C160 136 172 116 178 98M160 176C184 158 198 130 204 98M188 178C212 160 226 132 232 100M216 180C236 166 250 144 256 120"/>
+    </g>
+    <g clip-path="url(#abajo)">
+      <path d="M144 250C164 264 176 284 182 302M164 222C188 240 202 268 208 302M192 222C216 240 230 268 236 300M220 222C240 236 254 258 260 280"/>
+    </g>
+  </g>
+  <path d="M152 172C140 130 150 104 200 104C250 104 260 130 248 172"/>
+  <path d="M152 226C140 268 150 296 200 296C250 296 260 268 248 226"/>
+  <rect x="146" y="170" width="108" height="58" rx="8" fill="#ffffff"/>
+  <!-- Florecita de la etiqueta -->
+  <g fill="#e597a6" stroke="none">
+    <circle cx="200" cy="189" r="6"/><circle cx="210" cy="196" r="6"/><circle cx="206" cy="208" r="6"/>
+    <circle cx="194" cy="208" r="6"/><circle cx="190" cy="196" r="6"/>
+  </g>
+  <circle cx="200" cy="199" r="4" fill="#ffffff" stroke="none"/>
+  <!-- Cabo suelto -->
+  <path d="M236 116C252 100 274 106 276 88C277 78 270 72 264 76" stroke="#e597a6" stroke-width="4"/>
+
+  <use href="#ganchillo" transform="translate(320 92)"/>
+
+  <use href="#ramita" transform="translate(44 214) rotate(-10)"/>
+  <use href="#ramita" transform="translate(364 236) rotate(20)"/>
+  <use href="#ramita" transform="translate(166 340) rotate(80) scale(.8)"/>
+  <path d="M148 64L153 75L164 80L153 85L148 96L143 85L132 80L143 75Z" fill="#ffe08a" stroke-width="4"/>
+  <circle cx="276" cy="306" r="4" fill="#302c26" stroke="none"/>
+</svg>

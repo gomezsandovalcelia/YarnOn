@@ -39,13 +39,17 @@
   flex-wrap: wrap;
 }
 
-/* Icono de 24 px con una zona de pulsación de 44, alineado con el margen */
-.profile__guide {
+/* Guía y ajustes: iconos de 24 px con zona de pulsación de 44; el último, alineado con el margen */
+.profile__tools {
+  display: flex;
   margin-right: -10px;
+}
+
+.profile__tool {
   padding: 10px;
 }
 
-.profile__details { flex: 1; min-width: 100px; }
+.profile__details { flex: 1; min-width: 90px; }
 .profile__details h1 {
   margin: 0 0 var(--space-1);
   color: var(--titulo);
@@ -82,10 +86,11 @@
   margin-top: var(--space-7);
 }
 
+/* Dudas y guía de patrones, en dos columnas */
 .profile__actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
 }
 
 /* Abajo del todo: pegado a la barra si sobra sitio, tras las publicaciones si no */
@@ -116,7 +121,7 @@
     height: 120px;
   }
 
-  .profile__guide {
+  .profile__tools {
     position: absolute;
     top: 0;
     right: 0;
@@ -131,7 +136,8 @@
   }
 
   .profile .profile__actions {
-    align-items: center;
+    display: flex;
+    justify-content: center;
     margin-inline: auto;
   }
 

@@ -48,7 +48,7 @@ export function FeedFilters({ value, count, onChange, onClose }: FeedFiltersProp
           <FilterBlock value={value} onChange={onChange} />
         </div>
         <div className="feed-filters__foot">
-          <Button type="button" size="block" variant="secondary" disabled={!tagKeys.some((k) => value[k])} onClick={() => onChange(emptyTags)}>
+          <Button type="button" size="block" variant="secondary" aria-disabled={!tagKeys.some((k) => value[k])} onClick={() => onChange(emptyTags)}>
             Quitar todos
           </Button>
           <Button type="button" size="block" onClick={onClose}>

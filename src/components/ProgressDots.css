@@ -15,5 +15,5 @@
 
 .progress-dots__dot.is-active {
   width: 24px;
-  background: var(--activo);
+  background: var(--destacado);
 }

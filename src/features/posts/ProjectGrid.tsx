@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Avatar } from '../../components/Avatar'
+import { DateLabel } from '../../components/DateLabel'
 import { UserLink } from '../../components/UserLink'
 import type { Post } from '../../data/demo'
 import { SaveButton } from './SaveButton'
+import { VideoMark } from './VideoMark'
 import './ProjectGrid.css'
 
 type ProjectGridProps = {
@@ -23,6 +25,7 @@ function ProjectCard({ post, onOpen }: { post: Post; onOpen?: (id: string) => vo
           loading="lazy"
           style={position ? { objectPosition: position } : undefined}
         />
+        {post.video && <VideoMark />}
       </div>
 
       <div className="project-card__caption">
@@ -37,6 +40,7 @@ function ProjectCard({ post, onOpen }: { post: Post; onOpen?: (id: string) => vo
             <Avatar user={post.author} size={24} />
             <span className="project-card__username">{post.author.username}</span>
           </UserLink>
+          <DateLabel value={post.createdAt} className="project-card__date" />
         </div>
         <SaveButton postId={post.id} size={24} className="project-card__save" />
       </div>
